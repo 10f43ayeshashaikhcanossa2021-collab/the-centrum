@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ExternalLink, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { HOTEL_INFO, IMAGES } from '../data/hotelData';
+import { ARCHIVED_OFFERS, HOTEL_INFO, IMAGES } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
+import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
+import { TiltCard } from '../components/TiltCard';
 
 const OFFER_CATEGORIES = [
   'All Categories',
@@ -84,22 +86,13 @@ export const OffersPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20">
-      <section className="py-16 sm:py-24 bg-[#341F12] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-3">
-            Packages & Privileges
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl max-w-3xl leading-[1.08]">
-            Offers & Curated Experiences
-          </h1>
-          <p className="mt-5 text-base text-[#FAF6F1]/80 max-w-2xl leading-relaxed">
-            In keeping with verified rate accuracy, active promotional tariffs, validity dates,
-            and package terms are confirmed directly via our official booking portal or
-            reservations desk.
-          </p>
-        </div>
-      </section>
+    <div className="pt-16 sm:pt-20">
+      <PageHero
+        eyebrow="Packages & Privileges"
+        title="Offers & Curated Experiences"
+        description="In keeping with verified rate accuracy, active promotional tariffs, validity dates, and package terms are confirmed directly via our official booking portal or reservations desk."
+        breadcrumb={[{ label: 'Offers & Packages' }]}
+      />
 
       {/* Enquire for Current Offers Spotlight */}
       <section className="py-16 bg-[#F1EAE1] border-b border-[#E4D8CA]">
@@ -109,6 +102,7 @@ export const OffersPage: React.FC = () => {
               src={IMAGES.centrumSuite}
               alt="The Centrum Suite stay atmosphere"
               className="aspect-[4/3] border border-[#E4D8CA]"
+              priority
             />
           </div>
           <div className="lg:col-span-6 space-y-5">
@@ -139,13 +133,13 @@ export const OffersPage: React.FC = () => {
                 href={HOTEL_INFO.bookingEngineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1F1108]"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1F1108] transition-colors"
               >
                 Check Official Booking Portal <ExternalLink className="w-3.5 h-3.5" />
               </a>
               <a
                 href={`tel:${HOTEL_INFO.contact.reservationMobileTel}`}
-                className="inline-flex items-center gap-2 px-6 py-3 border border-[#341F12] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#FAF6F1]"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-[#341F12] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#FAF6F1] transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" /> {HOTEL_INFO.contact.reservationMobile}
               </a>
@@ -177,7 +171,7 @@ export const OffersPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-16">
             {visibleTracks.map((track, idx) => (
               <Reveal key={track.title} delay={idx * 0.04}>
-                <div className="bg-white border border-[#E4D8CA] p-7 h-full flex flex-col justify-between">
+                <TiltCard className="bg-white border border-[#E4D8CA] p-7 h-full flex flex-col justify-between">
                   <div>
                     <div className="text-[11px] uppercase tracking-widest text-[#70421C] mb-2">
                       {track.category}
@@ -197,7 +191,7 @@ export const OffersPage: React.FC = () => {
                       Enquire
                     </a>
                   </div>
-                </div>
+                </TiltCard>
               </Reveal>
             ))}
           </div>
@@ -310,12 +304,46 @@ export const OffersPage: React.FC = () => {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1F1108]"
+                  className="w-full py-3 bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1F1108] transition-colors"
                 >
                   Enquire for Current Offers
                 </button>
               </form>
             )}
+          </div>
+
+          {/* Past Seasonal Promotions Archive */}
+          <div className="mt-20 pt-16 border-t border-[#E4D8CA]">
+            <div className="mb-10">
+              <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-2">
+                Seasonal Archive · Official Records
+              </p>
+              <h2 className="font-serif text-3xl text-[#341F12]">
+                Previous Culinary & Seasonal Campaigns
+              </h2>
+              <p className="text-xs text-[#685243] mt-2">
+                These prior seasonal festivals and dining offers hosted at The Centrum have concluded and are archived for reference only.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {ARCHIVED_OFFERS.map((offer) => (
+                <div
+                  key={offer.title}
+                  className="bg-white border border-[#E4D8CA] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="text-[11px] uppercase tracking-wider text-[#70421C]">
+                      {offer.category}
+                    </div>
+                    <h3 className="font-serif text-xl text-[#341F12] mt-1">{offer.title}</h3>
+                    <p className="mt-2 text-xs text-[#685243] leading-relaxed">{offer.summary}</p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#E4D8CA] text-[11px] uppercase tracking-widest text-[#685243]">
+                    {offer.status}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

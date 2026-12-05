@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ExternalLink, ShieldCheck } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { FAQ_ITEMS, HOTEL_INFO, IMAGES } from '../data/hotelData';
+import { ABOUT_HERITAGE, FAQ_ITEMS, HOTEL_INFO, IMAGES } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
+import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
+import { TiltCard } from '../components/TiltCard';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { useBooking } from '../layouts/MainLayout';
 
@@ -12,45 +14,34 @@ export const AboutPage: React.FC = () => {
   useDocumentMeta({
     title: 'About Us – The Centrum, Lucknow',
     description:
-      'Learn about The Centrum in Sushant Golf City, Lucknow—a five-star property certified by the Ministry of Tourism, Government of India, offering 162 rooms, suites, and villas.',
+      'Learn about The Centrum in Sushant Golf City, Lucknow—a five-star property across six landscaped acres offering 162 rooms, 30 suites, and 10 private villas.',
   });
 
   const { openBooking } = useBooking();
 
   return (
-    <div className="pt-20">
-      {/* Page Header */}
-      <section className="py-16 sm:py-24 bg-[#341F12] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-3">
-            Our Story & Philosophy
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl max-w-3xl leading-[1.08]">
-            Contemporary Five-Star Resort Living in the Heart of New Lucknow
-          </h1>
-          <p className="mt-5 text-base text-[#FAF6F1]/80 max-w-2xl leading-relaxed">
-            Operated under Anahita Hospitality LLP in Sushant Golf City, The Centrum unites modern
-            architectural proportion, landscaped resort serenity, and gracious Awadhi warmth.
-          </p>
-        </div>
-      </section>
+    <div className="pt-16 sm:pt-20">
+      <PageHero
+        eyebrow="Our Story & Philosophy"
+        title="Contemporary Five-Star Resort Living Across Six Landscaped Acres"
+        description="Operated under Anahita Hospitality LLP in Sushant Golf City, The Centrum unites modern architectural proportion, artisan craftsmanship, and soulful Awadhi hospitality."
+        breadcrumb={[{ label: 'About Us' }]}
+      />
 
       {/* HRACC Certification Band */}
-      <section className="py-10 bg-[#F1EAE1] border-b border-[#E4D8CA]">
+      <section className="py-8 bg-[#F1EAE1] border-b border-[#E4D8CA]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#341F12] shrink-0 mt-0.5 sm:mt-0" />
-            <p className="text-sm text-[#241811] font-medium">
-              {HOTEL_INFO.certification}
-            </p>
+            <p className="text-sm text-[#241811] font-medium">{HOTEL_INFO.certification}</p>
           </div>
           <span className="text-xs text-[#685243] tabular-nums whitespace-nowrap">
-            162 Guest Accommodations · Sushant Golf City
+            6 Acres · 162 Rooms, Suites & Villas
           </span>
         </div>
       </section>
 
-      {/* Alternating Section 1: Architecture & Design */}
+      {/* Alternating Section 1: Architecture & Design + Fingerprint Symbol */}
       <section className="py-20 sm:py-24 bg-[#FAF6F1]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-6">
@@ -58,49 +49,169 @@ export const AboutPage: React.FC = () => {
               src={IMAGES.exteriorView}
               alt="The Centrum, Lucknow exterior facade and landscaped grounds"
               className="aspect-[16/10] border border-[#E4D8CA]"
+              priority
             />
           </Reveal>
           <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
-            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C]">
-              01. Architecture & Design
+            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] tabular-nums">
+              01. Architectural Identity
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
-              Designed Around Light, Water & Open Lawns
+              The Fingerprint — A Symbol of Uniqueness
             </h2>
             <p className="text-base text-[#685243] leading-relaxed">
-              Rather than rising as a dense city tower, The Centrum unfolds horizontally across
-              Sushant Golf City. Broad stone colonnades, warm timber louvers, and expansive glass
-              elevations open guests directly toward reflection waters and manicured resort greens.
+              The Centrum, as its name suggests, was conceived around passion and appreciation for
+              the individuality of every mind. Chosen as the property’s defining branding emblem,
+              the Fingerprint informs inclusive spatial design across the estate.
             </p>
             <p className="text-base text-[#685243] leading-relaxed">
-              Interiors embrace calm natural textures—warm ivory textiles, dark walnut millwork,
-              and muted brushed brass—creating an unhurried sanctuary equally suited to executive
-              travellers and multi-generational family retreats.
+              Rather than rising as an enclosed tower, The Centrum unfolds horizontally across six
+              acres in Sushant Golf City—integrating broad stone colonnades, timber louvers, and
+              courtyard reflections alongside curated Indian arts and sustainability practices.
             </p>
+            <div className="pt-2 flex flex-wrap items-center gap-6">
+              <a
+                href={HOTEL_INFO.coffeeTableBookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-[#341F12] border-b border-[#341F12] pb-1 hover:text-[#70421C] hover:border-[#70421C] transition-colors"
+              >
+                View The Centrum Coffee Table Book (PDF) <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={HOTEL_INFO.virtualTourUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-[#70421C] hover:text-[#341F12] transition-colors"
+              >
+                Virtual Tour <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Alternating Section 2: Resort Atmosphere & Guest Experience */}
+      {/* The Art & The Artisans */}
+      <section className="py-20 sm:py-24 bg-[#F1EAE1] border-y border-[#E4D8CA]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
+          <Reveal className="max-w-2xl mb-12">
+            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-2">
+              The Art & The Artisans
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
+              Handcrafted Elements, Mudras & Brick Relief Art
+            </h2>
+            <p className="mt-3 text-sm text-[#685243] leading-relaxed">
+              Hand crafting lies at the heart of Indian design sensibility—manifesting from
+              intricate reception chandeliers down to symbolic door handles and sun-reactive pool
+              murals.
+            </p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ABOUT_HERITAGE.designSymbols.map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 0.05}>
+                <TiltCard className="bg-[#FAF6F1] border border-[#E4D8CA] p-7 h-full">
+                  <div className="text-xs text-[#70421C] tracking-widest mb-3 tabular-nums">
+                    0{idx + 1}.
+                  </div>
+                  <h3 className="font-serif text-2xl text-[#341F12]">{item.title}</h3>
+                  <p className="mt-3 text-sm text-[#685243] leading-relaxed">
+                    {item.description}
+                  </p>
+                </TiltCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership & Management Pillars */}
+      <section className="py-20 sm:py-24 bg-[#FAF6F1]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 space-y-12">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-2">
+                Vision & Stewardship
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
+                Leadership & Pillars of The Centrum
+              </h2>
+            </div>
+            <p className="text-xs text-[#685243] max-w-md">{HOTEL_INFO.villaAndSuiteNote}</p>
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <Reveal className="lg:col-span-5 bg-white border border-[#E4D8CA] p-8 flex flex-col justify-between">
+              <div>
+                <div className="text-xs uppercase tracking-[0.2em] text-[#70421C]">
+                  {ABOUT_HERITAGE.visionary.role}
+                </div>
+                <h3 className="font-serif text-3xl text-[#341F12] mt-1">
+                  {ABOUT_HERITAGE.visionary.name}
+                </h3>
+                <p className="mt-4 text-sm text-[#685243] leading-relaxed italic">
+                  “{ABOUT_HERITAGE.visionary.quote}”
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal
+              delay={0.05}
+              className="lg:col-span-4 bg-white border border-[#E4D8CA] p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div className="text-xs uppercase tracking-[0.2em] text-[#70421C]">
+                  {ABOUT_HERITAGE.generalManager.role}
+                </div>
+                <h3 className="font-serif text-3xl text-[#341F12] mt-1">
+                  {ABOUT_HERITAGE.generalManager.name}
+                </h3>
+                <p className="mt-4 text-sm text-[#685243] leading-relaxed italic">
+                  “{ABOUT_HERITAGE.generalManager.quote}”
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1} className="lg:col-span-3 bg-[#341F12] text-[#FAF6F1] p-8">
+              <div className="text-xs uppercase tracking-[0.2em] text-[#D5B596] mb-3">
+                Management Pillars
+              </div>
+              <ul className="space-y-3 text-sm font-serif text-xl text-[#FAF6F1]">
+                {ABOUT_HERITAGE.managementPillars.map((pillar) => (
+                  <li key={pillar} className="pb-2.5 border-b border-white/15 last:border-none">
+                    {pillar}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Alternating Section 2: Resort Atmosphere + Sanctuary CTA */}
       <section className="py-20 sm:py-24 bg-[#F1EAE1] border-y border-[#E4D8CA]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-6 order-2 lg:order-1 space-y-5">
-            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C]">
-              02. Resort Atmosphere
+            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] tabular-nums">
+              02. Memorable Mentions
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
-              Effortless Hospitality Across 162 Sanctuaries
+              Established Under the UP Investors Summit
             </h2>
-            <p className="text-base text-[#685243] leading-relaxed">
-              From Deluxe and Premium Rooms overlooking the central gardens and swimming pool to
-              Executive, Junior, and The Centrum Suites and secluded private Villas, every stay is
-              grounded in attentive five-star service.
-            </p>
-            <p className="text-base text-[#685243] leading-relaxed">
-              Whether dining on slow-cooked Awadhi flavours at Dum, meeting for skyline views at
-              Pendulum Bar, or unwinding inside the Elysium Wellness Centre, guests experience
-              Lucknow’s warmth through a distinctly contemporary lens.
-            </p>
+            <div className="space-y-4">
+              {ABOUT_HERITAGE.institutionalMentions.map((mention) => (
+                <div key={mention.speaker} className="bg-[#FAF6F1] border border-[#E4D8CA] p-5">
+                  <p className="text-xs sm:text-sm text-[#685243] leading-relaxed italic">
+                    “{mention.quote}”
+                  </p>
+                  <div className="mt-3 text-xs font-medium text-[#341F12]">
+                    {mention.speaker}{' '}
+                    <span className="text-[#70421C] font-normal">· {mention.designation}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
             <div className="pt-3 flex flex-wrap gap-4">
               <Link
                 to="/accommodation"

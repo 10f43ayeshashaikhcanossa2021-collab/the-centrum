@@ -3,6 +3,8 @@ import { Maximize2 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { GALLERY_ITEMS } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
+import { PageHero } from '../components/PageHero';
+import { Reveal } from '../components/Reveal';
 import { LightboxModal } from '../components/LightboxModal';
 
 const GALLERY_FILTERS = [
@@ -35,23 +37,15 @@ export const GalleryPage: React.FC = () => {
       : GALLERY_ITEMS.filter((item) => item.category === activeFilter);
 
   return (
-    <div className="pt-20">
-      <section className="py-16 sm:py-24 bg-[#341F12] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-3">
-            Visual Anthology
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl max-w-3xl leading-[1.08]">
-            Property & Hospitality Gallery
-          </h1>
-          <p className="mt-5 text-base text-[#FAF6F1]/80 max-w-2xl leading-relaxed">
-            Explore spaces across The Centrum in Sushant Golf City—from contemporary rooms and
-            villas to Awadhi dining, Elysium wellness, and outdoor celebration lawns.
-          </p>
-        </div>
-      </section>
+    <div className="pt-16 sm:pt-20">
+      <PageHero
+        eyebrow="Visual Anthology"
+        title="Property & Hospitality Gallery"
+        description="Explore spaces across The Centrum in Sushant Golf City—from contemporary rooms and villas to Awadhi dining, Elysium wellness, and outdoor celebration lawns."
+        breadcrumb={[{ label: 'Gallery' }]}
+      />
 
-      <section className="bg-[#F1EAE1] border-b border-[#E4D8CA]">
+      <section className="bg-[#F1EAE1] border-b border-[#E4D8CA] sticky top-16 sm:top-20 z-20">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8 py-4 flex flex-wrap gap-2">
           {GALLERY_FILTERS.map((cat) => (
             <button
@@ -74,35 +68,37 @@ export const GalleryPage: React.FC = () => {
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {filteredItems.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setLightboxIdx(idx)}
-                className={`group relative text-left bg-white border border-[#E4D8CA] overflow-hidden focus-visible:outline-2 focus-visible:outline-[#341F12] ${
-                  activeFilter === 'All' ? item.aspectClass : 'aspect-[4/3]'
-                }`}
-              >
-                <EditorialImage
-                  src={item.image}
-                  alt={item.title}
-                  objectPosition={item.imageFocus}
-                  className="w-full h-full"
-                  imgClassName="transition-transform duration-500 group-hover:scale-105"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#1F1108]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                />
-                <div className="absolute top-3 right-3 p-2 bg-[#341F12]/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Maximize2 className="w-4 h-4" />
-                </div>
-                <div className="absolute bottom-0 inset-x-0 p-5 text-[#FAF6F1] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="text-[11px] uppercase tracking-widest text-[#D5B596]">
-                    {item.category}
+              <Reveal key={item.id} delay={Math.min(idx * 0.03, 0.25)}>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIdx(idx)}
+                  className={`group relative w-full text-left bg-white border border-[#E4D8CA] overflow-hidden focus-visible:outline-2 focus-visible:outline-[#341F12] ${
+                    activeFilter === 'All' ? item.aspectClass : 'aspect-[4/3]'
+                  }`}
+                >
+                  <EditorialImage
+                    src={item.image}
+                    alt={item.title}
+                    objectPosition={item.imageFocus}
+                    className="w-full h-full"
+                    imgClassName="transition-transform duration-500 group-hover:scale-105"
+                    priority={idx < 3}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#1F1108]/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                  <div className="absolute top-3 right-3 p-2 bg-[#341F12]/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Maximize2 className="w-4 h-4" />
                   </div>
-                  <div className="font-serif text-xl mt-0.5">{item.title}</div>
-                </div>
-              </button>
+                  <div className="absolute bottom-0 inset-x-0 p-5 text-[#FAF6F1] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <div className="text-[11px] uppercase tracking-widest text-[#D5B596]">
+                      {item.category}
+                    </div>
+                    <div className="font-serif text-xl mt-0.5">{item.title}</div>
+                  </div>
+                </button>
+              </Reveal>
             ))}
           </div>
         </div>

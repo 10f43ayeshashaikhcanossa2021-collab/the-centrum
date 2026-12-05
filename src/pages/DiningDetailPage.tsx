@@ -1,10 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Clock,
+  Phone,
+  CheckCircle2,
+  AlertCircle,
+  Maximize2,
+} from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { DINING_VENUES, HOTEL_INFO } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
 import { TiltCard } from '../components/TiltCard';
+import { LightboxModal } from '../components/LightboxModal';
 
 export const DiningDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -16,6 +25,7 @@ export const DiningDetailPage: React.FC = () => {
     description: `${venue.name} at The Centrum, Lucknow. ${venue.shortDescription}`,
   });
 
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -24,6 +34,22 @@ export const DiningDetailPage: React.FC = () => {
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    setSubmitted(false);
+    setError('');
+  }, [slug]);
+
+  const venueGallery = venue.gallery.map((imgUrl, idx) => ({
+    id: `${venue.slug}-${idx}`,
+    title: `${venue.name} — View ${idx + 1}`,
+    category: 'Dining' as const,
+    caption: `${venue.subtitle} · ${venue.timings}`,
+    image: imgUrl,
+    imageFocus: venue.imageFocus,
+    aspectClass: 'aspect-[4/3]',
+    isIllustrative: false,
+  }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,12 +66,12 @@ export const DiningDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20">
-      <section className="py-12 sm:py-16 bg-[#341F12] text-[#FAF6F1]">
+    <div className="pt-16 sm:pt-20">
+      <section className="py-12 sm:py-16 bg-[#341F12] text-[#FAF6F1] border-b border-white/10">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
           <Link
             to="/dining"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#D5B596] hover:text-white mb-6"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#D5B596] hover:text-white mb-6 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> All Dining Venues
           </Link>
@@ -56,19 +82,51 @@ export const DiningDetailPage: React.FC = () => {
           <p className="mt-4 text-base text-[#FAF6F1]/80 max-w-2xl leading-relaxed">
             {venue.shortDescription}
           </p>
+          <p className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#D5B596] tabular-nums">
+            <Clock className="w-3.5 h-3.5" /> Open Daily: {venue.timings}
+          </p>
         </div>
       </section>
 
       <section className="py-16 sm:py-24 bg-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 space-y-8">
-            <EditorialImage
-              src={venue.image}
-              alt={`${venue.name} dining atmosphere`}
-              objectPosition={venue.imageFocus}
-              className="aspect-[4/3] border border-[#E4D8CA]"
-              priority
-            />
+            <div className="relative group">
+              <EditorialImage
+                src={venue.image}
+                alt={`${venue.name} dining atmosphere`}
+                objectPosition={venue.imageFocus}
+                className="aspect-[4/3] border border-[#E4D8CA]"
+                priority
+              />
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(0)}
+                aria-label={`Inspect ${venue.name} photographs`}
+                className="absolute top-4 right-4 p-2.5 bg-[#341F12]/85 text-[#FAF6F1] hover:bg-[#341F12] transition-colors"
+              >
+                <Maximize2 className="w-4 h-4" />
+              </button>
+            </div>
+            {venue.gallery.length > 1 && (
+              <div className="grid grid-cols-2 gap-4">
+                {venue.gallery.map((imgUrl, idx) => (
+                  <button
+                    key={imgUrl}
+                    type="button"
+                    onClick={() => setLightboxIdx(idx)}
+                    className="border border-[#E4D8CA] overflow-hidden group text-left"
+                  >
+                    <EditorialImage
+                      src={imgUrl}
+                      alt={`${venue.name} view ${idx + 1}`}
+                      className="aspect-[16/10]"
+                      imgClassName="transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
             <div>
               <h2 className="font-serif text-3xl text-[#341F12]">Culinary Experience</h2>
               <p className="mt-4 text-base text-[#685243] leading-relaxed">{venue.overview}</p>
@@ -88,7 +146,10 @@ export const DiningDetailPage: React.FC = () => {
               </div>
               <ul className="space-y-3 text-sm text-[#241811]">
                 {venue.experienceHighlights.map((item) => (
-                  <li key={item} className="pb-3 border-b border-[#E4D8CA] last:border-none last:pb-0">
+                  <li
+                    key={item}
+                    className="pb-3 border-b border-[#E4D8CA] last:border-none last:pb-0"
+                  >
                     {item}
                   </li>
                 ))}
@@ -101,7 +162,7 @@ export const DiningDetailPage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="bg-white border border-[#E4D8CA] p-6 sm:p-8 sticky top-28">
+            <div className="bg-white border border-[#E4D8CA] p-6 sm:p-8 lg:sticky lg:top-28">
               <p className="text-xs uppercase tracking-[0.2em] text-[#70421C]">
                 Table Reservation Enquiry
               </p>
@@ -276,6 +337,22 @@ export const DiningDetailPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <LightboxModal
+        items={venueGallery}
+        currentIndex={lightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        onPrev={() =>
+          setLightboxIdx((prev) =>
+            prev === null ? null : (prev - 1 + venueGallery.length) % venueGallery.length
+          )
+        }
+        onNext={() =>
+          setLightboxIdx((prev) =>
+            prev === null ? null : (prev + 1) % venueGallery.length
+          )
+        }
+      />
     </div>
   );
 };

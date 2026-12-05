@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, ExternalLink, Maximize2, Phone } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { HOTEL_INFO, ROOMS } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
 import { TiltCard } from '../components/TiltCard';
+import { Reveal } from '../components/Reveal';
 import { LightboxModal } from '../components/LightboxModal';
 import { useBooking } from '../layouts/MainLayout';
 
@@ -12,7 +13,12 @@ export const RoomDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const room = ROOMS.find((r) => r.slug === slug) || ROOMS[0];
   const { openBooking } = useBooking();
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    setActivePhotoIndex(0);
+  }, [slug]);
 
   useDocumentMeta({
     title: `${room.name} (${room.area}) – The Centrum, Lucknow`,
@@ -31,20 +37,22 @@ export const RoomDetailPage: React.FC = () => {
     isIllustrative: false,
   }));
 
+  const activeImage = roomGallery[activePhotoIndex]?.image || room.image;
+
   return (
-    <div className="pt-20">
+    <div className="pt-16 sm:pt-20">
       <section className="py-12 sm:py-16 bg-[#F1EAE1] border-b border-[#E4D8CA]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
           <Link
             to="/accommodation"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#685243] hover:text-[#341F12] mb-6"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#685243] hover:text-[#341F12] mb-6 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> All Accommodations
           </Link>
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <div className="flex items-center gap-2 text-xs text-[#70421C] uppercase tracking-[0.2em] mb-2 tabular-nums">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#70421C] uppercase tracking-[0.2em] mb-2 tabular-nums">
                 <span>{room.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>{room.area}</span>
@@ -79,19 +87,19 @@ export const RoomDetailPage: React.FC = () => {
       </section>
 
       <section className="py-16 sm:py-24 bg-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7 space-y-4">
             <div className="relative group">
               <EditorialImage
-                src={room.image}
-                alt={room.name}
+                src={activeImage}
+                alt={`${room.name} interior perspective`}
                 objectPosition={room.imageFocus}
                 className="aspect-[4/3] border border-[#E4D8CA]"
                 priority
               />
               <button
                 type="button"
-                onClick={() => setLightboxIdx(0)}
+                onClick={() => setLightboxIdx(activePhotoIndex)}
                 aria-label="Open full-screen photo gallery"
                 className="absolute top-4 right-4 p-2.5 bg-[#341F12]/85 text-[#FAF6F1] hover:bg-[#341F12] transition-colors"
               >
@@ -105,8 +113,13 @@ export const RoomDetailPage: React.FC = () => {
                   <button
                     key={thumb.id}
                     type="button"
-                    onClick={() => setLightboxIdx(idx)}
-                    className="border border-[#E4D8CA] overflow-hidden group text-left"
+                    onClick={() => setActivePhotoIndex(idx)}
+                    aria-label={`View ${thumb.title}`}
+                    className={`border overflow-hidden group text-left transition-colors ${
+                      activePhotoIndex === idx
+                        ? 'border-[#341F12] ring-1 ring-[#341F12]'
+                        : 'border-[#E4D8CA] hover:border-[#70421C]'
+                    }`}
                   >
                     <EditorialImage
                       src={thumb.image}
@@ -120,7 +133,7 @@ export const RoomDetailPage: React.FC = () => {
             )}
           </div>
 
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal className="lg:col-span-5 space-y-8 lg:sticky lg:top-28">
             <div>
               <h2 className="font-serif text-3xl text-[#341F12]">Room Overview</h2>
               <p className="mt-4 text-base text-[#685243] leading-relaxed">{room.description}</p>
@@ -128,27 +141,40 @@ export const RoomDetailPage: React.FC = () => {
             </div>
 
             <div className="bg-white border border-[#E4D8CA] divide-y divide-[#E4D8CA]">
-              <div className="px-5 py-3.5 flex justify-between text-sm">
+              <div className="px-5 py-3.5 flex justify-between text-sm gap-4">
                 <span className="text-[#685243]">Verified Floor Area</span>
                 <span className="font-medium text-[#341F12] tabular-nums">{room.area}</span>
               </div>
-              <div className="px-5 py-3.5 flex justify-between text-sm">
+              <div className="px-5 py-3.5 flex justify-between text-sm gap-4">
+                <span className="text-[#685243]">Standard Occupancy</span>
+                <span className="font-medium text-[#341F12] text-right">{room.occupancy}</span>
+              </div>
+              <div className="px-5 py-3.5 flex justify-between text-sm gap-4">
                 <span className="text-[#685243]">Configuration</span>
                 <span className="font-medium text-[#341F12] text-right">{room.layoutType}</span>
               </div>
-              <div className="px-5 py-3.5 flex justify-between text-sm">
+              <div className="px-5 py-3.5 flex justify-between text-sm gap-4">
                 <span className="text-[#685243]">Outlook</span>
                 <span className="font-medium text-[#341F12]">{room.view}</span>
               </div>
-              <div className="px-5 py-3.5 flex justify-between items-center text-sm">
-                <span className="text-[#685243]">Tariff & Availability</span>
+              <div className="px-5 py-3.5 flex justify-between text-sm gap-4">
+                <span className="text-[#685243]">Check-in / Check-out</span>
+                <span className="font-medium text-[#341F12] tabular-nums">
+                  {HOTEL_INFO.checkInTime} / {HOTEL_INFO.checkOutTime}
+                </span>
+              </div>
+              <div className="px-5 py-3.5 text-xs text-[#685243] bg-[#FAF6F1]">
+                Children 12 & under stay free in existing bedding. Extra bed (max 1): INR 1,500 + taxes/night.
+              </div>
+              <div className="px-5 py-3.5 flex justify-between items-center text-sm gap-4">
+                <span className="text-[#685243]">Direct Rates & Availability</span>
                 <a
                   href={HOTEL_INFO.bookingEngineUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-medium text-[#70421C] underline underline-offset-4"
+                  className="text-xs font-medium text-[#70421C] underline underline-offset-4 text-right"
                 >
-                  Check availability and rates
+                  Check live availability (Best Price · No Hidden Fees)
                 </a>
               </div>
             </div>
@@ -180,7 +206,7 @@ export const RoomDetailPage: React.FC = () => {
                 <Phone className="w-4 h-4" /> {HOTEL_INFO.contact.reservationMobile}
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

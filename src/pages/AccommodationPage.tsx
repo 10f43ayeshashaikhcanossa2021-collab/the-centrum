@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { HOTEL_INFO, ROOMS } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
+import { PageHero } from '../components/PageHero';
 import { TiltCard } from '../components/TiltCard';
 import { Reveal } from '../components/Reveal';
 import { useBooking } from '../layouts/MainLayout';
@@ -25,27 +26,18 @@ export const AccommodationPage: React.FC = () => {
     filter === 'All' ? ROOMS : ROOMS.filter((room) => room.category === filter);
 
   return (
-    <div className="pt-20">
-      {/* Header */}
-      <section className="py-16 sm:py-24 bg-[#341F12] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-3">
-            162 Guest Sanctuaries
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl max-w-3xl leading-[1.08]">
-            Rooms, Suites & Private Villas
-          </h1>
-          <p className="mt-5 text-base text-[#FAF6F1]/80 max-w-2xl leading-relaxed">
-            Choose from six distinct residentially scaled categories—from contemporary balcony
-            rooms to secluded 67 m² private villas with full five-star hotel services.
-          </p>
-        </div>
-      </section>
+    <div className="pt-16 sm:pt-20">
+      <PageHero
+        eyebrow="162 Guest Sanctuaries"
+        title="Rooms, Suites & Private Villas"
+        description={`${HOTEL_INFO.villaAndSuiteNote} Standard check-in ${HOTEL_INFO.checkInTime} · check-out ${HOTEL_INFO.checkOutTime}.`}
+        breadcrumb={[{ label: 'Accommodation' }]}
+      />
 
       {/* Filter Toolbar */}
       <section className="bg-[#F1EAE1] border-b border-[#E4D8CA] sticky top-16 sm:top-20 z-20">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-1.5" role="tablist" aria-label="Room categories">
+          <div className="flex items-center gap-1.5 overflow-x-auto" role="tablist" aria-label="Room categories">
             {(['All', 'Rooms', 'Suites', 'Villas'] as FilterTab[]).map((tab) => (
               <button
                 key={tab}
@@ -68,7 +60,7 @@ export const AccommodationPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowComparison(!showComparison)}
-              className="text-xs uppercase tracking-[0.16em] text-[#341F12] font-medium underline underline-offset-4"
+              className="text-xs uppercase tracking-[0.16em] text-[#341F12] font-medium underline underline-offset-4 hover:text-[#70421C]"
             >
               {showComparison ? 'Hide Comparison Table' : 'Compare Categories'}
             </button>
@@ -94,15 +86,16 @@ export const AccommodationPage: React.FC = () => {
                   <div className="aspect-[4/3] overflow-hidden">
                     <EditorialImage
                       src={room.image}
-                      alt={room.name}
+                      alt={`${room.name} at The Centrum, Lucknow`}
                       objectPosition={room.imageFocus}
                       className="w-full h-full"
                       imgClassName="transition-transform duration-500 group-hover:scale-105"
+                      priority={idx < 3}
                     />
                   </div>
                   <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 text-xs text-[#685243] mb-2 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#685243] mb-2 tabular-nums">
                         <span>{room.category}</span>
                         <span aria-hidden="true">·</span>
                         <span>{room.area}</span>
@@ -110,6 +103,9 @@ export const AccommodationPage: React.FC = () => {
                         <span>{room.view}</span>
                       </div>
                       <h2 className="font-serif text-3xl text-[#341F12]">{room.name}</h2>
+                      <p className="mt-1 text-[11px] uppercase tracking-wider text-[#70421C]">
+                        {room.occupancy}
+                      </p>
                       <p className="mt-3 text-sm text-[#685243] leading-relaxed">
                         {room.description}
                       </p>
@@ -124,7 +120,7 @@ export const AccommodationPage: React.FC = () => {
 
                     <div className="mt-6 pt-5 border-t border-[#E4D8CA] space-y-3">
                       <div className="text-xs text-[#70421C] font-medium">
-                        Check availability and rates
+                        Book direct for best rates & zero hidden fees
                       </div>
                       <div className="flex items-center gap-3">
                         <Link
@@ -154,14 +150,14 @@ export const AccommodationPage: React.FC = () => {
       {showComparison && (
         <section className="py-16 sm:py-24 bg-[#F1EAE1] border-t border-[#E4D8CA]">
           <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-            <div className="mb-8">
+            <Reveal className="mb-8">
               <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-2">
                 Side-by-Side Comparison
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
                 Accommodation Specifications
               </h2>
-            </div>
+            </Reveal>
 
             <div className="overflow-x-auto bg-[#FAF6F1] border border-[#E4D8CA]">
               <table className="w-full text-left border-collapse min-w-[780px]">
@@ -169,9 +165,8 @@ export const AccommodationPage: React.FC = () => {
                   <tr className="border-b border-[#E4D8CA] bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-wider">
                     <th className="py-4 px-5 font-medium">Category</th>
                     <th className="py-4 px-5 font-medium">Area</th>
-                    <th className="py-4 px-5 font-medium">Layout</th>
-                    <th className="py-4 px-5 font-medium">Outlook</th>
-                    <th className="py-4 px-5 font-medium">Rates</th>
+                    <th className="py-4 px-5 font-medium">Standard Occupancy</th>
+                    <th className="py-4 px-5 font-medium">Layout & Outlook</th>
                     <th className="py-4 px-5 font-medium text-right">Action</th>
                   </tr>
                 </thead>
@@ -180,10 +175,9 @@ export const AccommodationPage: React.FC = () => {
                     <tr key={room.slug} className="hover:bg-[#F1EAE1]/50 transition-colors">
                       <td className="py-4 px-5 font-serif text-lg text-[#341F12]">{room.name}</td>
                       <td className="py-4 px-5 tabular-nums text-[#241811]">{room.area}</td>
-                      <td className="py-4 px-5 text-[#685243]">{room.layoutType}</td>
-                      <td className="py-4 px-5 text-[#685243]">{room.view}</td>
-                      <td className="py-4 px-5 text-xs text-[#70421C] font-medium">
-                        Check availability and rates
+                      <td className="py-4 px-5 text-xs text-[#685243]">{room.occupancy}</td>
+                      <td className="py-4 px-5 text-[#685243]">
+                        {room.layoutType} · <span className="text-[#341F12]">{room.view}</span>
                       </td>
                       <td className="py-4 px-5 text-right">
                         <Link
@@ -197,6 +191,15 @@ export const AccommodationPage: React.FC = () => {
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {HOTEL_INFO.directBookingBenefits.map((b) => (
+                <div key={b.title} className="bg-[#FAF6F1] border border-[#E4D8CA] p-5">
+                  <div className="font-serif text-xl text-[#341F12]">{b.title}</div>
+                  <p className="mt-1 text-xs text-[#685243]">{b.description}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>

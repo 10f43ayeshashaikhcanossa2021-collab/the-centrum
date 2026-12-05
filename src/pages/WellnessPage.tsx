@@ -1,39 +1,45 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Clock, Phone, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { HOTEL_INFO, IMAGES } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
+import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
+import { TiltCard } from '../components/TiltCard';
 
 const WELLNESS_PILLARS = [
   {
     index: '01',
     title: 'Elysium Spa Therapies',
-    subtitle: 'Restorative Bodywork & Aromatherapy Sanctuary',
+    subtitle: 'Traditional Techniques & Modern Therapies',
     description:
-      'Designed around quiet limestone chambers, reflection water channels, and warm timber surfaces, Elysium offers an unhurried environment for spa treatments and therapies dedicated to relaxation and rejuvenation.',
+      'Step into Elysium for rejuvenating facials, therapeutic massages, and signature bodywork blending traditional techniques with natural products for holistic balance of mind, body, and spirit.',
+    image: IMAGES.spaDetail,
   },
   {
     index: '02',
-    title: 'Holistic Wellness',
-    subtitle: 'Calm Recovery & Thermal Quiet',
+    title: 'Full-Service Beauty Salon',
+    subtitle: 'Hair Styling, Manicures & Personal Care',
     description:
-      'Every detail within the wellness wing is paced to lower sensory noise—allowing travellers, wedding guests, and long-stay residents to restore balance between city engagements.',
+      'Discover complete personal care inside our exclusive salon—featuring hair styling, manicures, and grooming treatments crafted to leave you refreshed and radiant.',
+    image: IMAGES.elysiumSpa,
   },
   {
     index: '03',
-    title: 'Fitness Centre',
+    title: 'State-of-the-Art Fitness Centre',
     subtitle: 'Strength, Conditioning & Cardio Studio',
     description:
-      'Guests enjoy access to a modern fitness studio equipped for daily cardiovascular workouts, resistance training, and active travel routines.',
+      'Outfitted with modern cardiovascular machines and a comprehensive selection of weights in a spacious studio tailored for luxury workout routines.',
+    image: IMAGES.gymInterior,
   },
   {
     index: '04',
-    title: 'Yoga & Mindfulness',
-    subtitle: 'Breathwork & Morning Movement',
+    title: 'Yoga & Meditation Sanctuary',
+    subtitle: 'Breathwork & Seasoned Guidance',
     description:
-      'Serene indoor and lawn-side settings accommodate restorative yoga practice, stretching, and mindful breathing sessions.',
+      'A serene dedicated yoga pavilion led by seasoned instructors where mindful breathing and ancient postures harmonize physical health with quiet stillness.',
+    image: IMAGES.yogaSanctuary,
   },
 ];
 
@@ -67,21 +73,13 @@ export const WellnessPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20">
-      <section className="py-16 sm:py-24 bg-[#341F12] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-3">
-            Elysium Wellness Centre
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl max-w-3xl leading-[1.08]">
-            A Quiet Sanctuary for Spa, Fitness & Yoga
-          </h1>
-          <p className="mt-5 text-base text-[#FAF6F1]/80 max-w-2xl leading-relaxed">
-            Named Elysium, the property’s dedicated wellness centre brings together restorative spa
-            therapies, fitness conditioning, and yoga within a calm architectural retreat.
-          </p>
-        </div>
-      </section>
+    <div className="pt-16 sm:pt-20">
+      <PageHero
+        eyebrow="Elysium Wellness Centre"
+        title="A Quiet Sanctuary for Spa, Fitness & Yoga"
+        description="Named Elysium, the property’s dedicated wellness centre brings together restorative spa therapies, fitness conditioning, and yoga within a calm architectural retreat."
+        breadcrumb={[{ label: 'Elysium Wellness' }]}
+      />
 
       <section className="py-16 sm:py-24 bg-[#FAF6F1]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -105,10 +103,16 @@ export const WellnessPage: React.FC = () => {
               stone textures, softly diffused lighting, and tranquil water elements frame an
               atmosphere built around calm recovery.
             </p>
-            <p className="text-sm text-[#685243] leading-relaxed">
-              Treatment availability, curated therapy durations, and daily wellness scheduling are
-              arranged directly with the Elysium desk upon enquiry or arrival.
-            </p>
+            <div className="bg-[#F1EAE1] border border-[#E4D8CA] p-5 space-y-2 text-xs text-[#241811]">
+              <div className="flex items-center gap-2 font-medium text-[#341F12]">
+                <Clock className="w-4 h-4 text-[#70421C]" />
+                <span>Operating Hours: Monday – Sunday · 07:00 AM – 07:00 PM</span>
+              </div>
+              <p className="text-[#685243]">
+                Treatments & pricing available on request. Pool, gym, and spa facilities are open to
+                guests aged 16+ (guests 15 and under must be accompanied by an adult guardian).
+              </p>
+            </div>
             <div className="pt-2 flex flex-wrap gap-4">
               <a
                 href="#wellness-enquiry"
@@ -127,22 +131,32 @@ export const WellnessPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Four Individual Sections: Spa, Wellness, Fitness, Yoga */}
+      {/* Four Individual Sections: Spa, Salon, Fitness, Yoga */}
       <section className="py-16 sm:py-24 bg-[#F1EAE1] border-y border-[#E4D8CA]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {WELLNESS_PILLARS.map((pillar, idx) => (
               <Reveal key={pillar.title} delay={idx * 0.05}>
-                <div className="bg-[#FAF6F1] border border-[#E4D8CA] p-8 sm:p-10 h-full">
-                  <div className="text-xs tracking-[0.2em] text-[#70421C] mb-3 tabular-nums">
-                    {pillar.index}.
+                <TiltCard className="bg-[#FAF6F1] border border-[#E4D8CA] overflow-hidden h-full flex flex-col group">
+                  <div className="overflow-hidden aspect-[16/9] border-b border-[#E4D8CA]">
+                    <EditorialImage
+                      src={pillar.image}
+                      alt={pillar.title}
+                      className="w-full h-full"
+                      imgClassName="transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
-                  <h2 className="font-serif text-3xl text-[#341F12]">{pillar.title}</h2>
-                  <p className="text-xs uppercase tracking-wider text-[#685243] mt-1 mb-4">
-                    {pillar.subtitle}
-                  </p>
-                  <p className="text-sm text-[#685243] leading-relaxed">{pillar.description}</p>
-                </div>
+                  <div className="p-8 sm:p-10 flex-1">
+                    <div className="text-xs tracking-[0.2em] text-[#70421C] mb-3 tabular-nums">
+                      {pillar.index}.
+                    </div>
+                    <h2 className="font-serif text-3xl text-[#341F12]">{pillar.title}</h2>
+                    <p className="text-xs uppercase tracking-wider text-[#685243] mt-1 mb-4">
+                      {pillar.subtitle}
+                    </p>
+                    <p className="text-sm text-[#685243] leading-relaxed">{pillar.description}</p>
+                  </div>
+                </TiltCard>
               </Reveal>
             ))}
           </div>

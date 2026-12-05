@@ -10,6 +10,8 @@ interface EditorialImageProps {
   illustrativeLabel?: boolean;
   caption?: string;
   priority?: boolean;
+  width?: number;
+  height?: number;
 }
 
 export const EditorialImage: React.FC<EditorialImageProps> = ({
@@ -21,8 +23,11 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
   illustrativeLabel = false,
   caption,
   priority = false,
+  width,
+  height,
 }) => {
   const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(priority);
 
   return (
     <figure className={`relative overflow-hidden bg-[#E6DBD0] ${className}`}>
@@ -30,10 +35,16 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
         <img
           src={src}
           alt={alt}
+          width={width}
+          height={height}
           loading={priority ? 'eager' : 'lazy'}
+          decoding={priority ? 'sync' : 'async'}
           referrerPolicy="no-referrer"
+          onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
-          className={`w-full h-full object-cover ${objectPosition} ${imgClassName}`}
+          className={`w-full h-full object-cover ${objectPosition} transition-opacity duration-500 ${
+            isLoaded ? 'opacity-100' : 'opacity-0'
+          } ${imgClassName}`}
         />
       ) : (
         <div className="w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F1EAE1] to-[#DDD0C2] text-[#341F12]">

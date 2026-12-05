@@ -14,7 +14,9 @@ export const TiltCard: React.FC<TiltCardProps> = ({
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const [transform, setTransform] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
+  const [transform, setTransform] = useState(
+    'perspective(1100px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)'
+  );
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -31,13 +33,15 @@ export const TiltCard: React.FC<TiltCardProps> = ({
     const rotateX = (0.5 - y) * maxTilt * 2;
 
     setTransform(
-      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`
+      `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(
+        2
+      )}deg) translate3d(0, -2px, 0)`
     );
-    setGlare({ x: x * 100, y: y * 100, opacity: 0.08 });
+    setGlare({ x: x * 100, y: y * 100, opacity: 0.09 });
   };
 
   const handleMouseLeave = () => {
-    setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg)');
+    setTransform('perspective(1100px) rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0)');
     setGlare((prev) => ({ ...prev, opacity: 0 }));
   };
 
@@ -48,18 +52,18 @@ export const TiltCard: React.FC<TiltCardProps> = ({
       onMouseLeave={handleMouseLeave}
       style={{
         transform,
-        transition: 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)',
+        transition: 'transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease',
         willChange: 'transform',
       }}
-      className={`relative ${className}`}
+      className={`relative transform-gpu hover:shadow-[0_18px_40px_-24px_rgba(31,17,8,0.28)] ${className}`}
     >
       {children}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
           opacity: glare.opacity,
-          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.65), transparent 60%)`,
+          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(213,181,150,0.55), transparent 60%)`,
         }}
       />
     </div>

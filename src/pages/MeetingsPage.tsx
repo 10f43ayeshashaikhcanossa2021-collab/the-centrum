@@ -1,15 +1,21 @@
 import React, { useState } from 'react';
 import { Phone, Mail, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { HOTEL_INFO, IMAGES } from '../data/hotelData';
+import {
+  CORPORATE_TESTIMONIALS,
+  HOTEL_INFO,
+  IMAGES,
+  VENUE_CAPACITIES,
+} from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
+import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 
 export const MeetingsPage: React.FC = () => {
   useDocumentMeta({
     title: 'Meetings & Corporate Events – The Centrum, Lucknow',
     description:
-      'Host corporate meetings, conferences, executive summits, and business functions at The Centrum in Sushant Golf City, Lucknow.',
+      'Host conferences in The Fulcrum Ballroom (6,500 sq. ft., 32 ft ceiling, 450 theatre pax), The Forum Ballroom, Optimum Hall, and 4 Quantum executive boardrooms at The Centrum, Lucknow.',
   });
 
   const [name, setName] = useState('');
@@ -38,50 +44,152 @@ export const MeetingsPage: React.FC = () => {
   };
 
   return (
-    <div className="pt-20">
-      <section className="py-16 sm:py-24 bg-[#341F12] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-3">
-            Business & Conferences
-          </p>
-          <h1 className="font-serif text-4xl sm:text-6xl max-w-3xl leading-[1.08]">
-            Meetings & Corporate Events
-          </h1>
-          <p className="mt-5 text-base text-[#FAF6F1]/80 max-w-2xl leading-relaxed">
-            Seamless hospitality for executive board meetings, leadership offsites, conferences,
-            and formal social functions in Sushant Golf City, Lucknow.
-          </p>
+    <div className="pt-16 sm:pt-20">
+      <PageHero
+        eyebrow="Business & Conferences"
+        title="Meetings, Conferences & Quantum Boardrooms"
+        description="Seamless corporate hospitality anchored by The Fulcrum (6,500 sq. ft. / 32 ft high ceiling), The Forum (6,200 sq. ft.), Optimum Hall, and four high-tech Quantum business boardrooms in Sushant Golf City, Lucknow."
+        breadcrumb={[{ label: 'Corporate Events' }]}
+      />
+
+      {/* Flagship Conference Spaces */}
+      <section className="py-16 sm:py-24 bg-[#FAF6F1]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 space-y-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <Reveal className="lg:col-span-6">
+              <EditorialImage
+                src={IMAGES.fulcrumHall}
+                alt="The Fulcrum Banquet Hall at The Centrum, Lucknow"
+                className="aspect-[16/10] border border-[#E4D8CA]"
+                priority
+              />
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
+              <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] tabular-nums">
+                6,500 sq. ft. · 32 ft Ceiling Height
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
+                Fulcrum: The Pinnacle of Corporate Elegance
+              </h2>
+              <p className="text-base text-[#685243] leading-relaxed">
+                Fulcrum, our signature air-conditioned banquet hall (68' × 69'), spans 6,500 sq. ft.
+                with a 32-foot ceiling and 1,880 sq. ft. pre-function foyer—comfortably seating up
+                to 450 guests in theatre style, 210 in clusters, or 550 for formal receptions.
+              </p>
+              <p className="text-sm text-[#685243] leading-relaxed">
+                Alongside The Forum Ballroom (6,200 sq. ft.) and Optimum Multipurpose Hall (2,000
+                sq. ft.), state-of-the-art audiovisual systems and gourmet catering from Plum and
+                Dum support flagship launches, seminars, and residential offsites.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <Reveal className="lg:col-span-6 order-2 lg:order-1 space-y-5">
+              <p className="text-xs tracking-[0.22em] uppercase text-[#70421C]">
+                Business Centre · 4 Boardrooms
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
+                Quantum Boardrooms
+              </h2>
+              <p className="text-base text-[#685243] leading-relaxed">
+                Quantum is The Centrum’s dedicated business centre—comprising four versatile,
+                technology-enabled meeting boardrooms engineered for uninterrupted strategy sessions,
+                leadership reviews, and private networking.
+              </p>
+              <p className="text-sm text-[#685243] leading-relaxed">
+                Paired with 162 rooms, 30 suites, and 10 private villas, executives transition
+                effortlessly from high-focus daytime sessions to twilight rooftop hospitality at
+                Pendulum Bar.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1} className="lg:col-span-6 order-1 lg:order-2">
+              <EditorialImage
+                src={IMAGES.quantumBoardroom}
+                alt="Quantum executive boardroom at The Centrum, Lucknow"
+                className="aspect-[16/10] border border-[#E4D8CA]"
+              />
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 bg-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <Reveal className="lg:col-span-6">
-            <EditorialImage
-              src={IMAGES.corporateBanquet}
-              alt="Quantum Banquet Hall and Corporate Conference Venue at The Centrum, Lucknow"
-              className="aspect-[16/10] border border-[#E4D8CA]"
-            />
-          </Reveal>
-          <Reveal delay={0.1} className="lg:col-span-6 space-y-5">
-            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C]">
-              Focused Environments
+      {/* Conference Capacity Matrix */}
+      <section className="py-16 bg-[#F1EAE1] border-y border-[#E4D8CA]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-8 space-y-8">
+          <Reveal>
+            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-2">
+              Venue Specifications
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
-              Banquet Halls & Outdoor Business Possibilities
+              Indoor Hall & Business Centre Capacities
             </h2>
-            <p className="text-base text-[#685243] leading-relaxed">
-              The Centrum accommodates formal corporate conferences, executive board gatherings,
-              product showcases, and networking dinners across adaptable indoor banquet rooms and
-              open-air lawns.
-            </p>
-            <p className="text-sm text-[#685243] leading-relaxed">
-              With 162 rooms and suites on-site, high-speed Wi-Fi across the property, and curated
-              banquet catering from Plum and Dum, multi-day residential conferences operate
-              smoothly under one roof. Exact hall specifications and seating configurations are
-              shared upon enquiry.
-            </p>
           </Reveal>
+
+          <div className="overflow-x-auto bg-[#FAF6F1] border border-[#E4D8CA]">
+            <table className="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr className="border-b border-[#E4D8CA] bg-[#341F12] text-[#FAF6F1] text-[11px] uppercase tracking-wider">
+                  <th className="py-4 px-4 font-medium">Venue</th>
+                  <th className="py-4 px-4 font-medium">Dimensions / Format</th>
+                  <th className="py-4 px-4 font-medium">Area / PFA</th>
+                  <th className="py-4 px-4 font-medium">Theatre</th>
+                  <th className="py-4 px-4 font-medium">U-Shape</th>
+                  <th className="py-4 px-4 font-medium">Cluster</th>
+                  <th className="py-4 px-4 font-medium">Reception</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E4D8CA] text-xs">
+                {VENUE_CAPACITIES.filter((v) => v.category !== 'Outdoor Lawn').map((v) => (
+                  <tr key={v.name} className="hover:bg-[#F1EAE1]/50 transition-colors">
+                    <td className="py-4 px-4">
+                      <div className="font-serif text-lg text-[#341F12]">{v.name}</div>
+                      <div className="text-[11px] text-[#70421C]">{v.heightFt}</div>
+                    </td>
+                    <td className="py-4 px-4 tabular-nums text-[#241811]">{v.dimensions}</td>
+                    <td className="py-4 px-4 tabular-nums text-[#685243]">
+                      <span className="font-medium text-[#341F12]">{v.areaSqFt}</span> ·{' '}
+                      {v.preFunctionSqFt}
+                    </td>
+                    <td className="py-4 px-4 tabular-nums text-[#241811]">{v.theatrePax}</td>
+                    <td className="py-4 px-4 tabular-nums text-[#241811]">{v.uShapePax}</td>
+                    <td className="py-4 px-4 tabular-nums text-[#241811]">{v.clusterPax}</td>
+                    <td className="py-4 px-4 tabular-nums font-medium text-[#341F12]">
+                      {v.receptionPax}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Corporate Testimonials */}
+      <section className="py-16 bg-[#FAF6F1] border-b border-[#E4D8CA]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
+          <div className="mb-8">
+            <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-1">
+              You Said About Us
+            </p>
+            <h2 className="font-serif text-3xl text-[#341F12]">Corporate & Event Feedback</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CORPORATE_TESTIMONIALS.map((item) => (
+              <blockquote
+                key={item.author}
+                className="bg-white border border-[#E4D8CA] p-7 flex flex-col justify-between"
+              >
+                <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
+                <footer className="mt-5 pt-3 border-t border-[#E4D8CA]">
+                  <div className="font-serif text-xl text-[#341F12]">{item.author}</div>
+                  <div className="text-xs uppercase tracking-wider text-[#70421C]">
+                    {item.occasion}
+                  </div>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -103,7 +211,7 @@ export const MeetingsPage: React.FC = () => {
               </a>
               <a
                 href={`tel:${HOTEL_INFO.contact.reservationMobileTel}`}
-                className="flex items-center gap-1.5 text-[#341F12] font-medium hover:underline"
+                className="flex items-center gap-1.5 text-[#341F12] font-medium hover:underline tabular-nums"
               >
                 <Phone className="w-3.5 h-3.5" /> {HOTEL_INFO.contact.reservationMobile}
               </a>
@@ -253,7 +361,7 @@ export const MeetingsPage: React.FC = () => {
                   rows={3}
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
-                  placeholder="Audio-visual setup, breakout sessions, meal preferences, residential rooms..."
+                  placeholder="Preferred space (Fulcrum Ballroom, Forum, Optimum, Quantum Boardrooms), AV setup, meal preferences, residential rooms..."
                   className="w-full px-3.5 py-2.5 bg-white border border-[#E4D8CA] text-sm focus:outline-none focus:border-[#341F12]"
                 />
               </div>

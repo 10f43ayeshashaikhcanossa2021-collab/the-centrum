@@ -42,6 +42,8 @@ export default function App() {
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/events" element={<EventsNewsPage />} />
             <Route path="/news" element={<EventsNewsPage />} />
+            <Route path="/experiences" element={<EventsNewsPage />} />
+            <Route path="/experiences-at-the-centrum" element={<EventsNewsPage />} />
             <Route path="/travel-guide" element={<TravelGuidePage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/contact-us" element={<ContactPage />} />

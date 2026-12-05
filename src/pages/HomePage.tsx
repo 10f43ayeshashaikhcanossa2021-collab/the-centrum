@@ -17,6 +17,7 @@ import {
   IMAGES,
   LUCKNOW_LANDMARKS,
   ROOMS,
+  WEDDING_TESTIMONIALS,
 } from '../data/hotelData';
 import { EditorialImage } from '../components/EditorialImage';
 import { TiltCard } from '../components/TiltCard';
@@ -84,10 +85,19 @@ export const HomePage: React.FC = () => {
   const { openBooking } = useBooking();
   const shouldReduceMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const weddingSectionRef = useRef<HTMLElement>(null);
   const [useFallbackImage, setUseFallbackImage] = useState(false);
+
   const { scrollY } = useScroll();
-  const heroScale = useTransform(scrollY, [0, 700], [1, 1.08]);
-  const heroY = useTransform(scrollY, [0, 700], [0, 80]);
+  const heroScale = useTransform(scrollY, [0, 750], [1, 1.09]);
+  const heroY = useTransform(scrollY, [0, 750], [0, 90]);
+  const heroContentOpacity = useTransform(scrollY, [0, 480], [1, 0.25]);
+
+  const { scrollYProgress: weddingProgress } = useScroll({
+    target: weddingSectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const weddingBgY = useTransform(weddingProgress, [0, 1], [-28, 28]);
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -107,8 +117,8 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      {/* SECTION 2: CINEMATIC HERO */}
-      <section className="relative min-h-[92vh] flex items-end pb-16 sm:pb-24 pt-28 overflow-hidden bg-[#1F1108] text-[#FAF6F1]">
+      {/* SECTION 1 & 2: CINEMATIC VIDEO HERO */}
+      <section className="relative min-h-[94vh] flex items-end pb-14 sm:pb-24 pt-28 overflow-hidden bg-[#1F1108] text-[#FAF6F1]">
         <motion.div
           style={shouldReduceMotion ? undefined : { scale: heroScale, y: heroY }}
           className="absolute inset-0 origin-center"
@@ -139,27 +149,36 @@ export const HomePage: React.FC = () => {
           )}
         </motion.div>
 
-        {/* Measured multi-stop scrim for WCAG AA legibility */}
+        {/* Measured multi-stop scrim for crisp luxury editorial contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1F1108] via-[#1F1108]/55 to-[#1F1108]/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#1F1108] via-[#1F1108]/55 to-[#1F1108]/35"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#1F1108]/85 via-[#1F1108]/35 to-transparent"
         />
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-8 w-full">
+        {/* Subtle editorial frame accent on wide viewports */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute inset-x-8 top-24 bottom-8 border border-[#FAF6F1]/10"
+        />
+
+        <motion.div
+          style={shouldReduceMotion ? undefined : { opacity: heroContentOpacity }}
+          className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-8 w-full"
+        >
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-3xl"
           >
-            <p className="text-xs tracking-[0.26em] uppercase text-[#D5B596] mb-4">
+            <p className="text-xs tracking-[0.28em] uppercase text-[#D5B596] mb-4">
               Sushant Golf City · Lucknow
             </p>
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] font-normal tracking-tight text-[#FAF6F1]">
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[72px] leading-[1.03] font-normal tracking-tight text-[#FAF6F1]">
               Experience a New Dimension of Luxury.
             </h1>
             <p className="mt-5 text-base sm:text-lg text-[#FAF6F1]/85 max-w-xl leading-relaxed">
@@ -171,20 +190,20 @@ export const HomePage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => openBooking()}
-                className="px-7 py-3.5 bg-[#FAF6F1] text-[#341F12] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#F1EAE1] transition-colors whitespace-nowrap"
+                className="px-7 py-3.5 bg-[#FAF6F1] text-[#341F12] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#D5B596] hover:text-[#1F1108] transition-colors whitespace-nowrap"
               >
                 Book a Stay
               </button>
               <a
                 href="#hotel-introduction"
-                className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#FAF6F1]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#FAF6F1]/45 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 hover:border-[#D5B596] transition-colors whitespace-nowrap"
               >
                 Explore the Hotel <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
           </motion.div>
 
-          <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#FAF6F1]/70">
+          <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#FAF6F1]/75">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>Five-Star Certified Resort</span>
               <span aria-hidden="true">·</span>
@@ -201,7 +220,7 @@ export const HomePage: React.FC = () => {
               <ChevronDown className="w-4 h-4 animate-bounce" />
             </a>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* SECTION 3: HOTEL INTRODUCTION */}
@@ -216,18 +235,22 @@ export const HomePage: React.FC = () => {
                 Architectural Calm in Sushant Golf City, Lucknow.
               </h2>
               <p className="mt-6 text-base text-[#685243] leading-relaxed">
-                Set amidst the green expanses of Sushant Golf City, The Centrum reimagines urban
-                resort living in Uttar Pradesh’s capital. Certified as a five-star property by the
-                Ministry of Tourism, Government of India following HRACC recommendation, the hotel
-                pairs clean contemporary architecture with tranquil landscaped courtyards.
+                Nestled within six acres of serene landscaped grounds in Sushant Golf City, The
+                Centrum reimagines urban resort living in Uttar Pradesh’s capital. Certified as a
+                five-star property by the Ministry of Tourism, Government of India following HRACC
+                recommendation, the hotel pairs contemporary architecture with tranquil courtyards.
               </p>
               <p className="mt-4 text-base text-[#685243] leading-relaxed">
-                Across 162 guest rooms, suites, and private villas, guests encounter understated
-                natural materials, generous sit-out perspectives, four distinct dining destinations,
+                Across 162 guest rooms, 30 handcrafted suites, and 10 private villas, guests
+                encounter bespoke timber finishes, private balconies, four signature dining venues,
                 and the restorative Elysium Wellness Centre.
               </p>
 
-              <div className="mt-10 pt-8 border-t border-[#E4D8CA] grid grid-cols-2 sm:grid-cols-3 gap-6">
+              <div className="mt-10 pt-8 border-t border-[#E4D8CA] grid grid-cols-2 sm:grid-cols-4 gap-6">
+                <div>
+                  <div className="font-serif text-3xl text-[#341F12] tabular-nums">6 Acres</div>
+                  <div className="text-xs text-[#685243] mt-1">Landscaped Resort Estate</div>
+                </div>
                 <div>
                   <div className="font-serif text-3xl text-[#341F12] tabular-nums">162</div>
                   <div className="text-xs text-[#685243] mt-1">Rooms, Suites & Villas</div>
@@ -242,13 +265,21 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-6">
                 <Link
                   to="/about-us"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#341F12] hover:text-[#70421C] transition-colors"
                 >
                   Read Our Story <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
+                <a
+                  href={HOTEL_INFO.virtualTourUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#70421C] hover:text-[#341F12] transition-colors"
+                >
+                  Official Virtual Tour <ExternalLink className="w-3.5 h-3.5" />
+                </a>
               </div>
             </Reveal>
 
@@ -258,6 +289,7 @@ export const HomePage: React.FC = () => {
                 alt="Aerial view of The Centrum, Lucknow resort, lawns, and outdoor sports courts"
                 objectPosition="object-[50%_25%]"
                 className="h-full min-h-[420px] lg:min-h-[580px] border border-[#E4D8CA]"
+                priority
               />
             </Reveal>
           </div>
@@ -265,7 +297,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* SECTION 4: HOTEL HIGHLIGHTS */}
-      <section className="py-20 sm:py-24 bg-[#F1EAE1] border-y border-[#E4D8CA]">
+      <section className="py-20 sm:py-24 bg-[#F1EAE1] border-b border-[#E4D8CA]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
@@ -518,14 +550,19 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 8: WEDDINGS & EVENTS */}
-      <section className="relative py-24 sm:py-32 bg-[#1F1108] text-[#FAF6F1] overflow-hidden">
-        <img
+      {/* SECTION 8: WEDDINGS & EVENTS WITH SUBTLE DEPTH PARALLAX */}
+      <section
+        ref={weddingSectionRef}
+        className="relative py-24 sm:py-32 bg-[#1F1108] text-[#FAF6F1] overflow-hidden"
+      >
+        <motion.img
+          style={shouldReduceMotion ? undefined : { y: weddingBgY }}
           src={IMAGES.weddingLawn}
           alt="The Forum Lawn and wedding venue at The Centrum, Lucknow"
           referrerPolicy="no-referrer"
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-40"
+          decoding="async"
+          className="absolute inset-0 w-full h-[118%] -top-[9%] object-cover object-center opacity-40"
         />
         <div
           aria-hidden="true"
@@ -548,7 +585,7 @@ export const HomePage: React.FC = () => {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/weddings-celebrations"
-                className="px-7 py-3.5 bg-[#FAF6F1] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#F1EAE1] transition-colors"
+                className="px-7 py-3.5 bg-[#FAF6F1] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D5B596] hover:text-[#1F1108] transition-colors"
               >
                 Plan Your Event
               </Link>
@@ -563,32 +600,40 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 9: GUEST TESTIMONIALS (TRANSPARENT PLACEHOLDER PER BRIEF) */}
-      <section className="py-16 sm:py-20 bg-[#F1EAE1] border-y border-[#E4D8CA]">
+      {/* SECTION 9: VERIFIED GUEST TESTIMONIALS */}
+      <section className="py-16 sm:py-24 bg-[#F1EAE1] border-y border-[#E4D8CA]">
         <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <Reveal className="bg-[#FAF6F1] border border-[#E4D8CA] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
               <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-2">
-                Guest Testimonials · Placeholder Section
+                You Said About Us · Unique Moments
               </p>
-              <h2 className="font-serif text-2xl sm:text-3xl text-[#341F12]">
-                Verified Guest Reviews Ready for Integration
+              <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12]">
+                Memorable Stays & Celebrations
               </h2>
-              <p className="mt-3 text-sm text-[#685243] leading-relaxed">
-                In adherence to strict authenticity standards, no guest names, star ratings, or
-                review excerpts have been fabricated. This dedicated editorial showcase is structured
-                to display approved guest testimonials from The Centrum’s verified hospitality feed.
-              </p>
             </div>
-            <div className="shrink-0">
-              <Link
-                to="/contact-us"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-[#341F12] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#341F12] hover:text-[#FAF6F1] transition-colors"
-              >
-                Share Feedback <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+            <p className="text-xs text-[#685243] max-w-sm leading-relaxed">
+              Share your experience using{' '}
+              <span className="font-medium text-[#341F12]">{HOTEL_INFO.social.hashtag}</span> and tag{' '}
+              <span className="font-medium text-[#341F12]">{HOTEL_INFO.social.handle}</span>.
+            </p>
           </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {WEDDING_TESTIMONIALS.map((item, idx) => (
+              <Reveal key={item.author} delay={idx * 0.05}>
+                <blockquote className="bg-[#FAF6F1] border border-[#E4D8CA] p-7 h-full flex flex-col justify-between hover:border-[#77553C]/50 transition-colors">
+                  <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
+                  <footer className="mt-6 pt-4 border-t border-[#E4D8CA]">
+                    <div className="font-serif text-xl text-[#341F12]">{item.author}</div>
+                    <div className="text-xs uppercase tracking-wider text-[#70421C] mt-0.5">
+                      {item.occasion}
+                    </div>
+                  </footer>
+                </blockquote>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -634,10 +679,10 @@ export const HomePage: React.FC = () => {
 
             <Reveal delay={0.1} className="lg:col-span-7">
               <div className="bg-white border border-[#E4D8CA] divide-y divide-[#E4D8CA]">
-                {LUCKNOW_LANDMARKS.slice(0, 6).map((place) => (
+                {LUCKNOW_LANDMARKS.slice(0, 7).map((place) => (
                   <div
                     key={place.name}
-                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAF6F1]/70 transition-colors"
                   >
                     <div>
                       <div className="text-[11px] uppercase tracking-wider text-[#70421C]">
@@ -645,9 +690,12 @@ export const HomePage: React.FC = () => {
                       </div>
                       <h3 className="font-serif text-xl text-[#341F12]">{place.name}</h3>
                     </div>
-                    <p className="text-xs text-[#685243] sm:text-right max-w-xs">
-                      {place.approximateNote}
-                    </p>
+                    <div className="sm:text-right">
+                      <div className="text-sm font-medium text-[#341F12] tabular-nums">
+                        {place.approxTime}
+                      </div>
+                      <p className="text-xs text-[#685243] max-w-xs">{place.approximateNote}</p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -656,21 +704,36 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 11: FINAL BOOKING CTA */}
+      {/* SECTION 11: FINAL BOOKING CTA & DIRECT BOOKING BENEFITS */}
       <section className="py-20 sm:py-24 bg-[#F1EAE1] border-t border-[#E4D8CA]">
-        <div className="max-w-[1000px] mx-auto px-6 sm:px-8 text-center">
+        <div className="max-w-[1100px] mx-auto px-6 sm:px-8 text-center">
           <Reveal>
             <p className="text-xs tracking-[0.24em] uppercase text-[#70421C] mb-3">
-              Reservations & Enquiries
+              Reservations & Direct Benefits
             </p>
             <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12]">
               Your Next Extraordinary Stay Begins Here.
             </h2>
             <p className="mt-4 text-base text-[#685243] max-w-xl mx-auto leading-relaxed">
-              Connect with our reservations specialists for tailored stay recommendations, group
-              bookings, or celebratory enquiries.
+              Book direct for the best available rates, exclusive direct privileges, and zero hidden
+              booking fees. Check-in {HOTEL_INFO.checkInTime} · Check-out {HOTEL_INFO.checkOutTime}.
             </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+              {HOTEL_INFO.directBookingBenefits.map((benefit) => (
+                <div
+                  key={benefit.title}
+                  className="bg-[#FAF6F1] border border-[#E4D8CA] p-5 hover:border-[#77553C]/50 transition-colors"
+                >
+                  <div className="font-serif text-xl text-[#341F12]">{benefit.title}</div>
+                  <p className="mt-1.5 text-xs text-[#685243] leading-relaxed">
+                    {benefit.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <button
                 type="button"
                 onClick={() => openBooking()}

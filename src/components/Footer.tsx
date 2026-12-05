@@ -4,7 +4,11 @@ import { Phone, Mail, MapPin, ExternalLink } from 'lucide-react';
 import { CentrumLogo } from './CentrumLogo';
 import { DINING_VENUES, HOTEL_INFO, ROOMS } from '../data/hotelData';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenBooking?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   return (
     <footer className="bg-[#341F12] text-[#FAF6F1] border-t border-[#4A3121]">
       <div className="max-w-[1380px] mx-auto px-6 sm:px-8 py-16 sm:py-20">
@@ -23,6 +27,15 @@ export const Footer: React.FC = () => {
               {HOTEL_INFO.certification}
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs tracking-wider uppercase text-[#FAF6F1]/80">
+              {onOpenBooking && (
+                <button
+                  type="button"
+                  onClick={onOpenBooking}
+                  className="text-[#FAF6F1] underline underline-offset-4 decoration-[#D5B596] hover:text-[#D5B596] transition-colors uppercase"
+                >
+                  Stay Enquiry
+                </button>
+              )}
               <a
                 href={HOTEL_INFO.bookingEngineUrl}
                 target="_blank"
@@ -78,7 +91,19 @@ export const Footer: React.FC = () => {
               <li><Link to="/weddings-celebrations" className="hover:text-white transition-colors">Weddings</Link></li>
               <li><Link to="/meetings-events" className="hover:text-white transition-colors">Corporate Events</Link></li>
               <li><Link to="/offers" className="hover:text-white transition-colors">Offers</Link></li>
+              <li><Link to="/events" className="hover:text-white transition-colors">Experiences & Events</Link></li>
               <li><Link to="/travel-guide" className="hover:text-white transition-colors">Lucknow Guide</Link></li>
+              <li><Link to="/gallery" className="hover:text-white transition-colors">Gallery</Link></li>
+              <li>
+                <a
+                  href={HOTEL_INFO.careersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Careers
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -125,7 +150,7 @@ export const Footer: React.FC = () => {
                   {HOTEL_INFO.address.cityStatePin}
                 </p>
               </div>
-              <div className="flex items-center gap-2.5 text-xs">
+              <div className="flex items-center gap-2.5 text-xs tabular-nums">
                 <Phone className="w-4 h-4 text-[#D5B596] shrink-0" />
                 <div className="space-x-2">
                   <a href={`tel:${HOTEL_INFO.contact.generalTel}`} className="hover:text-white">
