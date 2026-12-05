@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/about-us</loc><priority>0.8</priority></url>
+  <url><loc>/accommodation</loc><priority>0.9</priority></url>
+  <url><loc>/accommodation/deluxe-room</loc><priority>0.8</priority></url>
+  <url><loc>/accommodation/premium-room</loc><priority>0.8</priority></url>
+  <url><loc>/accommodation/executive-suite</loc><priority>0.8</priority></url>
+  <url><loc>/accommodation/junior-suite</loc><priority>0.8</priority></url>
+  <url><loc>/accommodation/the-centrum-suite</loc><priority>0.8</priority></url>
+  <url><loc>/accommodation/the-centrum-villas</loc><priority>0.8</priority></url>
+  <url><loc>/dining</loc><priority>0.9</priority></url>
+  <url><loc>/dining/plum</loc><priority>0.8</priority></url>
+  <url><loc>/dining/dum</loc><priority>0.8</priority></url>
+  <url><loc>/dining/pendulum-bar</loc><priority>0.8</priority></url>
+  <url><loc>/dining/aurum</loc><priority>0.8</priority></url>
+  <url><loc>/wellness</loc><priority>0.8</priority></url>
+  <url><loc>/amenities</loc><priority>0.8</priority></url>
+  <url><loc>/weddings-celebrations</loc><priority>0.8</priority></url>
+  <url><loc>/meetings-events</loc><priority>0.8</priority></url>
+  <url><loc>/offers</loc><priority>0.7</priority></url>
+  <url><loc>/events</loc><priority>0.7</priority></url>
+  <url><loc>/news</loc><priority>0.7</priority></url>
+  <url><loc>/travel-guide</loc><priority>0.7</priority></url>
+  <url><loc>/gallery</loc><priority>0.7</priority></url>
+  <url><loc>/contact-us</loc><priority>0.8</priority></url>
+  <url><loc>/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>/terms-and-conditions</loc><priority>0.4</priority></url>
+  <url><loc>/refund-policy</loc><priority>0.4</priority></url>
+</urlset>

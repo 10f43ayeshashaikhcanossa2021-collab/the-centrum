@@ -1,0 +1,6 @@
+{
+  "name": "The Centrum, Lucknow",
+  "description": "Contemporary five-star hotel and resort in Sushant Golf City, Lucknow featuring 162 rooms, suites, villas, fine dining, Elysium Wellness Centre, and bespoke event spaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
