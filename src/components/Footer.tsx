@@ -10,7 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   return (
-    <footer className="bg-[#341F12] text-[#FAF6F1] border-t border-[#4A3121]">
+    <footer className="bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
       <div className="max-w-[1380px] mx-auto px-6 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
           {/* Brand Column */}

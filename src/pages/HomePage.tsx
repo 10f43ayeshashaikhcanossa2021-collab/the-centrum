@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight,
   Phone,
@@ -8,7 +9,7 @@ import {
   ExternalLink,
   Compass,
   Clock,
-  ChevronDown,
+  ArrowDown,
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import {
@@ -19,61 +20,18 @@ import {
   ROOMS,
   WEDDING_TESTIMONIALS,
 } from '../data/hotelData';
-import { EditorialImage } from '../components/EditorialImage';
-import { TiltCard } from '../components/TiltCard';
-import { Reveal } from '../components/Reveal';
+import { IntroCurtain } from '../components/IntroCurtain';
+import { SplitHeadline } from '../components/SplitHeadline';
+import { ClipRevealImage } from '../components/ClipRevealImage';
+import { PinnedExperienceGallery } from '../components/PinnedExperienceGallery';
 import { useBooking } from '../layouts/MainLayout';
+import { useSmoothScroll } from '../lib/lenisContext';
 
-const HIGHLIGHTS = [
-  {
-    index: '01',
-    title: 'Luxury Accommodation',
-    description: '162 contemporary rooms, suites, and private villas spanning 26.3 m² to 67 m².',
-    to: '/accommodation',
-    image: IMAGES.deluxeRoom,
-    focus: 'object-center',
-  },
-  {
-    index: '02',
-    title: 'Poolside Elegance',
-    description: 'Semi-Olympic outdoor swimming pool surrounded by serene resort decks and lawns.',
-    to: '/amenities',
-    image: IMAGES.poolView,
-    focus: 'object-center',
-  },
-  {
-    index: '03',
-    title: 'Elysium Wellness Centre',
-    description: 'Dedicated spa therapies, fitness studio, and tranquil yoga spaces for rejuvenation.',
-    to: '/wellness',
-    image: IMAGES.elysiumSpa,
-    focus: 'object-center',
-  },
-  {
-    index: '04',
-    title: 'Fine Dining',
-    description: 'Four culinary destinations spanning Awadhi heritage, multi-cuisine, rooftop lounge, and patisserie.',
-    to: '/dining',
-    image: IMAGES.dumDining,
-    focus: 'object-center',
-  },
-  {
-    index: '05',
-    title: 'Weddings & Celebrations',
-    description: 'Landscaped lawns, poolside settings, and bespoke banquet halls for milestone gatherings.',
-    to: '/weddings-celebrations',
-    image: IMAGES.weddingLawn,
-    focus: 'object-center',
-  },
-  {
-    index: '06',
-    title: 'Sports & Recreation',
-    description: 'Squash, billiards, table tennis, tennis court, and active leisure across the grounds.',
-    to: '/amenities',
-    image: IMAGES.squashCourt,
-    focus: 'object-center',
-  },
-];
+const SanctuaryCrest3D = React.lazy(() =>
+  import('../components/SanctuaryCrest3D').then((m) => ({ default: m.SanctuaryCrest3D }))
+);
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const HomePage: React.FC = () => {
   useDocumentMeta({
@@ -83,24 +41,31 @@ export const HomePage: React.FC = () => {
   });
 
   const { openBooking } = useBooking();
-  const shouldReduceMotion = useReducedMotion();
+  const { scrollTo } = useSmoothScroll();
+
+  const pageRef = useRef<HTMLDivElement>(null);
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const heroMediaRef = useRef<HTMLDivElement>(null);
+  const heroContentRef = useRef<HTMLDivElement>(null);
+  const heroSubCopyRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const weddingSectionRef = useRef<HTMLElement>(null);
+  const celebrationBgRef = useRef<HTMLImageElement>(null);
+
   const [useFallbackImage, setUseFallbackImage] = useState(false);
-
-  const { scrollY } = useScroll();
-  const heroScale = useTransform(scrollY, [0, 750], [1, 1.09]);
-  const heroY = useTransform(scrollY, [0, 750], [0, 90]);
-  const heroContentOpacity = useTransform(scrollY, [0, 480], [1, 0.25]);
-
-  const { scrollYProgress: weddingProgress } = useScroll({
-    target: weddingSectionRef,
-    offset: ['start end', 'end start'],
+  const [introDone, setIntroDone] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    return sessionStorage.getItem('centrum_intro_played') === '1';
   });
-  const weddingBgY = useTransform(weddingProgress, [0, 1], [-28, 28]);
 
+  // Video playback & reduced-motion check
   useEffect(() => {
-    if (shouldReduceMotion) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setUseFallbackImage(true);
+      return;
+    }
+
     const video = videoRef.current;
     if (!video) return;
 
@@ -111,19 +76,159 @@ export const HomePage: React.FC = () => {
         setUseFallbackImage(true);
       });
     }
-  }, [shouldReduceMotion]);
+  }, []);
 
-  const showFallback = Boolean(shouldReduceMotion) || useFallbackImage;
+  // GSAP ScrollTrigger Choreography
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      // Hero gentle entry zoom + scrubbed parallax depth on scroll
+      if (heroMediaRef.current && heroSectionRef.current) {
+        gsap.fromTo(
+          heroMediaRef.current,
+          { scale: 1.08 },
+          { scale: 1.0, duration: 2.2, ease: 'power2.out' }
+        );
+
+        mm.add('(min-width: 768px)', () => {
+          gsap.to(heroMediaRef.current, {
+            yPercent: 12,
+            scale: 1.1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSectionRef.current,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true,
+            },
+          });
+
+          if (heroContentRef.current) {
+            gsap.to(heroContentRef.current, {
+              y: -36,
+              opacity: 0.25,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroSectionRef.current,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: true,
+              },
+            });
+          }
+        });
+      }
+
+      // Celebrations atmospheric parallax background
+      if (celebrationBgRef.current) {
+        mm.add('(min-width: 1024px)', () => {
+          gsap.fromTo(
+            celebrationBgRef.current,
+            { yPercent: -8, scale: 1.08 },
+            {
+              yPercent: 8,
+              scale: 1.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: celebrationBgRef.current?.parentElement,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.1,
+              },
+            }
+          );
+        });
+      }
+
+      // Subtle scroll-depth drift on staggered Collection copy blocks
+      mm.add('(min-width: 1024px)', () => {
+        gsap.utils.toArray<HTMLElement>('[data-collection-copy]').forEach((card) => {
+          gsap.fromTo(
+            card,
+            { y: 24, opacity: 0.88 },
+            {
+              y: -18,
+              opacity: 1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.15,
+              },
+            }
+          );
+        });
+      });
+
+      // Staggered editorial blocks (metrics, testimonials, landmarks)
+      gsap.utils.toArray<HTMLElement>('[data-stagger-group]').forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('[data-stagger-item]');
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: group,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+      });
+    }, pageRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Reveal hero body & CTA cleanly right after intro finishes
+  useEffect(() => {
+    if (!introDone || !heroSubCopyRef.current) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      gsap.set(heroSubCopyRef.current, { opacity: 1, y: 0 });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        heroSubCopyRef.current,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.9, delay: 0.18, ease: 'power3.out' }
+      );
+    }, heroSubCopyRef);
+
+    return () => ctx.revert();
+  }, [introDone]);
 
   return (
-    <div>
-      {/* SECTION 1 & 2: CINEMATIC VIDEO HERO */}
-      <section className="relative min-h-[94vh] flex items-end pb-14 sm:pb-24 pt-28 overflow-hidden bg-[#1F1108] text-[#FAF6F1]">
-        <motion.div
-          style={shouldReduceMotion ? undefined : { scale: heroScale, y: heroY }}
-          className="absolute inset-0 origin-center"
+    <div ref={pageRef} className="bg-[#0B0907] text-[#FAF6F1]">
+      <IntroCurtain onComplete={() => setIntroDone(true)} />
+
+      {/* =========================================================================
+          CHAPTER 1: CINEMATIC FULL-SCREEN SHOWREEL HERO
+      ========================================================================= */}
+      <section
+        ref={heroSectionRef}
+        className="relative min-h-[100svh] flex items-end pb-12 sm:pb-20 pt-28 overflow-hidden bg-[#0B0907] text-[#FAF6F1]"
+      >
+        <div
+          ref={heroMediaRef}
+          className="absolute inset-0 origin-center will-change-transform"
         >
-          {/* Poster / fallback layer behind video and for reduced-motion or blocked autoplay */}
           <img
             src={IMAGES.heroResort}
             alt="The Centrum, Lucknow hotel exterior and landscaped courtyard"
@@ -131,7 +236,7 @@ export const HomePage: React.FC = () => {
             className="w-full h-full object-cover object-center"
           />
 
-          {!showFallback && (
+          {!useFallbackImage && (
             <video
               ref={videoRef}
               autoPlay
@@ -147,128 +252,159 @@ export const HomePage: React.FC = () => {
               <source src="/videos/centrum-showreel.mp4" type="video/mp4" />
             </video>
           )}
-        </motion.div>
+        </div>
 
-        {/* Measured multi-stop scrim for crisp luxury editorial contrast */}
+        {/* Measured obsidian gradient scrims */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1F1108] via-[#1F1108]/55 to-[#1F1108]/35"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B0907] via-[#0B0907]/50 to-[#0B0907]/30"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1F1108]/85 via-[#1F1108]/35 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B0907]/85 via-[#0B0907]/35 to-transparent"
         />
 
-        {/* Subtle editorial frame accent on wide viewports */}
+        {/* Hairline champagne outer margin frame on desktop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute inset-x-8 top-24 bottom-8 border border-[#FAF6F1]/10"
+          className="pointer-events-none hidden lg:block absolute inset-x-8 top-24 bottom-8 border border-[#E5CFAF]/12"
         />
 
-        <motion.div
-          style={shouldReduceMotion ? undefined : { opacity: heroContentOpacity }}
-          className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-8 w-full"
+        <div
+          ref={heroContentRef}
+          className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 w-full will-change-transform"
         >
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-3xl"
-          >
-            <p className="text-xs tracking-[0.28em] uppercase text-[#D5B596] mb-4">
+          <div className="max-w-4xl">
+            <p className="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#C49B66] mb-5">
               Sushant Golf City · Lucknow
             </p>
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-[72px] leading-[1.03] font-normal tracking-tight text-[#FAF6F1]">
-              Experience a New Dimension of Luxury.
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-[#FAF6F1]/85 max-w-xl leading-relaxed">
-              Discover contemporary elegance, exceptional hospitality, and moments of relaxation at
-              The Centrum, Lucknow.
-            </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => openBooking()}
-                className="px-7 py-3.5 bg-[#FAF6F1] text-[#341F12] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#D5B596] hover:text-[#1F1108] transition-colors whitespace-nowrap"
-              >
-                Book a Stay
-              </button>
-              <a
-                href="#hotel-introduction"
-                className="inline-flex items-center gap-2 px-7 py-3.5 border border-[#FAF6F1]/45 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 hover:border-[#D5B596] transition-colors whitespace-nowrap"
-              >
-                Explore the Hotel <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+            {introDone ? (
+              <SplitHeadline
+                as="h1"
+                immediate
+                delay={0.05}
+                segments={[
+                  { text: 'Experience a New Dimension of' },
+                  { text: 'Luxury.', italic: true, className: 'text-[#E5CFAF]' },
+                ]}
+                className="text-4xl sm:text-6xl lg:text-[78px] leading-[1.02] text-[#FAF6F1]"
+              />
+            ) : (
+              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[78px] leading-[1.02] font-normal text-[#FAF6F1] opacity-0">
+                Experience a New Dimension of <span className="italic text-[#E5CFAF]">Luxury.</span>
+              </h1>
+            )}
+
+            <div ref={heroSubCopyRef} className={introDone ? 'opacity-100' : 'opacity-0'}>
+              <p className="mt-6 text-base sm:text-lg text-[#FAF6F1]/82 max-w-xl leading-relaxed">
+                Contemporary architecture, serene courtyard lawns, fine dining, and restorative
+                wellness inside six acres of five-star stillness in Lucknow.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => openBooking()}
+                  className="px-8 py-4 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.22em] font-medium hover:bg-[#FAF6F1] transition-colors whitespace-nowrap"
+                >
+                  Book a Stay
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo('#hotel-introduction')}
+                  className="inline-flex items-center gap-2.5 px-8 py-4 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.22em] font-medium hover:bg-white/10 hover:border-[#E5CFAF] transition-colors whitespace-nowrap"
+                >
+                  Explore the Estate <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
-          </motion.div>
+          </div>
 
           <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#FAF6F1]/75">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>Five-Star Certified Resort</span>
+              <span>Five-Star HRACC Certified Resort</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">162 Rooms, Suites & Villas</span>
               <span aria-hidden="true">·</span>
-              <span>Sushant Golf City, Lucknow</span>
+              <span>Sushant Golf City</span>
             </div>
-            <a
-              href="#hotel-introduction"
-              aria-label="Scroll to Hotel Introduction"
-              className="inline-flex items-center gap-2 text-[#D5B596] hover:text-white transition-colors self-start sm:self-auto"
+
+            <button
+              type="button"
+              onClick={() => scrollTo('#hotel-introduction')}
+              aria-label="Scroll to Sanctuary Introduction"
+              className="inline-flex items-center gap-2.5 text-[#E5CFAF] hover:text-white transition-colors self-start sm:self-auto tracking-[0.2em] uppercase text-[11px]"
             >
               <span>Scroll to Discover</span>
-              <ChevronDown className="w-4 h-4 animate-bounce" />
-            </a>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </button>
           </div>
-        </motion.div>
+        </div>
       </section>
 
-      {/* SECTION 3: HOTEL INTRODUCTION */}
-      <section id="hotel-introduction" className="py-20 sm:py-28 bg-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
+      {/* =========================================================================
+          CHAPTER 2: BRIGHT IVORY SANCTUARY INTRODUCTION (LIGHT CONTRAST CHAPTER)
+      ========================================================================= */}
+      <section
+        id="hotel-introduction"
+        className="relative py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]"
+      >
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-            <Reveal className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs tracking-[0.24em] uppercase text-[#70421C] mb-3">
+            <div className="lg:col-span-6 flex flex-col justify-center">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-4">
                 Contemporary Five-Star Sanctuary
               </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12] leading-[1.12]">
-                Architectural Calm in Sushant Golf City, Lucknow.
-              </h2>
-              <p className="mt-6 text-base text-[#685243] leading-relaxed">
+
+              <SplitHeadline
+                as="h2"
+                segments={[
+                  { text: 'Where Contemporary' },
+                  { text: 'Architecture', italic: true, className: 'text-[#70421C]' },
+                  { text: 'Meets Stillness.' },
+                ]}
+                className="text-3xl sm:text-5xl lg:text-[54px] text-[#241811] leading-[1.08]"
+              />
+
+              <p className="mt-7 text-base text-[#685243] leading-relaxed max-w-xl">
                 Nestled within six acres of serene landscaped grounds in Sushant Golf City, The
                 Centrum reimagines urban resort living in Uttar Pradesh’s capital. Certified as a
                 five-star property by the Ministry of Tourism, Government of India following HRACC
-                recommendation, the hotel pairs contemporary architecture with tranquil courtyards.
+                recommendation, the estate pairs modern architectural calm with tranquil courtyards.
               </p>
-              <p className="mt-4 text-base text-[#685243] leading-relaxed">
+              <p className="mt-4 text-base text-[#685243] leading-relaxed max-w-xl">
                 Across 162 guest rooms, 30 handcrafted suites, and 10 private villas, guests
                 encounter bespoke timber finishes, private balconies, four signature dining venues,
                 and the restorative Elysium Wellness Centre.
               </p>
 
-              <div className="mt-10 pt-8 border-t border-[#E4D8CA] grid grid-cols-2 sm:grid-cols-4 gap-6">
-                <div>
-                  <div className="font-serif text-3xl text-[#341F12] tabular-nums">6 Acres</div>
+              <div
+                data-stagger-group
+                className="mt-10 pt-8 border-t border-[#E4D8CA] grid grid-cols-2 sm:grid-cols-4 gap-6"
+              >
+                <div data-stagger-item>
+                  <div className="font-serif text-3xl text-[#241811] tabular-nums">6 Acres</div>
                   <div className="text-xs text-[#685243] mt-1">Landscaped Resort Estate</div>
                 </div>
-                <div>
-                  <div className="font-serif text-3xl text-[#341F12] tabular-nums">162</div>
+                <div data-stagger-item>
+                  <div className="font-serif text-3xl text-[#241811] tabular-nums">162</div>
                   <div className="text-xs text-[#685243] mt-1">Rooms, Suites & Villas</div>
                 </div>
-                <div>
-                  <div className="font-serif text-3xl text-[#341F12] tabular-nums">4</div>
+                <div data-stagger-item>
+                  <div className="font-serif text-3xl text-[#241811] tabular-nums">4</div>
                   <div className="text-xs text-[#685243] mt-1">Culinary Destinations</div>
                 </div>
-                <div>
-                  <div className="font-serif text-3xl text-[#341F12]">5-Star</div>
+                <div data-stagger-item>
+                  <div className="font-serif text-3xl text-[#241811]">5-Star</div>
                   <div className="text-xs text-[#685243] mt-1">Ministry of Tourism Certified</div>
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-6">
+              <div className="mt-9 flex flex-wrap items-center gap-7">
                 <Link
                   to="/about-us"
-                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#341F12] hover:text-[#70421C] transition-colors"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-medium text-[#241811] border-b border-[#241811] pb-1 hover:text-[#70421C] hover:border-[#70421C] transition-colors"
                 >
                   Read Our Story <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -276,377 +412,434 @@ export const HomePage: React.FC = () => {
                   href={HOTEL_INFO.virtualTourUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#70421C] hover:text-[#341F12] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#70421C] hover:text-[#241811] transition-colors"
                 >
                   Official Virtual Tour <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.1} className="lg:col-span-6">
-              <EditorialImage
+            <div className="lg:col-span-6">
+              <ClipRevealImage
                 src="/assets/aistudio/images__18__2cfdfe8f.jpg"
                 alt="Aerial view of The Centrum, Lucknow resort, lawns, and outdoor sports courts"
                 objectPosition="object-[50%_25%]"
-                className="h-full min-h-[420px] lg:min-h-[580px] border border-[#E4D8CA]"
+                revealDirection="center"
+                parallax
                 priority
+                className="h-full min-h-[420px] lg:min-h-[600px] border border-[#E4D8CA]"
               />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 4: HOTEL HIGHLIGHTS */}
-      <section className="py-20 sm:py-24 bg-[#F1EAE1] border-b border-[#E4D8CA]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <p className="text-xs tracking-[0.24em] uppercase text-[#70421C] mb-2">
-                Curated Resort Living
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12]">
-                The Centrum Highlights
-              </h2>
             </div>
-            <p className="text-sm text-[#685243] max-w-md leading-relaxed">
-              Every wing of the property balances quiet sanctuary with thoughtfully appointed
-              recreation, dining, and celebration spaces.
-            </p>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {HIGHLIGHTS.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 0.05}>
-                <TiltCard className="bg-[#FAF6F1] border border-[#E4D8CA] h-full group">
-                  <Link to={item.to} className="flex flex-col h-full">
-                    <div className="overflow-hidden aspect-[4/3]">
-                      <EditorialImage
-                        src={item.image}
-                        alt={item.title}
-                        objectPosition={item.focus}
-                        className="w-full h-full"
-                        imgClassName="transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="text-xs text-[#70421C] tracking-widest mb-2 tabular-nums">
-                          {item.index}.
-                        </div>
-                        <h3 className="font-serif text-2xl text-[#341F12] group-hover:text-[#70421C] transition-colors">
-                          {item.title}
-                        </h3>
-                        <p className="mt-2.5 text-sm text-[#685243] leading-relaxed">
-                          {item.description}
-                        </p>
-                      </div>
-                      <div className="mt-5 pt-4 border-t border-[#E4D8CA] flex items-center justify-between text-xs uppercase tracking-[0.18em] text-[#341F12]">
-                        <span>Discover</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                      </div>
-                    </div>
-                  </Link>
-                </TiltCard>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 5: ACCOMMODATION PREVIEW (ALL 6 CATEGORIES) */}
-      <section className="py-20 sm:py-28 bg-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+      {/* =========================================================================
+          CHAPTER 3: DEEP OBSIDIAN "THE COLLECTION" STAGGERED ROOM SHOWCASE
+      ========================================================================= */}
+      <section className="relative py-24 sm:py-36 bg-[#0B0907] text-[#FAF6F1]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-white/10">
             <div>
-              <p className="text-xs tracking-[0.24em] uppercase text-[#70421C] mb-2">
+              <p className="text-[11px] tracking-[0.3em] uppercase text-[#C49B66] mb-4">
                 Six Distinct Sanctuaries
               </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12]">
-                Rooms, Suites & Private Villas
-              </h2>
-            </div>
-            <Link
-              to="/accommodation"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-[#341F12] border-b border-[#341F12] pb-1 hover:text-[#70421C] hover:border-[#70421C] transition-colors self-start md:self-auto"
-            >
-              Compare All 6 Categories <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {ROOMS.map((room, idx) => (
-              <Reveal key={room.slug} delay={idx * 0.05}>
-                <TiltCard className="bg-white border border-[#E4D8CA] flex flex-col h-full group">
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <EditorialImage
-                      src={room.image}
-                      alt={`${room.name} at The Centrum, Lucknow`}
-                      objectPosition={room.imageFocus}
-                      className="w-full h-full"
-                      imgClassName="transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs text-[#685243] mb-2 tabular-nums">
-                        <span>{room.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{room.area}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{room.view}</span>
-                      </div>
-                      <h3 className="font-serif text-2xl text-[#341F12]">{room.name}</h3>
-                      <p className="mt-2.5 text-sm text-[#685243] leading-relaxed">
-                        {room.description}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-5 border-t border-[#E4D8CA] space-y-4">
-                      <div className="text-xs text-[#70421C] font-medium">
-                        Check availability and rates
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <Link
-                          to={`/accommodation/${room.slug}`}
-                          className="flex-1 text-center py-2.5 border border-[#341F12] text-[#341F12] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#341F12] hover:text-[#FAF6F1] transition-colors whitespace-nowrap"
-                        >
-                          Explore Room
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => openBooking(room.name)}
-                          className="flex-1 text-center py-2.5 bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#1F1108] transition-colors whitespace-nowrap"
-                        >
-                          Enquire
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: DINING EXPERIENCES */}
-      <section className="py-20 sm:py-28 bg-[#341F12] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-2">
-                Culinary Destinations
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#FAF6F1]">
-                Four Distinct Dining Worlds
-              </h2>
-            </div>
-            <Link
-              to="/dining"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D5B596] hover:text-white transition-colors self-start md:self-auto"
-            >
-              Explore All Venues <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </Reveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {DINING_VENUES.map((venue, idx) => (
-              <Reveal key={venue.slug} delay={idx * 0.06}>
-                <TiltCard className="border border-white/15 bg-[#1F1108] group overflow-hidden">
-                  <Link to={`/dining/${venue.slug}`} className="grid grid-cols-1 sm:grid-cols-12">
-                    <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto sm:min-h-[260px]">
-                      <EditorialImage
-                        src={venue.image}
-                        alt={`${venue.name} – ${venue.subtitle}`}
-                        objectPosition={venue.imageFocus}
-                        className="w-full h-full"
-                        imgClassName="transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
-                      <div>
-                        <div className="text-xs text-[#D5B596] tracking-wider uppercase">
-                          {venue.subtitle}
-                        </div>
-                        <h3 className="font-serif text-3xl text-[#FAF6F1] mt-1 group-hover:text-[#D5B596] transition-colors">
-                          {venue.name}
-                        </h3>
-                        <p className="mt-3 text-sm text-[#FAF6F1]/75 leading-relaxed">
-                          {venue.shortDescription}
-                        </p>
-                      </div>
-                      <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-[#FAF6F1]/70">
-                        <span className="inline-flex items-center gap-1.5 tabular-nums">
-                          {venue.timings ? (
-                            <>
-                              <Clock className="w-3.5 h-3.5 text-[#D5B596]" /> {venue.timings}
-                            </>
-                          ) : (
-                            venue.setting
-                          )}
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-[#D5B596] uppercase tracking-widest">
-                          View Venue <ArrowRight className="w-3.5 h-3.5" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 7: WELLNESS & RECREATION */}
-      <section className="py-20 sm:py-28 bg-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-            <Reveal className="lg:col-span-6">
-              <EditorialImage
-                src={IMAGES.elysiumSpa}
-                alt="Elysium Wellness Centre serene limestone and water reflection sanctuary"
-                className="h-full min-h-[380px] lg:min-h-[500px] border border-[#E4D8CA]"
+              <SplitHeadline
+                as="h2"
+                segments={[
+                  { text: 'The' },
+                  { text: 'Collection', italic: true, className: 'text-[#E5CFAF]' },
+                ]}
+                className="text-5xl sm:text-7xl lg:text-[84px] leading-[0.98] text-[#FAF6F1]"
               />
-            </Reveal>
-            <Reveal delay={0.1} className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs tracking-[0.24em] uppercase text-[#70421C] mb-3">
-                Wellness & Active Leisure
-              </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12] leading-[1.12]">
-                Elysium Wellness Centre & Recreation
-              </h2>
-              <p className="mt-5 text-base text-[#685243] leading-relaxed">
-                Designed as a sanctuary within a sanctuary, Elysium Wellness Centre invites guests
-                to slow their pace through spa therapies, guided yoga, a fully equipped fitness
-                studio, and laps across our semi-Olympic outdoor swimming pool.
-              </p>
+            </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-y-4 gap-x-6 py-6 border-y border-[#E4D8CA] text-sm text-[#241811]">
-                <div>Elysium Spa Therapies</div>
-                <div>Semi-Olympic Swimming Pool</div>
-                <div>Modern Fitness Centre</div>
-                <div>Yoga & Mindfulness</div>
-                <div>Squash & Billiards</div>
-                <div>Table Tennis & Tennis</div>
-              </div>
+            <div className="lg:text-right max-w-md space-y-4">
+              <p className="text-sm text-[#FAF6F1]/70 leading-relaxed">
+                From calm balcony guestrooms to residential courtyard villas along private garden
+                walkways, every space pairs warm timber texture with restorative proportion.
+              </p>
+              <Link
+                to="/accommodation"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#E5CFAF] hover:text-white border-b border-[#C49B66]/45 pb-1 transition-colors"
+              >
+                Compare All 6 Categories <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link
-                  to="/wellness"
-                  className="px-6 py-3 bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1F1108] transition-colors"
+          {/* Alternating staggered asymmetric showcases matching the reference rhythm */}
+          <div className="mt-16 sm:mt-24 space-y-24 sm:space-y-32">
+            {ROOMS.map((room, idx) => {
+              const isReversed = idx % 2 === 1;
+              const numLabel = String(idx + 1).padStart(2, '0');
+
+              return (
+                <article
+                  key={room.slug}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
                 >
-                  Explore Elysium
-                </Link>
-                <Link
-                  to="/amenities"
-                  className="px-6 py-3 border border-[#341F12] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#F1EAE1] transition-colors"
-                >
-                  View All Amenities
-                </Link>
-              </div>
-            </Reveal>
+                  <div
+                    className={`lg:col-span-7 ${
+                      isReversed ? 'lg:order-2' : 'lg:order-1'
+                    }`}
+                  >
+                    <Link
+                      to={`/accommodation/${room.slug}`}
+                      aria-label={`Explore ${room.name}`}
+                      className="block group relative border border-[#C49B66]/20 hover:border-[#C49B66]/60 transition-colors"
+                    >
+                      <ClipRevealImage
+                        src={room.image}
+                        alt={`${room.name} at The Centrum, Lucknow`}
+                        objectPosition={room.imageFocus}
+                        parallax
+                        revealDirection={isReversed ? 'center' : 'up'}
+                        className="aspect-[16/10] w-full"
+                        imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    </Link>
+                  </div>
+
+                  <div
+                    data-collection-copy
+                    className={`lg:col-span-5 ${
+                      isReversed ? 'lg:order-1 lg:pr-6' : 'lg:order-2 lg:pl-6'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 text-xs tracking-[0.26em] uppercase text-[#C49B66] tabular-nums mb-4">
+                      <span>{numLabel}</span>
+                      <span className="w-8 h-px bg-[#C49B66]/45" aria-hidden="true" />
+                      <span>{room.category}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{room.area}</span>
+                    </div>
+
+                    <h3 className="font-serif text-3xl sm:text-5xl text-[#FAF6F1] font-normal leading-tight">
+                      <Link
+                        to={`/accommodation/${room.slug}`}
+                        className="hover:text-[#E5CFAF] transition-colors"
+                      >
+                        {room.name}
+                      </Link>
+                    </h3>
+
+                    <p className="mt-3 font-serif italic text-lg text-[#E5CFAF]/85">
+                      {room.tagline}
+                    </p>
+
+                    <p className="mt-4 text-sm text-[#FAF6F1]/72 leading-relaxed">
+                      {room.description}
+                    </p>
+
+                    <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#FAF6F1]/65">
+                      <span>{room.view}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{room.layoutType}</span>
+                    </div>
+
+                    <div className="mt-8 flex flex-wrap items-center gap-4">
+                      <Link
+                        to={`/accommodation/${room.slug}`}
+                        className="inline-flex items-center gap-2 px-6 py-3 border border-[#E5CFAF]/40 text-[#E5CFAF] text-xs uppercase tracking-[0.2em] hover:bg-[#E5CFAF] hover:text-[#0B0907] transition-colors whitespace-nowrap"
+                      >
+                        Explore Sanctuary <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => openBooking(room.name)}
+                        className="px-6 py-3 bg-[#1F1711] border border-white/15 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] hover:border-[#C49B66] hover:text-[#E5CFAF] transition-colors whitespace-nowrap"
+                      >
+                        Check Availability
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* SECTION 8: WEDDINGS & EVENTS WITH SUBTLE DEPTH PARALLAX */}
-      <section
-        ref={weddingSectionRef}
-        className="relative py-24 sm:py-32 bg-[#1F1108] text-[#FAF6F1] overflow-hidden"
-      >
-        <motion.img
-          style={shouldReduceMotion ? undefined : { y: weddingBgY }}
+      {/* =========================================================================
+          CHAPTER 4: GSAP PINNED HORIZONTAL GALLERY
+      ========================================================================= */}
+      <PinnedExperienceGallery />
+
+      {/* =========================================================================
+          CHAPTER 5: BRIGHT IVORY "CULINARY POETRY" TRANSITION
+      ========================================================================= */}
+      <section className="py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 border-b border-[#E4D8CA]">
+            <div>
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-3">
+                Four Signature Dining Worlds
+              </p>
+              <SplitHeadline
+                as="h2"
+                segments={[
+                  { text: 'Culinary' },
+                  { text: 'Poetry', italic: true, className: 'text-[#70421C]' },
+                ]}
+                className="text-5xl sm:text-7xl lg:text-[78px] leading-[0.98] text-[#241811]"
+              />
+            </div>
+
+            <div className="max-w-md space-y-4">
+              <p className="text-sm text-[#685243] leading-relaxed">
+                From royal slow-cooked Awadhi traditions at Dum and an all-day live kitchen at
+                Plum to rooftop cocktails at Pendulum Bar and artisan patisserie craftsmanship at
+                Aurum.
+              </p>
+              <Link
+                to="/dining"
+                className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-medium text-[#241811] border-b border-[#241811] pb-1 hover:text-[#70421C] hover:border-[#70421C] transition-colors"
+              >
+                Explore All Venues <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+            {DINING_VENUES.map((venue, idx) => (
+              <article
+                key={venue.slug}
+                className={`group flex flex-col justify-between bg-[#F1EAE1] border border-[#E4D8CA] hover:border-[#77553C]/50 transition-colors ${
+                  idx % 2 === 1 ? 'md:mt-10' : ''
+                }`}
+              >
+                <Link to={`/dining/${venue.slug}`} className="block overflow-hidden">
+                  <ClipRevealImage
+                    src={venue.image}
+                    alt={`${venue.name} – ${venue.subtitle}`}
+                    objectPosition={venue.imageFocus}
+                    parallax
+                    revealDirection={idx % 2 === 0 ? 'up' : 'center'}
+                    className="aspect-[16/10]"
+                    imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                </Link>
+
+                <div className="p-7 sm:p-9 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#70421C] uppercase tracking-[0.2em]">
+                      <span>{venue.subtitle}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[#685243] normal-case tracking-normal tabular-nums">
+                        <Clock className="w-3.5 h-3.5 text-[#70421C]" /> {venue.timings}
+                      </span>
+                    </div>
+
+                    <h3 className="font-serif text-3xl sm:text-4xl text-[#241811] mt-2">
+                      <Link
+                        to={`/dining/${venue.slug}`}
+                        className="group-hover:text-[#70421C] transition-colors"
+                      >
+                        {venue.name}
+                      </Link>
+                    </h3>
+
+                    <p className="mt-3 text-sm text-[#685243] leading-relaxed">
+                      {venue.shortDescription}
+                    </p>
+                  </div>
+
+                  <div className="mt-7 pt-5 border-t border-[#E4D8CA] flex items-center justify-between">
+                    <span className="text-xs text-[#685243]">{venue.cuisine}</span>
+                    <Link
+                      to={`/dining/${venue.slug}`}
+                      className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] font-medium text-[#241811] hover:text-[#70421C] transition-colors"
+                    >
+                      View Venue <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          CHAPTER 6: DARK CELEBRATIONS PARALLAX & SUBTLE 3D SANCTUARY CREST
+      ========================================================================= */}
+      <section className="relative py-28 sm:py-36 bg-[#0B0907] text-[#FAF6F1] overflow-hidden">
+        <img
+          ref={celebrationBgRef}
           src={IMAGES.weddingLawn}
           alt="The Forum Lawn and wedding venue at The Centrum, Lucknow"
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 w-full h-[118%] -top-[9%] object-cover object-center opacity-40"
+          className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover object-center opacity-35 will-change-transform"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1F1108] via-[#1F1108]/85 to-[#1F1108]/60"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B0907] via-[#0B0907]/85 to-[#0B0907]/60"
         />
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-8">
-          <Reveal className="max-w-2xl">
-            <p className="text-xs tracking-[0.24em] uppercase text-[#D5B596] mb-3">
-              Celebrations & Conferences
-            </p>
-            <h2 className="font-serif text-3xl sm:text-5xl leading-[1.12]">
-              Weddings, Lawn Receptions & Executive Gatherings
-            </h2>
-            <p className="mt-5 text-base text-[#FAF6F1]/80 leading-relaxed">
-              From intimate pre-wedding ceremonies and starlit poolside receptions to structured
-              corporate summits, The Centrum offers expansive landscaped lawns, refined banquet
-              halls, and dedicated event hospitality.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                to="/weddings-celebrations"
-                className="px-7 py-3.5 bg-[#FAF6F1] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#D5B596] hover:text-[#1F1108] transition-colors"
-              >
-                Plan Your Event
-              </Link>
-              <Link
-                to="/meetings-events"
-                className="px-7 py-3.5 border border-[#FAF6F1]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-white/10 transition-colors"
-              >
-                Corporate Meetings
-              </Link>
+        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-8">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-4">
+                Celebrations & Conferences
+              </p>
+              <SplitHeadline
+                as="h2"
+                segments={[
+                  { text: 'Weddings, Lawn Receptions &' },
+                  { text: 'Executive Gatherings', italic: true, className: 'text-[#E5CFAF]' },
+                ]}
+                className="text-3xl sm:text-5xl lg:text-[54px] leading-[1.08] text-[#FAF6F1]"
+              />
+              <p className="mt-6 text-base text-[#FAF6F1]/78 max-w-2xl leading-relaxed">
+                From intimate pre-wedding ceremonies and starlit poolside receptions on landscaped
+                lawns to structured corporate summits across refined indoor ballrooms and boardrooms,
+                every occasion unfolds with dedicated banquet hospitality.
+              </p>
+
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Link
+                  to="/weddings-celebrations"
+                  className="px-7 py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
+                >
+                  Plan Your Event
+                </Link>
+                <Link
+                  to="/meetings-events"
+                  className="px-7 py-3.5 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-colors"
+                >
+                  Corporate Meetings
+                </Link>
+              </div>
             </div>
-          </Reveal>
+
+            <div className="lg:col-span-4 flex lg:justify-end">
+              <div className="flex flex-col items-start lg:items-center gap-3">
+                <React.Suspense
+                  fallback={
+                    <div className="w-44 h-44 sm:w-52 sm:h-52 border border-[#C49B66]/20 bg-[#14100C]/60" />
+                  }
+                >
+                  <SanctuaryCrest3D />
+                </React.Suspense>
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#C49B66]/80">
+                  Interactive Centrum Seal · Move Pointer
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Overlapping Elysium Wellness & Active Leisure band */}
+          <div className="mt-24 pt-16 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6">
+              <ClipRevealImage
+                src={IMAGES.elysiumSpa}
+                alt="Elysium Wellness Centre serene limestone and water reflection sanctuary"
+                parallax
+                revealDirection="left"
+                className="aspect-[16/10] border border-[#C49B66]/20"
+              />
+            </div>
+
+            <div className="lg:col-span-6">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-3">
+                Wellness & Active Leisure
+              </p>
+              <h3 className="font-serif text-3xl sm:text-5xl text-[#FAF6F1] leading-[1.12]">
+                Elysium Wellness Centre &{' '}
+                <span className="italic text-[#E5CFAF]">Recreation</span>
+              </h3>
+              <p className="mt-5 text-sm sm:text-base text-[#FAF6F1]/75 leading-relaxed">
+                Designed as a sanctuary within a sanctuary, Elysium invites guests to slow their
+                pace through spa therapies, salon grooming, guided yoga, a modern fitness studio,
+                and laps across our semi-Olympic swimming pool.
+              </p>
+
+              <div className="mt-7 grid grid-cols-2 gap-y-3.5 gap-x-6 py-5 border-y border-white/10 text-sm text-[#FAF6F1]/85">
+                <div>Elysium Spa & Salon</div>
+                <div>Semi-Olympic Pool</div>
+                <div>Fitness & Yoga Studios</div>
+                <div>Squash & Billiards</div>
+                <div>Table Tennis Arena</div>
+                <div>Outdoor Tennis & Basketball</div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link
+                  to="/wellness"
+                  className="px-6 py-3 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#FAF6F1] transition-colors"
+                >
+                  Explore Elysium
+                </Link>
+                <Link
+                  to="/amenities"
+                  className="px-6 py-3 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-white/10 transition-colors"
+                >
+                  View All Amenities
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 9: VERIFIED GUEST TESTIMONIALS */}
-      <section className="py-16 sm:py-24 bg-[#F1EAE1] border-y border-[#E4D8CA]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      {/* =========================================================================
+          CHAPTER 7: VERIFIED TESTIMONIALS & LUCKNOW CONNECTIVITY
+      ========================================================================= */}
+      <section className="py-20 sm:py-28 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="text-xs tracking-[0.22em] uppercase text-[#70421C] mb-2">
+              <p className="text-[11px] tracking-[0.26em] uppercase text-[#70421C] mb-2">
                 You Said About Us · Unique Moments
               </p>
-              <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12]">
-                Memorable Stays & Celebrations
-              </h2>
+              <SplitHeadline
+                as="h2"
+                segments={[
+                  { text: 'Memorable Stays &' },
+                  { text: 'Celebrations', italic: true, className: 'text-[#70421C]' },
+                ]}
+                className="text-3xl sm:text-5xl text-[#241811]"
+              />
             </div>
             <p className="text-xs text-[#685243] max-w-sm leading-relaxed">
               Share your experience using{' '}
-              <span className="font-medium text-[#341F12]">{HOTEL_INFO.social.hashtag}</span> and tag{' '}
-              <span className="font-medium text-[#341F12]">{HOTEL_INFO.social.handle}</span>.
+              <span className="font-medium text-[#241811]">{HOTEL_INFO.social.hashtag}</span> and tag{' '}
+              <span className="font-medium text-[#241811]">{HOTEL_INFO.social.handle}</span>.
             </p>
-          </Reveal>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {WEDDING_TESTIMONIALS.map((item, idx) => (
-              <Reveal key={item.author} delay={idx * 0.05}>
-                <blockquote className="bg-[#FAF6F1] border border-[#E4D8CA] p-7 h-full flex flex-col justify-between hover:border-[#77553C]/50 transition-colors">
-                  <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
-                  <footer className="mt-6 pt-4 border-t border-[#E4D8CA]">
-                    <div className="font-serif text-xl text-[#341F12]">{item.author}</div>
-                    <div className="text-xs uppercase tracking-wider text-[#70421C] mt-0.5">
-                      {item.occasion}
-                    </div>
-                  </footer>
-                </blockquote>
-              </Reveal>
+          <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {WEDDING_TESTIMONIALS.map((item) => (
+              <blockquote
+                key={item.author}
+                data-stagger-item
+                className="bg-[#FAF6F1] border border-[#E4D8CA] p-7 h-full flex flex-col justify-between hover:border-[#77553C]/50 transition-colors"
+              >
+                <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
+                <footer className="mt-6 pt-4 border-t border-[#E4D8CA]">
+                  <div className="font-serif text-xl text-[#241811]">{item.author}</div>
+                  <div className="text-xs uppercase tracking-wider text-[#70421C] mt-0.5">
+                    {item.occasion}
+                  </div>
+                </footer>
+              </blockquote>
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 10: LOCATION & NEARBY ATTRACTIONS */}
-      <section className="py-20 sm:py-28 bg-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-8">
+      {/* Location & Connectivity */}
+      <section className="py-20 sm:py-28 bg-[#FAF6F1] text-[#241811]">
+        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <Reveal className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 space-y-6">
               <div>
-                <p className="text-xs tracking-[0.24em] uppercase text-[#70421C] mb-2">
+                <p className="text-[11px] tracking-[0.26em] uppercase text-[#70421C] mb-2">
                   Location & Connectivity
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#341F12]">
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#241811]">
                   Sushant Golf City, Lucknow
                 </h2>
               </div>
@@ -675,23 +868,27 @@ export const HomePage: React.FC = () => {
                   <Compass className="w-3.5 h-3.5" /> Travel Guide
                 </Link>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.1} className="lg:col-span-7">
-              <div className="bg-white border border-[#E4D8CA] divide-y divide-[#E4D8CA]">
+            <div className="lg:col-span-7">
+              <div
+                data-stagger-group
+                className="bg-white border border-[#E4D8CA] divide-y divide-[#E4D8CA]"
+              >
                 {LUCKNOW_LANDMARKS.slice(0, 7).map((place) => (
                   <div
                     key={place.name}
+                    data-stagger-item
                     className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAF6F1]/70 transition-colors"
                   >
                     <div>
                       <div className="text-[11px] uppercase tracking-wider text-[#70421C]">
                         {place.category}
                       </div>
-                      <h3 className="font-serif text-xl text-[#341F12]">{place.name}</h3>
+                      <h3 className="font-serif text-xl text-[#241811]">{place.name}</h3>
                     </div>
                     <div className="sm:text-right">
-                      <div className="text-sm font-medium text-[#341F12] tabular-nums">
+                      <div className="text-sm font-medium text-[#241811] tabular-nums">
                         {place.approxTime}
                       </div>
                       <p className="text-xs text-[#685243] max-w-xs">{place.approximateNote}</p>
@@ -699,62 +896,70 @@ export const HomePage: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 11: FINAL BOOKING CTA & DIRECT BOOKING BENEFITS */}
-      <section className="py-20 sm:py-24 bg-[#F1EAE1] border-t border-[#E4D8CA]">
-        <div className="max-w-[1100px] mx-auto px-6 sm:px-8 text-center">
-          <Reveal>
-            <p className="text-xs tracking-[0.24em] uppercase text-[#70421C] mb-3">
-              Reservations & Direct Benefits
-            </p>
-            <h2 className="font-serif text-3xl sm:text-5xl text-[#341F12]">
-              Your Next Extraordinary Stay Begins Here.
-            </h2>
-            <p className="mt-4 text-base text-[#685243] max-w-xl mx-auto leading-relaxed">
-              Book direct for the best available rates, exclusive direct privileges, and zero hidden
-              booking fees. Check-in {HOTEL_INFO.checkInTime} · Check-out {HOTEL_INFO.checkOutTime}.
-            </p>
+      {/* Final Direct Booking Invitation */}
+      <section className="py-24 sm:py-28 bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
+        <div className="max-w-[1140px] mx-auto px-6 sm:px-10 text-center">
+          <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-3">
+            Reservations & Direct Benefits
+          </p>
+          <SplitHeadline
+            as="h2"
+            segments={[
+              { text: 'Your Next Extraordinary' },
+              { text: 'Stay', italic: true, className: 'text-[#E5CFAF]' },
+              { text: 'Begins Here.' },
+            ]}
+            className="text-3xl sm:text-5xl lg:text-6xl text-[#FAF6F1]"
+          />
+          <p className="mt-5 text-base text-[#FAF6F1]/75 max-w-xl mx-auto leading-relaxed">
+            Book direct for the best available rates, exclusive direct privileges, and zero hidden
+            booking fees. Check-in {HOTEL_INFO.checkInTime} · Check-out {HOTEL_INFO.checkOutTime}.
+          </p>
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
-              {HOTEL_INFO.directBookingBenefits.map((benefit) => (
-                <div
-                  key={benefit.title}
-                  className="bg-[#FAF6F1] border border-[#E4D8CA] p-5 hover:border-[#77553C]/50 transition-colors"
-                >
-                  <div className="font-serif text-xl text-[#341F12]">{benefit.title}</div>
-                  <p className="mt-1.5 text-xs text-[#685243] leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div
+            data-stagger-group
+            className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 text-left"
+          >
+            {HOTEL_INFO.directBookingBenefits.map((benefit) => (
+              <div
+                key={benefit.title}
+                data-stagger-item
+                className="bg-[#14100C] border border-[#C49B66]/20 p-6 hover:border-[#C49B66]/50 transition-colors"
+              >
+                <div className="font-serif text-2xl text-[#E5CFAF]">{benefit.title}</div>
+                <p className="mt-2 text-xs text-[#FAF6F1]/72 leading-relaxed">
+                  {benefit.description}
+                </p>
+              </div>
+            ))}
+          </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <button
-                type="button"
-                onClick={() => openBooking()}
-                className="px-7 py-3.5 bg-[#341F12] text-[#FAF6F1] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#1F1108] transition-colors"
-              >
-                Book Your Stay
-              </button>
-              <Link
-                to="/contact-us"
-                className="px-7 py-3.5 border border-[#341F12] text-[#341F12] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#FAF6F1] transition-colors"
-              >
-                Contact the Hotel
-              </Link>
-              <a
-                href={`tel:${HOTEL_INFO.contact.reservationMobileTel}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-medium text-[#341F12] hover:text-[#70421C] transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5" /> Call {HOTEL_INFO.contact.reservationMobile}
-              </a>
-            </div>
-          </Reveal>
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="px-8 py-4 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
+            >
+              Book Your Stay
+            </button>
+            <Link
+              to="/contact-us"
+              className="px-8 py-4 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-colors"
+            >
+              Contact the Hotel
+            </Link>
+            <a
+              href={`tel:${HOTEL_INFO.contact.reservationMobileTel}`}
+              className="inline-flex items-center gap-2 px-6 py-4 text-xs uppercase tracking-[0.18em] font-medium text-[#E5CFAF] hover:text-white transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5" /> Call {HOTEL_INFO.contact.reservationMobile}
+            </a>
+          </div>
         </div>
       </section>
     </div>

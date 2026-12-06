@@ -55,10 +55,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
   }, [mobileOpen]);
 
   const useTransparent = isHome && !scrolled && !mobileOpen;
+  const useDarkScrolled = isHome && scrolled && !mobileOpen;
 
-  const navTextClass = useTransparent
-    ? 'text-[#FAF6F1]/90 hover:text-white'
-    : 'text-[#241811]/85 hover:text-[#341F12]';
+  const navTextClass =
+    useTransparent || useDarkScrolled
+      ? 'text-[#FAF6F1]/90 hover:text-[#E5CFAF]'
+      : 'text-[#241811]/85 hover:text-[#341F12]';
 
   const activeClass = (path: string) => {
     const isActive =
@@ -66,22 +68,24 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
         ? location.pathname === '/'
         : location.pathname.startsWith(path);
     if (!isActive) return '';
-    return useTransparent
-      ? 'text-white underline underline-offset-8 decoration-[#D5B596]'
+    return useTransparent || useDarkScrolled
+      ? 'text-white underline underline-offset-8 decoration-[#C49B66]'
       : 'text-[#341F12] font-medium underline underline-offset-8 decoration-[#77553C]';
   };
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${
         useTransparent
-          ? 'bg-gradient-to-b from-[#1F1108]/75 to-transparent border-b border-white/10'
-          : 'bg-[#FAF6F1]/95 backdrop-blur-md border-b border-[#E4D8CA] shadow-[0_6px_28px_-18px_rgba(31,17,8,0.22)]'
+          ? 'bg-gradient-to-b from-[#0B0907]/85 via-[#0B0907]/40 to-transparent border-b border-white/10'
+          : useDarkScrolled
+            ? 'bg-[#0B0907]/90 backdrop-blur-md border-b border-[#C49B66]/20 shadow-[0_12px_40px_-18px_rgba(0,0,0,0.65)]'
+            : 'bg-[#FAF6F1]/95 backdrop-blur-md border-b border-[#E4D8CA] shadow-[0_6px_28px_-18px_rgba(31,17,8,0.22)]'
       }`}
     >
       <div className="max-w-[1380px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-6">
         <Link to="/" aria-label="The Centrum Lucknow Home" className="shrink-0">
-          <CentrumLogo variant={useTransparent ? 'light' : 'dark'} />
+          <CentrumLogo variant={useTransparent || useDarkScrolled ? 'light' : 'dark'} />
         </Link>
 
         {/* Desktop Navigation */}
@@ -218,8 +222,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
                 location.pathname === '/events' ||
                 location.pathname === '/news' ||
                 location.pathname.includes('experiences')
-                  ? useTransparent
-                    ? 'text-white underline underline-offset-8 decoration-[#D5B596]'
+                  ? useTransparent || useDarkScrolled
+                    ? 'text-white underline underline-offset-8 decoration-[#C49B66]'
                     : 'text-[#341F12] font-medium underline underline-offset-8 decoration-[#77553C]'
                   : ''
               }`}
@@ -284,8 +288,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
             type="button"
             onClick={onOpenBooking}
             className={`px-4 sm:px-5 py-2.5 text-xs uppercase tracking-[0.16em] font-medium whitespace-nowrap shrink-0 transition-colors ${
-              useTransparent
-                ? 'bg-[#FAF6F1] text-[#341F12] hover:bg-[#D5B596] hover:text-[#1F1108]'
+              useTransparent || useDarkScrolled
+                ? 'bg-[#E5CFAF] text-[#0B0907] hover:bg-[#FAF6F1]'
                 : 'bg-[#341F12] text-[#FAF6F1] hover:bg-[#1F1108]'
             }`}
           >
@@ -298,7 +302,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking }) => {
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             className={`xl:hidden p-2 transition-colors ${
-              useTransparent ? 'text-[#FAF6F1]' : 'text-[#341F12]'
+              useTransparent || useDarkScrolled ? 'text-[#FAF6F1]' : 'text-[#341F12]'
             }`}
           >
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

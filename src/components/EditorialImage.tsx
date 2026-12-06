@@ -1,5 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Building2 } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface EditorialImageProps {
   src: string;
@@ -10,6 +14,7 @@ interface EditorialImageProps {
   illustrativeLabel?: boolean;
   caption?: string;
   priority?: boolean;
+  reveal?: boolean;
   width?: number;
   height?: number;
 }
@@ -23,16 +28,59 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
   illustrativeLabel = false,
   caption,
   priority = false,
+  reveal = true,
   width,
   height,
 }) => {
+  const figureRef = useRef<HTMLElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(priority);
 
+  useEffect(() => {
+    if (!reveal || priority || !figureRef.current || !imgRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        figureRef.current,
+        { clipPath: 'inset(8% 0% 0% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.95,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: figureRef.current,
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        imgRef.current,
+        { scale: 1.07 },
+        {
+          scale: 1,
+          duration: 1.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: figureRef.current,
+            start: 'top 90%',
+            once: true,
+          },
+        }
+      );
+    }, figureRef);
+
+    return () => ctx.revert();
+  }, [priority, reveal]);
+
   return (
-    <figure className={`relative overflow-hidden bg-[#E6DBD0] ${className}`}>
+    <figure ref={figureRef} className={`relative overflow-hidden bg-[#E6DBD0] ${className}`}>
       {!hasError ? (
         <img
+          ref={imgRef}
           src={src}
           alt={alt}
           width={width}
@@ -53,7 +101,7 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
         </div>
       )}
       {illustrativeLabel && (
-        <span className="pointer-events-none absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-[#341F12]/75 text-[#FAF6F1]/90 text-[10px] tracking-wider uppercase backdrop-blur-xs">
+        <span className="pointer-events-none absolute bottom-2.5 right-2.5 px-2 py-0.5 bg-[#0B0907]/80 text-[#E5CFAF] text-[10px] tracking-wider uppercase backdrop-blur-xs">
           Illustrative Visual
         </span>
       )}

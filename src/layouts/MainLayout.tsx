@@ -5,6 +5,7 @@ import { ArrowUp } from 'lucide-react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { BookingModal } from '../components/BookingModal';
+import { SmoothScrollProvider, useSmoothScroll } from '../lib/lenisContext';
 
 interface BookingContextValue {
   openBooking: (roomName?: string) => void;
@@ -16,20 +17,17 @@ const BookingContext = createContext<BookingContextValue>({
 
 export const useBooking = () => useContext(BookingContext);
 
-export const MainLayout: React.FC = () => {
+const LayoutShell: React.FC = () => {
   const { pathname } = useLocation();
   const shouldReduceMotion = useReducedMotion();
+  const { scrollTo } = useSmoothScroll();
   const [bookingOpen, setBookingOpen] = useState(false);
   const [selectedRoom, setSelectedRoom] = useState('');
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
-
-  useEffect(() => {
     const onScroll = () => {
-      setShowBackToTop(window.scrollY > 520);
+      setShowBackToTop(window.scrollY > 560);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -40,9 +38,15 @@ export const MainLayout: React.FC = () => {
     setBookingOpen(true);
   };
 
+  const isHome = pathname === '/';
+
   return (
     <BookingContext.Provider value={{ openBooking }}>
-      <div className="min-h-screen flex flex-col bg-[#FAF6F1] text-[#241811] overflow-x-clip">
+      <div
+        className={`min-h-screen flex flex-col overflow-x-clip ${
+          isHome ? 'bg-[#0B0907] text-[#FAF6F1]' : 'bg-[#FAF6F1] text-[#241811]'
+        }`}
+      >
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#341F12] focus:text-[#FAF6F1] focus:text-xs focus:uppercase focus:tracking-widest"
@@ -55,9 +59,9 @@ export const MainLayout: React.FC = () => {
         <main id="main-content" className="flex-1">
           <motion.div
             key={pathname}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+            initial={shouldReduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
           >
             <Outlet />
           </motion.div>
@@ -78,10 +82,10 @@ export const MainLayout: React.FC = () => {
               initial={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? undefined : { opacity: 0, y: 14 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              transition={{ duration: 0.22 }}
+              onClick={() => scrollTo(0)}
               aria-label="Back to top"
-              className="fixed bottom-6 right-6 z-30 p-3 bg-[#341F12] text-[#FAF6F1] border border-[#D5B596]/40 shadow-lg hover:bg-[#1F1108] transition-colors focus-visible:outline-2 focus-visible:outline-[#D5B596]"
+              className="fixed bottom-6 right-6 z-30 p-3 bg-[#14100C] text-[#E5CFAF] border border-[#C49B66]/40 shadow-xl hover:bg-[#341F12] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#C49B66]"
             >
               <ArrowUp className="w-4 h-4" />
             </motion.button>
@@ -89,5 +93,13 @@ export const MainLayout: React.FC = () => {
         </AnimatePresence>
       </div>
     </BookingContext.Provider>
+  );
+};
+
+export const MainLayout: React.FC = () => {
+  return (
+    <SmoothScrollProvider>
+      <LayoutShell />
+    </SmoothScrollProvider>
   );
 };

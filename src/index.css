@@ -4,8 +4,12 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 
+  --color-obsidian: #0B0907;
+  --color-obsidian-soft: #14100C;
   --color-ivory: #FAF6F1;
   --color-champagne: #F1EAE1;
+  --color-champagne-gold: #E5CFAF;
+  --color-muted-gold: #C49B66;
   --color-stone-border: #E4D8CA;
   --color-forest: #341F12;
   --color-forest-deep: #1F1108;
@@ -17,10 +21,27 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #FAF6F1;
+    background-color: #0B0907;
     color: #241811;
+    overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -34,9 +55,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -49,11 +67,11 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF6F1;
+  background: #14100C;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBB9A6;
+  background: #8D6E4E;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #77553C;
+  background: #C49B66;
 }
