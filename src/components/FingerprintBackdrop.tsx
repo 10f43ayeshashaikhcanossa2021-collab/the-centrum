@@ -4,12 +4,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export type FingerprintVariant = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+export type FingerprintVariant = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 interface FingerprintMarkProps {
   variant?: FingerprintVariant;
   surface?: 'cream' | 'dark';
   className?: string;
+  opacityClassName?: string;
   rotation?: number;
   parallaxY?: number;
 }
@@ -127,7 +128,6 @@ const renderVariantPaths = (variant: FingerprintVariant, gradId: string) => {
 
     // 8: Tented Chevron Arch
     case 8:
-    default:
       return (
         <>
           <path d="M100 182 L100 116 C100 100, 114 100, 114 116 L114 160" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="64 8 36 6" />
@@ -140,6 +140,65 @@ const renderVariantPaths = (variant: FingerprintVariant, gradId: string) => {
           <path d="M44 36 C78 18, 122 18, 156 36" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="48 8 44 8" />
         </>
       );
+
+    // 9: Radial Swept Hook Loop (Opposite Sweep)
+    case 9:
+      return (
+        <>
+          <path d="M154 134 C118 136, 98 112, 94 82 C92 68, 82 70, 84 86 C88 122, 108 146, 154 148" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="68 8 56 6" />
+          <path d="M164 118 C126 118, 112 94, 106 58 C102 44, 72 46, 72 74 C74 124, 102 158, 164 160" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="88 9 76 7" />
+          <path d="M174 102 C138 102, 122 76, 114 40 C108 24, 60 30, 60 70 C62 132, 96 172, 172 174" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="106 10 88 8" />
+          <path d="M180 86 C148 84, 132 58, 122 26 C112 12, 48 18, 46 68 C46 140, 86 186, 170 188" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="120 11 94 9" />
+          <path d="M178 64 C152 60, 138 40, 130 16 M36 58 C30 142, 74 200, 160 200" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="72 10 84 8" />
+          <path d="M148 214 C90 214, 34 176, 22 106" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="64 9 48 7" />
+          <path d="M128 226 C80 224, 34 198, 18 148" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="54 8 38 7" />
+        </>
+      );
+
+    // 10: Eccentric Twin-Pocket Whorl
+    case 10:
+      return (
+        <>
+          <ellipse cx="78" cy="96" rx="12" ry="18" stroke={stroke} strokeWidth="3.2" strokeDasharray="36 6" />
+          <ellipse cx="78" cy="96" rx="26" ry="36" stroke={stroke} strokeWidth="3.2" strokeDasharray="68 8 54 6" />
+          <path d="M40 96 C38 140, 74 172, 114 158 C148 146, 162 104, 136 66 C112 30, 56 36, 40 96 Z" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="98 10 82 8" />
+          <path d="M26 98 C24 158, 70 196, 126 178 C170 164, 184 100, 148 48 C114 14, 42 22, 26 98 Z" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="124 12 96 9" />
+          <circle cx="136" cy="176" r="10" stroke={stroke} strokeWidth="3.2" strokeDasharray="28 6" />
+          <circle cx="136" cy="176" r="22" stroke={stroke} strokeWidth="3.2" strokeDasharray="48 8 38 6" />
+          <path d="M48 194 C76 218, 126 226, 164 202" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="56 9 48 8" />
+          <path d="M72 216 C100 228, 134 224, 158 212" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="42 8 34 6" />
+        </>
+      );
+
+    // 11: Tilted Diagonal Spiral Loop
+    case 11:
+      return (
+        <>
+          <path d="M98 106 C106 100, 114 108, 108 120 C100 134, 82 128, 82 110 C82 88, 108 76, 124 92 C140 108, 132 146, 104 156" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="74 8 64 7" />
+          <path d="M92 172 C56 168, 44 128, 54 92 C66 54, 118 46, 144 74 C168 102, 160 166, 114 184 C74 198, 38 168, 34 124" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="106 10 88 9" />
+          <path d="M24 108 C28 54, 80 24, 130 38 C176 52, 186 122, 154 176 C126 220, 56 218, 28 170" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="122 11 96 9" />
+          <path d="M40 44 C76 16, 134 14, 166 46" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="52 8 44 7" />
+          <path d="M20 74 C22 50, 36 30, 58 20" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" />
+          <path d="M46 210 C84 226, 132 222, 162 194" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="58 8 42 7" />
+        </>
+      );
+
+    // 12: Crowned Ripple Crest & Side Delta
+    case 12:
+    default:
+      return (
+        <>
+          <path d="M48 36 C78 16, 122 16, 152 36" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="44 8 36 6" />
+          <path d="M32 54 C72 28, 128 28, 168 54" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="62 9 52 8" />
+          <path d="M22 76 C70 42, 130 42, 178 76" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="82 10 64 8" />
+          <path d="M18 100 C68 60, 132 60, 182 100" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="92 10 74 9" />
+          <path d="M22 126 C64 84, 136 84, 178 126" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="88 10 68 8" />
+          <path d="M30 152 C68 110, 132 110, 170 152" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="78 9 58 8" />
+          <path d="M44 176 C74 140, 126 140, 156 176" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="62 8 48 7" />
+          <path d="M62 198 C84 170, 116 170, 138 198" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" strokeDasharray="44 7 34 6" />
+          <path d="M84 218 C94 202, 106 202, 116 218" stroke={stroke} strokeWidth="3.2" strokeLinecap="round" />
+        </>
+      );
   }
 };
 
@@ -147,6 +206,7 @@ export const FingerprintMark: React.FC<FingerprintMarkProps> = ({
   variant = 1,
   surface = 'cream',
   className = '',
+  opacityClassName,
   rotation = 0,
   parallaxY = 24,
 }) => {
@@ -180,7 +240,8 @@ export const FingerprintMark: React.FC<FingerprintMarkProps> = ({
   }, [parallaxY]);
 
   const strokeColor = surface === 'dark' ? '#E5CFAF' : '#A4783A';
-  const opacityClass = surface === 'dark' ? 'opacity-[0.13]' : 'opacity-[0.16]';
+  const opacityClass =
+    opacityClassName ?? (surface === 'dark' ? 'opacity-[0.20]' : 'opacity-[0.16]');
   const gradId = `fp-gold-${uid}`;
   const ovalClipId = `fp-oval-${uid}`;
 
@@ -201,9 +262,9 @@ export const FingerprintMark: React.FC<FingerprintMarkProps> = ({
             <ellipse cx="100" cy="120" rx="88" ry="110" />
           </clipPath>
           <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={strokeColor} stopOpacity="0.95" />
-            <stop offset="50%" stopColor="#C49B66" stopOpacity="0.78" />
-            <stop offset="100%" stopColor={strokeColor} stopOpacity="0.32" />
+            <stop offset="0%" stopColor={strokeColor} stopOpacity="0.98" />
+            <stop offset="50%" stopColor="#C49B66" stopOpacity="0.84" />
+            <stop offset="100%" stopColor={strokeColor} stopOpacity="0.38" />
           </linearGradient>
         </defs>
 

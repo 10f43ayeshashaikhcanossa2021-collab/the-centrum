@@ -297,6 +297,24 @@ export const HomePage: React.FC = () => {
           className="absolute inset-0 bg-gradient-to-r from-[#0B0907]/85 via-[#0B0907]/35 to-transparent"
         />
 
+        {/* Distinct golden biometric fingerprints over dark hero scrim */}
+        <FingerprintMark
+          variant={11}
+          surface="dark"
+          rotation={14}
+          parallaxY={20}
+          opacityClassName="opacity-[0.16]"
+          className="absolute -right-16 top-20 w-60 h-72 sm:w-80 sm:h-[384px] z-[2]"
+        />
+        <FingerprintMark
+          variant={12}
+          surface="dark"
+          rotation={-18}
+          parallaxY={-16}
+          opacityClassName="opacity-[0.15]"
+          className="hidden sm:block absolute -left-20 bottom-20 w-56 h-68 sm:w-72 sm:h-[346px] z-[2]"
+        />
+
         {/* Hairline champagne outer margin frame on desktop */}
         <div
           aria-hidden="true"
@@ -547,10 +565,25 @@ export const HomePage: React.FC = () => {
       ========================================================================= */}
       <section className="relative overflow-hidden py-24 sm:py-36 bg-[#0B0907] text-[#FAF6F1]">
         <FingerprintMark
+          variant={9}
+          surface="dark"
+          rotation={-14}
+          parallaxY={22}
+          className="absolute -left-20 top-10 w-64 h-80 sm:w-80 sm:h-[384px]"
+        />
+        <FingerprintMark
           variant={4}
           surface="dark"
           rotation={14}
           className="absolute -right-24 top-20 w-72 h-[346px] sm:w-96 sm:h-[460px]"
+        />
+        <FingerprintMark
+          variant={11}
+          surface="dark"
+          rotation={-12}
+          parallaxY={-20}
+          opacityClassName="opacity-[0.17]"
+          className="hidden md:block absolute right-[8%] top-[24%] w-64 h-76 sm:w-76 sm:h-[360px]"
         />
         <FingerprintMark
           variant={5}
@@ -558,6 +591,21 @@ export const HomePage: React.FC = () => {
           rotation={-16}
           parallaxY={32}
           className="absolute -left-24 top-[42%] w-72 h-[346px] sm:w-96 sm:h-[460px]"
+        />
+        <FingerprintMark
+          variant={10}
+          surface="dark"
+          rotation={16}
+          parallaxY={-24}
+          className="absolute -right-20 top-[58%] w-68 h-80 sm:w-84 sm:h-[404px]"
+        />
+        <FingerprintMark
+          variant={12}
+          surface="dark"
+          rotation={12}
+          parallaxY={24}
+          opacityClassName="opacity-[0.17]"
+          className="hidden sm:block absolute left-[6%] bottom-[16%] w-60 h-72 sm:w-76 sm:h-[360px]"
         />
         <FingerprintMark
           variant={6}
@@ -820,17 +868,31 @@ export const HomePage: React.FC = () => {
         />
 
         <FingerprintMark
+          variant={9}
+          surface="dark"
+          rotation={16}
+          parallaxY={20}
+          className="absolute -left-16 top-10 w-56 h-72 sm:w-72 sm:h-[346px] z-[2]"
+        />
+        <FingerprintMark
           variant={2}
           surface="dark"
           rotation={-15}
-          className="absolute -left-20 bottom-14 w-64 h-80 sm:w-80 sm:h-[384px] z-[1]"
+          className="absolute -left-20 bottom-14 w-64 h-80 sm:w-80 sm:h-[384px] z-[2]"
         />
         <FingerprintMark
           variant={6}
           surface="dark"
           rotation={18}
           parallaxY={-24}
-          className="absolute -right-20 top-16 w-64 h-80 sm:w-80 sm:h-[384px] z-[1]"
+          className="absolute -right-20 top-16 w-64 h-80 sm:w-80 sm:h-[384px] z-[2]"
+        />
+        <FingerprintMark
+          variant={12}
+          surface="dark"
+          rotation={-12}
+          parallaxY={18}
+          className="absolute -right-16 -bottom-10 w-60 h-72 sm:w-76 sm:h-[360px] z-[2]"
         />
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
@@ -1088,6 +1150,21 @@ export const HomePage: React.FC = () => {
           surface="dark"
           rotation={-14}
           className="absolute -left-20 top-8 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <FingerprintMark
+          variant={3}
+          surface="dark"
+          rotation={16}
+          parallaxY={18}
+          className="absolute -right-16 top-6 w-56 h-68 sm:w-72 sm:h-[346px]"
+        />
+        <FingerprintMark
+          variant={11}
+          surface="dark"
+          rotation={-16}
+          parallaxY={-16}
+          opacityClassName="opacity-[0.17]"
+          className="hidden sm:block absolute left-[8%] -bottom-16 w-56 h-68 sm:w-68 sm:h-80"
         />
         <FingerprintMark
           variant={7}

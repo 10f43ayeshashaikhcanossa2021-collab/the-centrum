@@ -32,6 +32,21 @@ export const PageHero: React.FC<PageHeroProps> = ({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(196,155,102,0.16),transparent_58%)]"
       />
       <FingerprintMark
+        variant={9}
+        surface="dark"
+        rotation={-16}
+        parallaxY={0}
+        className="absolute -left-16 -bottom-14 w-48 h-60 sm:w-60 sm:h-72"
+      />
+      <FingerprintMark
+        variant={12}
+        surface="dark"
+        rotation={-8}
+        parallaxY={0}
+        opacityClassName="opacity-[0.14]"
+        className="hidden md:block absolute right-[24%] -top-16 w-44 h-56"
+      />
+      <FingerprintMark
         variant={3}
         surface="dark"
         rotation={12}

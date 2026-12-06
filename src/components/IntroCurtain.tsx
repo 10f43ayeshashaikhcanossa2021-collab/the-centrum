@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { IMAGES } from '../data/hotelData';
+import { FingerprintMark } from './FingerprintBackdrop';
 
 interface IntroCurtainProps {
   onComplete?: () => void;
@@ -112,6 +113,24 @@ export const IntroCurtain: React.FC<IntroCurtainProps> = ({ onComplete }) => {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(196,155,102,0.12),transparent_58%)]"
+      />
+
+      {/* Distinct golden biometric fingerprints */}
+      <FingerprintMark
+        variant={9}
+        surface="dark"
+        rotation={-16}
+        parallaxY={0}
+        opacityClassName="opacity-[0.16]"
+        className="absolute -left-16 -top-12 w-56 h-72 sm:w-72 sm:h-[346px]"
+      />
+      <FingerprintMark
+        variant={10}
+        surface="dark"
+        rotation={18}
+        parallaxY={0}
+        opacityClassName="opacity-[0.16]"
+        className="absolute -right-16 -bottom-12 w-56 h-72 sm:w-72 sm:h-[346px]"
       />
 
       {/* Subtle architectural frame lines */}

@@ -13,6 +13,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   return (
     <footer className="relative overflow-hidden bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
       <FingerprintMark
+        variant={2}
+        surface="dark"
+        rotation={16}
+        parallaxY={0}
+        className="absolute -left-20 -top-14 w-60 h-72 sm:w-72 sm:h-[346px]"
+      />
+      <FingerprintMark
+        variant={12}
+        surface="dark"
+        rotation={-10}
+        parallaxY={0}
+        opacityClassName="opacity-[0.15]"
+        className="hidden lg:block absolute left-[46%] top-10 w-56 h-68"
+      />
+      <FingerprintMark
         variant={5}
         surface="dark"
         rotation={-14}

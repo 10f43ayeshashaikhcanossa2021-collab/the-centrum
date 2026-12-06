@@ -150,11 +150,33 @@ export const PinnedExperienceGallery: React.FC = () => {
       className="relative bg-[#0B0907] text-[#FAF6F1] border-y border-[#C49B66]/15 overflow-hidden h-[100svh] min-h-[580px] flex flex-col justify-between py-8 sm:py-10 lg:py-12"
     >
       <FingerprintMark
+        variant={10}
+        surface="dark"
+        rotation={-18}
+        parallaxY={0}
+        className="absolute -left-20 -top-10 w-56 h-72 sm:w-72 sm:h-[346px]"
+      />
+      <FingerprintMark
         variant={8}
         surface="dark"
         rotation={12}
         parallaxY={0}
         className="absolute -right-16 -top-10 w-60 h-72 sm:w-72 sm:h-[346px]"
+      />
+      <FingerprintMark
+        variant={3}
+        surface="dark"
+        rotation={14}
+        parallaxY={0}
+        opacityClassName="opacity-[0.16]"
+        className="absolute left-[18%] -bottom-24 w-56 h-64 sm:w-68 sm:h-80"
+      />
+      <FingerprintMark
+        variant={11}
+        surface="dark"
+        rotation={-12}
+        parallaxY={0}
+        className="absolute -right-16 -bottom-16 w-60 h-72 sm:w-76 sm:h-[360px]"
       />
       {/* Top editorial bar */}
       <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 shrink-0">
