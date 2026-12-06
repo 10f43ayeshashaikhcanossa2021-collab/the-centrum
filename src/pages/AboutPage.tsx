@@ -142,48 +142,83 @@ export const AboutPage: React.FC = () => {
           </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <Reveal className="lg:col-span-5 bg-white border border-[#E4D8CA] p-8 flex flex-col justify-between">
-              <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-[#70421C]">
-                  {ABOUT_HERITAGE.visionary.role}
+            <Reveal className="lg:col-span-4 bg-white border border-[#E4D8CA] overflow-hidden flex flex-col">
+              <div className="aspect-[4/4.2] w-full overflow-hidden border-b border-[#E4D8CA]">
+                <EditorialImage
+                  src={ABOUT_HERITAGE.visionary.image}
+                  alt={`${ABOUT_HERITAGE.visionary.name} — ${ABOUT_HERITAGE.visionary.role} at The Centrum, Lucknow`}
+                  objectPosition="object-top"
+                  className="w-full h-full"
+                />
+              </div>
+              <div className="p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.2em] text-[#70421C]">
+                    {ABOUT_HERITAGE.visionary.role}
+                  </div>
+                  <h3 className="font-serif text-3xl text-[#341F12] mt-1">
+                    {ABOUT_HERITAGE.visionary.name}
+                  </h3>
+                  <p className="mt-4 text-sm text-[#685243] leading-relaxed italic">
+                    “{ABOUT_HERITAGE.visionary.quote}”
+                  </p>
                 </div>
-                <h3 className="font-serif text-3xl text-[#341F12] mt-1">
-                  {ABOUT_HERITAGE.visionary.name}
-                </h3>
-                <p className="mt-4 text-sm text-[#685243] leading-relaxed italic">
-                  “{ABOUT_HERITAGE.visionary.quote}”
-                </p>
               </div>
             </Reveal>
 
             <Reveal
               delay={0.05}
-              className="lg:col-span-4 bg-white border border-[#E4D8CA] p-8 flex flex-col justify-between"
+              className="lg:col-span-4 bg-white border border-[#E4D8CA] overflow-hidden flex flex-col"
             >
-              <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-[#70421C]">
-                  {ABOUT_HERITAGE.generalManager.role}
+              <div className="aspect-[4/4.2] w-full overflow-hidden border-b border-[#E4D8CA]">
+                <EditorialImage
+                  src={ABOUT_HERITAGE.generalManager.image}
+                  alt={`${ABOUT_HERITAGE.generalManager.name} — ${ABOUT_HERITAGE.generalManager.role} at The Centrum, Lucknow`}
+                  objectPosition="object-top"
+                  className="w-full h-full"
+                />
+              </div>
+              <div className="p-7 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="text-xs uppercase tracking-[0.2em] text-[#70421C]">
+                    {ABOUT_HERITAGE.generalManager.role}
+                  </div>
+                  <h3 className="font-serif text-3xl text-[#341F12] mt-1">
+                    {ABOUT_HERITAGE.generalManager.name}
+                  </h3>
+                  <p className="mt-4 text-sm text-[#685243] leading-relaxed italic">
+                    “{ABOUT_HERITAGE.generalManager.quote}”
+                  </p>
                 </div>
-                <h3 className="font-serif text-3xl text-[#341F12] mt-1">
-                  {ABOUT_HERITAGE.generalManager.name}
-                </h3>
-                <p className="mt-4 text-sm text-[#685243] leading-relaxed italic">
-                  “{ABOUT_HERITAGE.generalManager.quote}”
-                </p>
               </div>
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-3 bg-[#341F12] text-[#FAF6F1] p-8">
-              <div className="text-xs uppercase tracking-[0.2em] text-[#D5B596] mb-3">
-                Management Pillars
+            <Reveal delay={0.1} className="lg:col-span-4 bg-[#341F12] text-[#FAF6F1] p-8 flex flex-col justify-between">
+              <div>
+                <div className="text-xs uppercase tracking-[0.2em] text-[#D5B596] mb-5">
+                  Management Pillars
+                </div>
+                <ul className="space-y-4">
+                  {ABOUT_HERITAGE.managementPillarProfiles.map((pillar) => (
+                    <li
+                      key={pillar.name}
+                      className="pb-4 border-b border-white/15 last:border-none last:pb-0 flex items-center gap-4"
+                    >
+                      <img
+                        src={pillar.image}
+                        alt={pillar.name}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-12 h-12 rounded-full object-cover object-top border border-[#D5B596]/45 shrink-0"
+                      />
+                      <span className="font-serif text-xl text-[#FAF6F1]">
+                        {pillar.name}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-3 text-sm font-serif text-xl text-[#FAF6F1]">
-                {ABOUT_HERITAGE.managementPillars.map((pillar) => (
-                  <li key={pillar} className="pb-2.5 border-b border-white/15 last:border-none">
-                    {pillar}
-                  </li>
-                ))}
-              </ul>
             </Reveal>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
 import { IMAGES } from '../data/hotelData';
 import { SplitHeadline } from './SplitHeadline';
+import { FingerprintMark } from './FingerprintBackdrop';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -90,47 +91,53 @@ const EXPERIENCE_CHAPTERS: HorizontalChapter[] = [
 
 export const PinnedExperienceGallery: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(1);
 
   useEffect(() => {
     const section = sectionRef.current;
+    const viewport = viewportRef.current;
     const track = trackRef.current;
-    if (!section || !track) return;
+    if (!section || !viewport || !track) return;
+
+    ScrollTrigger.config({ ignoreMobileResize: true });
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add(
-        '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-        () => {
-          const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + 64);
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const getDistance = () => {
+          const visibleW = viewport.clientWidth || window.innerWidth;
+          return Math.max(0, track.scrollWidth - visibleW + 24);
+        };
 
-          gsap.to(track, {
-            x: () => -getDistance(),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              pin: true,
-              scrub: 1.05,
-              invalidateOnRefresh: true,
-              anticipatePin: 1,
-              end: () => `+=${getDistance() + 260}`,
-              onUpdate: (self) => {
-                if (progressBarRef.current) {
-                  progressBarRef.current.style.transform = `scaleX(${self.progress})`;
-                }
-                const nextIndex = Math.min(
-                  EXPERIENCE_CHAPTERS.length,
-                  Math.max(1, Math.round(self.progress * (EXPERIENCE_CHAPTERS.length - 1)) + 1)
-                );
-                setActiveSlide(nextIndex);
-              },
+        gsap.to(track, {
+          x: () => -getDistance(),
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: section,
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.75,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+            end: () => `+=${Math.max(getDistance() + 200, window.innerHeight * 1.4)}`,
+            onUpdate: (self) => {
+              if (progressBarRef.current) {
+                progressBarRef.current.style.transform = `scaleX(${self.progress})`;
+              }
+              const nextIndex = Math.min(
+                EXPERIENCE_CHAPTERS.length,
+                Math.max(1, Math.round(self.progress * (EXPERIENCE_CHAPTERS.length - 1)) + 1)
+              );
+              setActiveSlide(nextIndex);
             },
-          });
-        }
-      );
+          },
+        });
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -140,12 +147,19 @@ export const PinnedExperienceGallery: React.FC = () => {
     <section
       ref={sectionRef}
       aria-label="Curated Hotel Experiences Horizontal Showcase"
-      className="relative bg-[#0B0907] text-[#FAF6F1] border-y border-[#C49B66]/15 overflow-hidden py-16 lg:py-0 lg:h-screen lg:flex lg:flex-col lg:justify-between"
+      className="relative bg-[#0B0907] text-[#FAF6F1] border-y border-[#C49B66]/15 overflow-hidden h-[100svh] min-h-[580px] flex flex-col justify-between py-8 sm:py-10 lg:py-12"
     >
+      <FingerprintMark
+        variant={8}
+        surface="dark"
+        rotation={12}
+        parallaxY={0}
+        className="absolute -right-16 -top-10 w-60 h-72 sm:w-72 sm:h-[346px]"
+      />
       {/* Top editorial bar */}
-      <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:pt-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 shrink-0">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 shrink-0">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#C49B66] mb-2">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#C49B66] mb-1.5 sm:mb-2">
             The Centrum Journey
           </p>
           <SplitHeadline
@@ -158,8 +172,8 @@ export const PinnedExperienceGallery: React.FC = () => {
           />
         </div>
 
-        <div className="flex items-center gap-6">
-          <div className="hidden lg:flex items-center gap-3 text-xs tracking-[0.22em] uppercase text-[#FAF6F1]/60 tabular-nums">
+        <div className="flex items-center justify-between sm:justify-end gap-6">
+          <div className="flex items-center gap-3 text-xs tracking-[0.22em] uppercase text-[#FAF6F1]/60 tabular-nums">
             <span className="text-[#E5CFAF]">0{activeSlide}</span>
             <span className="w-8 h-px bg-[#C49B66]/40" />
             <span>0{EXPERIENCE_CHAPTERS.length}</span>
@@ -170,22 +184,25 @@ export const PinnedExperienceGallery: React.FC = () => {
         </div>
       </div>
 
-      {/* Horizontal pinned track on desktop, smooth scroll strip on mobile/tablet */}
-      <div className="mt-10 lg:mt-0 lg:flex-1 lg:flex lg:items-center overflow-x-auto lg:overflow-visible px-6 sm:px-10 lg:px-10 pb-4 lg:pb-0">
+      {/* Horizontal pinned track across all device sizes */}
+      <div
+        ref={viewportRef}
+        className="flex-1 flex items-center overflow-hidden px-5 sm:px-8 lg:px-10 my-4 sm:my-6"
+      >
         <div
           ref={trackRef}
-          className="flex items-stretch gap-6 lg:gap-10 w-max pr-10 lg:pr-24 will-change-transform"
+          className="flex items-stretch gap-5 sm:gap-8 lg:gap-10 w-max pr-8 sm:pr-14 lg:pr-24 will-change-transform"
         >
           {EXPERIENCE_CHAPTERS.map((item) => (
             <article
               key={item.index}
-              className="group relative w-[82vw] sm:w-[440px] lg:w-[540px] shrink-0 bg-[#14100C] border border-[#C49B66]/20 hover:border-[#C49B66]/55 transition-colors flex flex-col justify-between"
+              className="group relative w-[82vw] sm:w-[420px] md:w-[460px] lg:w-[540px] shrink-0 bg-[#14100C] border border-[#C49B66]/20 hover:border-[#C49B66]/55 transition-colors flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#1A1410]">
+              <div className="relative aspect-[16/10] max-h-[34svh] sm:max-h-[42svh] overflow-hidden bg-[#1A1410]">
                 <img
                   src={item.image}
                   alt={`${item.title} ${item.italicWord ?? ''}`}
-                  loading="lazy"
+                  loading="eager"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
@@ -194,28 +211,28 @@ export const PinnedExperienceGallery: React.FC = () => {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-[#14100C] via-transparent to-black/20"
                 />
-                <span className="absolute top-4 left-4 text-xs tracking-[0.26em] uppercase text-[#E5CFAF] tabular-nums">
+                <span className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 text-xs tracking-[0.26em] uppercase text-[#E5CFAF] tabular-nums">
                   {item.index}
                 </span>
               </div>
 
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div className="p-5 sm:p-7 lg:p-8 flex-1 flex flex-col justify-between">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.24em] text-[#C49B66]">
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-[#C49B66]">
                     {item.tag}
                   </p>
-                  <h3 className="mt-2 font-serif text-2xl sm:text-3xl text-[#FAF6F1] leading-snug">
+                  <h3 className="mt-1.5 sm:mt-2 font-serif text-xl sm:text-3xl text-[#FAF6F1] leading-snug">
                     {item.title}{' '}
                     {item.italicWord && (
                       <span className="italic text-[#E5CFAF]">{item.italicWord}</span>
                     )}
                   </h3>
-                  <p className="mt-3 text-sm text-[#FAF6F1]/70 leading-relaxed">
+                  <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[#FAF6F1]/70 leading-relaxed line-clamp-3">
                     {item.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/10">
+                <div className="mt-4 sm:mt-6 pt-3.5 sm:pt-4 border-t border-white/10">
                   <Link
                     to={item.to}
                     className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#E5CFAF] hover:text-white transition-colors"
@@ -230,8 +247,8 @@ export const PinnedExperienceGallery: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom progress indicator (desktop pinned state) */}
-      <div className="hidden lg:block max-w-[1440px] w-full mx-auto px-10 pb-10 shrink-0">
+      {/* Bottom progress indicator across all devices */}
+      <div className="max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 shrink-0">
         <div className="h-[1px] w-full bg-white/10 overflow-hidden">
           <div
             ref={progressBarRef}

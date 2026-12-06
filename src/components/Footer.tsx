@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ExternalLink } from 'lucide-react';
 import { CentrumLogo } from './CentrumLogo';
+import { FingerprintMark } from './FingerprintBackdrop';
 import { DINING_VENUES, HOTEL_INFO, ROOMS } from '../data/hotelData';
 
 interface FooterProps {
@@ -10,8 +11,15 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   return (
-    <footer className="bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
-      <div className="max-w-[1380px] mx-auto px-6 sm:px-8 py-16 sm:py-20">
+    <footer className="relative overflow-hidden bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
+      <FingerprintMark
+        variant={5}
+        surface="dark"
+        rotation={-14}
+        parallaxY={0}
+        className="absolute -right-20 -bottom-16 w-64 h-80 sm:w-80 sm:h-[384px]"
+      />
+      <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">

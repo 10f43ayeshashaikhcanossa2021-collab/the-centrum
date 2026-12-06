@@ -52,8 +52,6 @@ export const ClipRevealImage: React.FC<ClipRevealImageProps> = ({
           : 'inset(18% 0% 0% 0%)';
 
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
       gsap.fromTo(
         frame,
         { clipPath: fromClip },
@@ -87,22 +85,21 @@ export const ClipRevealImage: React.FC<ClipRevealImageProps> = ({
       );
 
       if (parallax) {
-        mm.add('(min-width: 1024px)', () => {
-          gsap.fromTo(
-            media,
-            { yPercent: -6 },
-            {
-              yPercent: 6,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: frame,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1.05,
-              },
-            }
-          );
-        });
+        gsap.fromTo(
+          media,
+          { yPercent: -6 },
+          {
+            yPercent: 6,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: frame,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.0,
+            },
+          }
+        );
       }
     }, frameRef);
 

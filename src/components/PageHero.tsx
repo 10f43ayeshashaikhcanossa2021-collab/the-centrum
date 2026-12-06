@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { SplitHeadline } from './SplitHeadline';
+import { FingerprintMark } from './FingerprintBackdrop';
 
 interface PageHeroProps {
   eyebrow: string;
@@ -29,6 +30,13 @@ export const PageHero: React.FC<PageHeroProps> = ({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(196,155,102,0.16),transparent_58%)]"
+      />
+      <FingerprintMark
+        variant={3}
+        surface="dark"
+        rotation={12}
+        parallaxY={0}
+        className="absolute -right-12 top-1/2 -translate-y-1/2 w-52 h-64 sm:w-64 sm:h-80"
       />
       <div className={`relative z-10 ${maxWidthClass} mx-auto px-6 sm:px-8`}>
         {breadcrumb && breadcrumb.length > 0 && (

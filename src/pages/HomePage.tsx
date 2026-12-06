@@ -10,6 +10,11 @@ import {
   Compass,
   Clock,
   ArrowDown,
+  Utensils,
+  Wifi,
+  Waves,
+  Leaf,
+  SquareParking,
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import {
@@ -24,14 +29,46 @@ import { IntroCurtain } from '../components/IntroCurtain';
 import { SplitHeadline } from '../components/SplitHeadline';
 import { ClipRevealImage } from '../components/ClipRevealImage';
 import { PinnedExperienceGallery } from '../components/PinnedExperienceGallery';
+import { FingerprintMark } from '../components/FingerprintBackdrop';
 import { useBooking } from '../layouts/MainLayout';
 import { useSmoothScroll } from '../lib/lenisContext';
 
-const SanctuaryCrest3D = React.lazy(() =>
-  import('../components/SanctuaryCrest3D').then((m) => ({ default: m.SanctuaryCrest3D }))
-);
-
 gsap.registerPlugin(ScrollTrigger);
+
+const FEATURED_AMENITIES = [
+  {
+    title: 'Fine Dining',
+    description: 'Diverse culinary delights await at our multiple restaurants, bar and bakery.',
+    icon: Utensils,
+  },
+  {
+    title: 'Free Wi-Fi',
+    description: 'Seamless, high-speed Wi-Fi access, complimentary for all guests.',
+    icon: Wifi,
+  },
+  {
+    title: 'Swimming pool',
+    description: 'Immerse in tranquility: dive into relaxation in our serene pool.',
+    icon: Waves,
+  },
+  {
+    title: 'Electric Car Charging',
+    description:
+      'Convenient, eco-friendly charging stations available for your electric transport.',
+    icon: Leaf,
+  },
+  {
+    title: '24/7 Reception',
+    description:
+      'Always available to assist with your needs, our front desk is open round the clock.',
+    icon: Clock,
+  },
+  {
+    title: 'Parking space',
+    description: 'Spacious and secure parking available, ensuring a hassle-free visit.',
+    icon: SquareParking,
+  },
+];
 
 export const HomePage: React.FC = () => {
   useDocumentMeta({
@@ -87,9 +124,7 @@ export const HomePage: React.FC = () => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-
-      // Hero gentle entry zoom + scrubbed parallax depth on scroll
+      // Hero gentle entry zoom + scrubbed parallax depth on scroll across all devices
       if (heroMediaRef.current && heroSectionRef.current) {
         gsap.fromTo(
           heroMediaRef.current,
@@ -97,11 +132,25 @@ export const HomePage: React.FC = () => {
           { scale: 1.0, duration: 2.2, ease: 'power2.out' }
         );
 
-        mm.add('(min-width: 768px)', () => {
-          gsap.to(heroMediaRef.current, {
-            yPercent: 12,
-            scale: 1.1,
+        gsap.to(heroMediaRef.current, {
+          yPercent: 12,
+          scale: 1.1,
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: heroSectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+
+        if (heroContentRef.current) {
+          gsap.to(heroContentRef.current, {
+            y: -36,
+            opacity: 0.25,
             ease: 'none',
+            force3D: true,
             scrollTrigger: {
               trigger: heroSectionRef.current,
               start: 'top top',
@@ -109,63 +158,47 @@ export const HomePage: React.FC = () => {
               scrub: true,
             },
           });
-
-          if (heroContentRef.current) {
-            gsap.to(heroContentRef.current, {
-              y: -36,
-              opacity: 0.25,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: heroSectionRef.current,
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true,
-              },
-            });
-          }
-        });
+        }
       }
 
       // Celebrations atmospheric parallax background
       if (celebrationBgRef.current) {
-        mm.add('(min-width: 1024px)', () => {
-          gsap.fromTo(
-            celebrationBgRef.current,
-            { yPercent: -8, scale: 1.08 },
-            {
-              yPercent: 8,
-              scale: 1.08,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: celebrationBgRef.current?.parentElement,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1.1,
-              },
-            }
-          );
-        });
+        gsap.fromTo(
+          celebrationBgRef.current,
+          { yPercent: -8, scale: 1.08 },
+          {
+            yPercent: 8,
+            scale: 1.08,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: celebrationBgRef.current?.parentElement,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.05,
+            },
+          }
+        );
       }
 
       // Subtle scroll-depth drift on staggered Collection copy blocks
-      mm.add('(min-width: 1024px)', () => {
-        gsap.utils.toArray<HTMLElement>('[data-collection-copy]').forEach((card) => {
-          gsap.fromTo(
-            card,
-            { y: 24, opacity: 0.88 },
-            {
-              y: -18,
-              opacity: 1,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1.15,
-              },
-            }
-          );
-        });
+      gsap.utils.toArray<HTMLElement>('[data-collection-copy]').forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 24, opacity: 0.88 },
+          {
+            y: -18,
+            opacity: 1,
+            ease: 'none',
+            force3D: true,
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.05,
+            },
+          }
+        );
       });
 
       // Staggered editorial blocks (metrics, testimonials, landmarks)
@@ -348,9 +381,22 @@ export const HomePage: React.FC = () => {
       ========================================================================= */}
       <section
         id="hotel-introduction"
-        className="relative py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]"
+        className="relative overflow-hidden py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]"
       >
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+        <FingerprintMark
+          variant={1}
+          surface="cream"
+          rotation={-12}
+          className="absolute -left-24 top-10 w-64 h-80 sm:w-80 sm:h-[384px]"
+        />
+        <FingerprintMark
+          variant={2}
+          surface="cream"
+          rotation={16}
+          parallaxY={-20}
+          className="absolute -right-20 -bottom-24 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-4">
@@ -435,10 +481,92 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* =========================================================================
+          CHAPTER 2.5: AMENITIES OVERVIEW
+      ========================================================================= */}
+      <section className="relative overflow-hidden py-20 sm:py-24 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
+        <FingerprintMark
+          variant={3}
+          surface="cream"
+          rotation={-15}
+          className="absolute -right-20 -top-16 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 border-b border-[#E4D8CA]">
+            <div>
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-2">
+                Hospitality Essentials
+              </p>
+              <SplitHeadline
+                as="h2"
+                segments={[
+                  { text: 'Hotel' },
+                  { text: 'Amenities', italic: true, className: 'text-[#70421C]' },
+                ]}
+                className="text-4xl sm:text-5xl text-[#241811]"
+              />
+            </div>
+
+            <Link
+              to="/amenities"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-medium text-[#241811] border-b border-[#241811] pb-1 hover:text-[#70421C] hover:border-[#70421C] transition-colors self-start sm:self-auto"
+            >
+              View All Amenities <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div
+            data-stagger-group
+            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12"
+          >
+            {FEATURED_AMENITIES.map((amenity) => {
+              const Icon = amenity.icon;
+              return (
+                <div key={amenity.title} data-stagger-item className="space-y-3">
+                  <div className="flex items-center gap-3.5">
+                    <Icon
+                      className="w-7 h-7 text-[#70421C] shrink-0"
+                      strokeWidth={1.5}
+                      aria-hidden="true"
+                    />
+                    <h3 className="font-sans text-lg font-medium text-[#241811]">
+                      {amenity.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-[#685243] leading-relaxed">
+                    {amenity.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
           CHAPTER 3: DEEP OBSIDIAN "THE COLLECTION" STAGGERED ROOM SHOWCASE
       ========================================================================= */}
-      <section className="relative py-24 sm:py-36 bg-[#0B0907] text-[#FAF6F1]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+      <section className="relative overflow-hidden py-24 sm:py-36 bg-[#0B0907] text-[#FAF6F1]">
+        <FingerprintMark
+          variant={4}
+          surface="dark"
+          rotation={14}
+          className="absolute -right-24 top-20 w-72 h-[346px] sm:w-96 sm:h-[460px]"
+        />
+        <FingerprintMark
+          variant={5}
+          surface="dark"
+          rotation={-16}
+          parallaxY={32}
+          className="absolute -left-24 top-[42%] w-72 h-[346px] sm:w-96 sm:h-[460px]"
+        />
+        <FingerprintMark
+          variant={6}
+          surface="dark"
+          rotation={12}
+          parallaxY={-28}
+          className="absolute -right-20 bottom-16 w-64 h-80 sm:w-80 sm:h-[384px]"
+        />
+        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-white/10">
             <div>
               <p className="text-[11px] tracking-[0.3em] uppercase text-[#C49B66] mb-4">
@@ -569,8 +697,21 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           CHAPTER 5: BRIGHT IVORY "CULINARY POETRY" TRANSITION
       ========================================================================= */}
-      <section className="py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+      <section className="relative overflow-hidden py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]">
+        <FingerprintMark
+          variant={7}
+          surface="cream"
+          rotation={-14}
+          className="absolute -right-24 top-10 w-64 h-80 sm:w-80 sm:h-[384px]"
+        />
+        <FingerprintMark
+          variant={8}
+          surface="cream"
+          rotation={15}
+          parallaxY={-22}
+          className="absolute -left-20 bottom-10 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 border-b border-[#E4D8CA]">
             <div>
               <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-3">
@@ -678,9 +819,23 @@ export const HomePage: React.FC = () => {
           className="absolute inset-0 bg-gradient-to-r from-[#0B0907] via-[#0B0907]/85 to-[#0B0907]/60"
         />
 
+        <FingerprintMark
+          variant={2}
+          surface="dark"
+          rotation={-15}
+          className="absolute -left-20 bottom-14 w-64 h-80 sm:w-80 sm:h-[384px] z-[1]"
+        />
+        <FingerprintMark
+          variant={6}
+          surface="dark"
+          rotation={18}
+          parallaxY={-24}
+          className="absolute -right-20 top-16 w-64 h-80 sm:w-80 sm:h-[384px] z-[1]"
+        />
+
         <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-5">
               <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-4">
                 Celebrations & Conferences
               </p>
@@ -690,12 +845,12 @@ export const HomePage: React.FC = () => {
                   { text: 'Weddings, Lawn Receptions &' },
                   { text: 'Executive Gatherings', italic: true, className: 'text-[#E5CFAF]' },
                 ]}
-                className="text-3xl sm:text-5xl lg:text-[54px] leading-[1.08] text-[#FAF6F1]"
+                className="text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] text-[#FAF6F1]"
               />
-              <p className="mt-6 text-base text-[#FAF6F1]/78 max-w-2xl leading-relaxed">
+              <p className="mt-6 text-base text-[#FAF6F1]/78 max-w-xl leading-relaxed">
                 From intimate pre-wedding ceremonies and starlit poolside receptions on landscaped
-                lawns to structured corporate summits across refined indoor ballrooms and boardrooms,
-                every occasion unfolds with dedicated banquet hospitality.
+                lawns to sunlit indoor banquet halls opening directly onto lush greens, every
+                occasion unfolds with dedicated hospitality.
               </p>
 
               <div className="mt-9 flex flex-wrap gap-4">
@@ -714,18 +869,31 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-4 flex lg:justify-end">
-              <div className="flex flex-col items-start lg:items-center gap-3">
-                <React.Suspense
-                  fallback={
-                    <div className="w-44 h-44 sm:w-52 sm:h-52 border border-[#C49B66]/20 bg-[#14100C]/60" />
-                  }
-                >
-                  <SanctuaryCrest3D />
-                </React.Suspense>
-                <span className="text-[10px] uppercase tracking-[0.24em] text-[#C49B66]/80">
-                  Interactive Centrum Seal · Move Pointer
-                </span>
+            <div className="lg:col-span-7 space-y-4">
+              <ClipRevealImage
+                src="/assets/aistudio/images__20__16ea2f10.jpg"
+                alt="Sunlit indoor wedding banquet ballroom overlooking lush green lawns at The Centrum, Lucknow"
+                parallax
+                revealDirection="center"
+                className="aspect-[16/10] w-full border border-[#C49B66]/25"
+              />
+              <div className="grid grid-cols-2 gap-4">
+                <ClipRevealImage
+                  src={IMAGES.weddingLawn}
+                  alt="Expansive landscaped outdoor wedding lawn setting at The Centrum, Lucknow"
+                  parallax
+                  revealDirection="up"
+                  delay={0.08}
+                  className="aspect-[16/10] border border-[#C49B66]/25"
+                />
+                <ClipRevealImage
+                  src={IMAGES.weddingGallery1}
+                  alt="Curated floral reception setup and outdoor celebration venue at The Centrum, Lucknow"
+                  parallax
+                  revealDirection="up"
+                  delay={0.14}
+                  className="aspect-[16/10] border border-[#C49B66]/25"
+                />
               </div>
             </div>
           </div>
@@ -787,8 +955,14 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           CHAPTER 7: VERIFIED TESTIMONIALS & LUCKNOW CONNECTIVITY
       ========================================================================= */}
-      <section className="py-20 sm:py-28 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+      <section className="relative overflow-hidden py-20 sm:py-28 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
+        <FingerprintMark
+          variant={4}
+          surface="cream"
+          rotation={-12}
+          className="absolute -right-20 -top-12 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="text-[11px] tracking-[0.26em] uppercase text-[#70421C] mb-2">
@@ -831,8 +1005,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Location & Connectivity */}
-      <section className="py-20 sm:py-28 bg-[#FAF6F1] text-[#241811]">
-        <div className="max-w-[1380px] mx-auto px-6 sm:px-10">
+      <section className="relative overflow-hidden py-20 sm:py-28 bg-[#FAF6F1] text-[#241811]">
+        <FingerprintMark
+          variant={5}
+          surface="cream"
+          rotation={-10}
+          className="absolute -left-24 bottom-8 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <div>
@@ -902,8 +1082,21 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Final Direct Booking Invitation */}
-      <section className="py-24 sm:py-28 bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
-        <div className="max-w-[1140px] mx-auto px-6 sm:px-10 text-center">
+      <section className="relative overflow-hidden py-24 sm:py-28 bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
+        <FingerprintMark
+          variant={1}
+          surface="dark"
+          rotation={-14}
+          className="absolute -left-20 top-8 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <FingerprintMark
+          variant={7}
+          surface="dark"
+          rotation={14}
+          parallaxY={-18}
+          className="absolute -right-20 -bottom-12 w-60 h-72 sm:w-72 sm:h-[346px]"
+        />
+        <div className="relative z-10 max-w-[1140px] mx-auto px-6 sm:px-10 text-center">
           <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-3">
             Reservations & Direct Benefits
           </p>

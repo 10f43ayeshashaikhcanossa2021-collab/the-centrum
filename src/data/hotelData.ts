@@ -164,6 +164,12 @@ export const IMAGES = {
   venueCapacityChart: '/src/assets/official/venue-capacity-chart.png',
   aboutGallery1: '/src/assets/official/about-gallery-1.webp',
   aboutGallery2: '/src/assets/official/about-gallery-2.webp',
+  sarveshGoel: '/src/assets/official/mr-sarvesh-goel.webp',
+  bhagwatiPant: '/src/assets/official/mr-bhagwati-pant.webp',
+  nityaNandGoel: '/src/assets/official/mr-nitya-nand-goel.webp',
+  rajeshKumarGoel: '/src/assets/official/mr-rajesh-kumar-goel.webp',
+  raviShankarGoel: '/src/assets/official/mr-ravi-shankar-goel.webp',
+  manojKumarGoel: '/src/assets/official/mr-manoj-kumar-goel.webp',
 } as const;
 
 export const HOTEL_INFO = {
@@ -900,12 +906,14 @@ export const ABOUT_HERITAGE = {
   visionary: {
     name: 'Mr. Sarvesh Kumar Goel',
     role: 'The Visionary',
+    image: '/src/assets/official/mr-sarvesh-goel.webp',
     quote:
       'I wanted to showcase pride towards Lucknow, to create something that would give the city the respect that was due and inspire a tourist inclination for Lucknow. That vision drove the creation of The Centrum.',
   },
   generalManager: {
     name: 'Mr. Bhagwati Pant',
     role: 'General Manager',
+    image: '/src/assets/official/mr-bhagwati-pant.webp',
     quote:
       'Our mission at The Centrum goes beyond hospitality; it is about crafting memories in the timeless city of Lucknow with soulful warmth where every guest feels truly cared for.',
   },
@@ -914,6 +922,24 @@ export const ABOUT_HERITAGE = {
     'Mr. Rajesh Kumar Goel',
     'Mr. Ravi Shankar',
     'Mr. Manoj Kumar Goel',
+  ],
+  managementPillarProfiles: [
+    {
+      name: 'Mr. Nitya Nand Goel',
+      image: '/src/assets/official/mr-nitya-nand-goel.webp',
+    },
+    {
+      name: 'Mr. Rajesh Kumar Goel',
+      image: '/src/assets/official/mr-rajesh-kumar-goel.webp',
+    },
+    {
+      name: 'Mr. Ravi Shankar',
+      image: '/src/assets/official/mr-ravi-shankar-goel.webp',
+    },
+    {
+      name: 'Mr. Manoj Kumar Goel',
+      image: '/src/assets/official/mr-manoj-kumar-goel.webp',
+    },
   ],
   designSymbols: [
     {
