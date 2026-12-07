@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { IMAGES } from '../data/hotelData';
 import { SplitHeadline } from './SplitHeadline';
+import { FingerprintMark } from './FingerprintBackdrop';
 
 // Replace with 'your-video.mp4' if swapping the homepage scroll-scrubbing video asset
 export const HERO_SCRUB_VIDEO_SRC = '/videos/centrum-hero-scrub.mp4';
+export const HERO_SCRUB_POSTER_SRC = '/videos/centrum-hero-poster.jpg';
 
 interface ScrollScrubHeroProps {
   introDone: boolean;
@@ -21,9 +22,9 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
 }) => {
   const wrapperRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
+  const topHeadlineRef = useRef<HTMLDivElement>(null);
+  const bottomActionsRef = useRef<HTMLDivElement>(null);
   const subCopyRef = useRef<HTMLDivElement>(null);
-  const scrollPromptRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   const [useFallbackImage, setUseFallbackImage] = useState(false);
@@ -57,6 +58,7 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
     let currentProgress = 0;
     let rafId: number | null = null;
     let isMobilePrimed = false;
+    let isPrimingUnlock = false;
 
     const computeScrollProgress = () => {
       const rect = wrapper.getBoundingClientRect();
@@ -74,20 +76,35 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
         }
       }
 
-      // Lower hero lockup fades out briskly at scroll start before mid-video captions enter
-      if (overlayRef.current) {
-        const fadeOut = clamp(1 - progress * 5.2, 0, 1);
-        const shiftY = progress * 36;
-        overlayRef.current.style.opacity = String(fadeOut);
-        overlayRef.current.style.transform = `translate3d(0, ${shiftY}px, 0)`;
-        overlayRef.current.style.pointerEvents = fadeOut < 0.15 ? 'none' : 'auto';
-      }
+      const isDesktop = window.innerWidth >= 768;
 
-      // Bottom bar fades smoothly as mid-video bottom text approaches
-      if (scrollPromptRef.current) {
-        const bottomOpacity = clamp(1 - progress * 4.5, 0, 1);
-        scrollPromptRef.current.style.opacity = String(bottomOpacity);
-        scrollPromptRef.current.style.pointerEvents = bottomOpacity < 0.15 ? 'none' : 'auto';
+      if (isDesktop) {
+        // On desktop, video is full-bleed background so bottom overlay fades before mid-video captions
+        const fadeOut = clamp(1 - progress * 5.2, 0, 1);
+        const shiftY = progress * 32;
+
+        if (topHeadlineRef.current) {
+          topHeadlineRef.current.style.opacity = String(fadeOut);
+          topHeadlineRef.current.style.transform = `translate3d(0, ${shiftY}px, 0)`;
+          topHeadlineRef.current.style.pointerEvents = fadeOut < 0.15 ? 'none' : 'auto';
+        }
+        if (bottomActionsRef.current) {
+          bottomActionsRef.current.style.opacity = String(fadeOut);
+          bottomActionsRef.current.style.transform = `translate3d(0, ${shiftY}px, 0)`;
+          bottomActionsRef.current.style.pointerEvents = fadeOut < 0.15 ? 'none' : 'auto';
+        }
+      } else {
+        // On mobile portrait, copy lives in obsidian framing bands outside the 16:9 cinema video
+        if (topHeadlineRef.current) {
+          topHeadlineRef.current.style.opacity = '1';
+          topHeadlineRef.current.style.transform = 'translate3d(0, 0, 0)';
+          topHeadlineRef.current.style.pointerEvents = 'auto';
+        }
+        if (bottomActionsRef.current) {
+          bottomActionsRef.current.style.opacity = '1';
+          bottomActionsRef.current.style.transform = 'translate3d(0, 0, 0)';
+          bottomActionsRef.current.style.pointerEvents = 'auto';
+        }
       }
 
       // Slim champagne scroll-progress indicator
@@ -126,18 +143,35 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
       applyVisualState(currentProgress);
     };
 
-    // Prime mobile browsers (e.g., iOS Safari) on first touch without starting playback
+    // Prime mobile Safari / Android Chrome decoder once on touch, then immediately pause
     const primeVideoOnTouch = () => {
       if (isMobilePrimed) return;
       isMobilePrimed = true;
       if (video.readyState === 0) {
         video.load();
       }
-      video.pause();
+      isPrimingUnlock = true;
+      const playAttempt = video.play();
+      if (playAttempt !== undefined) {
+        playAttempt
+          .then(() => {
+            isPrimingUnlock = false;
+            video.pause();
+            applyVisualState(targetProgress);
+          })
+          .catch(() => {
+            isPrimingUnlock = false;
+          });
+      } else {
+        isPrimingUnlock = false;
+        video.pause();
+      }
     };
 
     const onPlayAttempt = () => {
-      video.pause();
+      if (!isPrimingUnlock) {
+        video.pause();
+      }
     };
 
     if (video.readyState >= 1) {
@@ -178,12 +212,30 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
         reducedMotion ? 'h-[100svh]' : 'h-[350svh]'
       }`}
     >
-      {/* 100vh sticky viewport pinning video and non-overlapping hero overlay during scroll */}
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-end pb-5 sm:pb-8">
-        {/* Scroll-scrubbed background video layer — pure & unobstructed */}
-        <div className="absolute inset-0 bg-[#0B0907]">
+      {/* 100vh sticky viewport: uncropped 16:9 cinema stage on mobile, full-bleed background on laptop/desktop */}
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex flex-col justify-between md:justify-end pt-16 md:pt-0 pb-5 md:pb-8">
+        {/* Subtle mobile-only golden fingerprints behind obsidian top/bottom framing */}
+        <FingerprintMark
+          variant={11}
+          surface="dark"
+          rotation={14}
+          parallaxY={0}
+          opacityClassName="opacity-[0.14]"
+          className="md:hidden absolute -right-14 top-10 w-44 h-56 z-[1]"
+        />
+        <FingerprintMark
+          variant={12}
+          surface="dark"
+          rotation={-16}
+          parallaxY={0}
+          opacityClassName="opacity-[0.14]"
+          className="md:hidden absolute -left-14 bottom-10 w-44 h-56 z-[1]"
+        />
+
+        {/* Scroll-scrubbed background video layer — centered 16:9 stage on mobile, full-bleed on desktop */}
+        <div className="relative order-2 md:order-none w-full aspect-video my-auto md:my-0 md:aspect-auto md:absolute md:inset-0 md:w-full md:h-full bg-[#0B0907] border-y border-[#C49B66]/25 md:border-0 overflow-hidden shrink-0">
           <img
-            src={IMAGES.heroResort}
+            src={HERO_SCRUB_POSTER_SRC}
             alt="The Centrum, Lucknow hotel exterior and landscaped courtyard"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center"
@@ -195,7 +247,7 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
               muted
               playsInline
               preload="auto"
-              poster={IMAGES.heroResort}
+              poster={HERO_SCRUB_POSTER_SRC}
               aria-hidden="true"
               onError={() => setUseFallbackImage(true)}
               className="absolute inset-0 w-full h-full object-cover object-center"
@@ -212,12 +264,12 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
           className="pointer-events-none hidden lg:block absolute inset-x-8 top-24 bottom-8 border border-[#E5CFAF]/18 z-[2]"
         />
 
-        {/* Lower Courtyard Overlay Lockup (anchored strictly below the video's centered title) */}
+        {/* Headline Block: Above video on mobile, anchored below video center title on desktop */}
         <div
-          ref={overlayRef}
-          className="relative z-10 max-w-3xl mx-auto px-6 sm:px-10 mb-5 sm:mb-6 text-center flex flex-col items-center will-change-transform [text-shadow:0_2px_18px_rgba(11,9,7,0.85)]"
+          ref={topHeadlineRef}
+          className="relative z-10 order-1 md:order-none max-w-3xl mx-auto px-5 sm:px-10 pt-4 sm:pt-6 md:pt-0 md:mb-4 text-center flex flex-col items-center will-change-transform md:[text-shadow:0_2px_18px_rgba(11,9,7,0.85)]"
         >
-          <p className="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-[#E5CFAF] mb-2">
+          <p className="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-[#E5CFAF] mb-1.5 sm:mb-2">
             Sushant Golf City · Lucknow
           </p>
 
@@ -231,62 +283,60 @@ export const ScrollScrubHero: React.FC<ScrollScrubHeroProps> = ({
                 { text: 'Sanctuary', italic: true, className: 'text-[#E5CFAF]' },
                 { text: 'Across Six Acres.' },
               ]}
-              className="text-2xl sm:text-4xl lg:text-[42px] leading-[1.12] text-[#FAF6F1] text-center"
+              className="text-[26px] sm:text-4xl lg:text-[42px] leading-[1.12] text-[#FAF6F1] text-center"
             />
           ) : (
-            <h1 className="font-serif text-2xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#FAF6F1] opacity-0">
+            <h1 className="font-serif text-[26px] sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#FAF6F1] opacity-0">
               Five-Star <span className="italic text-[#E5CFAF]">Sanctuary</span> Across Six Acres.
             </h1>
           )}
 
+          <p className="mt-2 text-xs sm:text-sm text-[#FAF6F1]/88 max-w-xl mx-auto leading-relaxed">
+            162 rooms, suites, and courtyard villas with fine dining and Elysium Wellness.
+          </p>
+        </div>
+
+        {/* CTAs & Bottom Metadata Bar: Below video on mobile, bottom courtyard lockup on desktop */}
+        <div
+          ref={bottomActionsRef}
+          className="relative z-10 order-3 md:order-none max-w-[1380px] mx-auto px-5 sm:px-10 w-full shrink-0 will-change-transform md:[text-shadow:0_1px_12px_rgba(11,9,7,0.85)]"
+        >
           <div
             ref={subCopyRef}
-            className={`transition-all duration-700 ease-out ${
+            className={`transition-all duration-700 ease-out flex flex-wrap items-center justify-center gap-3 mb-4 md:mb-5 ${
               introDone ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
-            <p className="mt-2.5 text-xs sm:text-sm text-[#FAF6F1]/95 max-w-xl mx-auto leading-relaxed">
-              162 rooms, suites, and courtyard villas with fine dining and Elysium Wellness.
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5">
-              <button
-                type="button"
-                onClick={onBookStay}
-                className="px-7 py-3 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.22em] font-medium hover:bg-[#FAF6F1] transition-colors whitespace-nowrap shadow-lg"
-              >
-                Book a Stay
-              </button>
-              <button
-                type="button"
-                onClick={onExploreEstate}
-                className="inline-flex items-center gap-2 px-7 py-3 bg-[#0B0907]/50 backdrop-blur-xs border border-[#E5CFAF]/55 text-[#FAF6F1] text-xs uppercase tracking-[0.22em] font-medium hover:bg-[#0B0907]/75 hover:border-[#E5CFAF] transition-colors whitespace-nowrap"
-              >
-                Explore the Estate <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onBookStay}
+              className="px-6 py-3 sm:px-7 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors whitespace-nowrap shadow-lg"
+            >
+              Book a Stay
+            </button>
+            <button
+              type="button"
+              onClick={onExploreEstate}
+              className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 bg-[#0B0907]/55 md:backdrop-blur-xs border border-[#E5CFAF]/55 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#0B0907]/80 hover:border-[#E5CFAF] transition-colors whitespace-nowrap"
+            >
+              Explore Estate <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
-        </div>
 
-        {/* Bottom Architectural Footer Bar + Scrub Progress */}
-        <div
-          ref={scrollPromptRef}
-          className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 w-full shrink-0 [text-shadow:0_1px_12px_rgba(11,9,7,0.85)]"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#FAF6F1]/90">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>Five-Star HRACC Certified Resort</span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-[#FAF6F1]/85 text-center sm:text-left">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+              <span>Five-Star HRACC Certified</span>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums">162 Rooms, Suites & Villas</span>
-              <span aria-hidden="true">·</span>
-              <span>Sushant Golf City</span>
+              <span className="tabular-nums">162 Keys</span>
+              <span className="hidden sm:inline" aria-hidden="true">·</span>
+              <span className="hidden sm:inline">Sushant Golf City</span>
             </div>
 
             <button
               type="button"
               onClick={onExploreEstate}
               aria-label="Scroll to Sanctuary Introduction"
-              className="inline-flex items-center gap-2 text-[#E5CFAF] hover:text-white transition-colors self-start sm:self-auto tracking-[0.2em] uppercase text-[11px] whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 text-[#E5CFAF] hover:text-white transition-colors tracking-[0.2em] uppercase text-[11px] whitespace-nowrap shrink-0"
             >
               <span>Scroll to Explore</span>
               <ArrowDown className="w-3.5 h-3.5" />
