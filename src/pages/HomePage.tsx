@@ -9,7 +9,6 @@ import {
   ExternalLink,
   Compass,
   Clock,
-  ArrowDown,
   Utensils,
   Wifi,
   Waves,
@@ -30,6 +29,7 @@ import { SplitHeadline } from '../components/SplitHeadline';
 import { ClipRevealImage } from '../components/ClipRevealImage';
 import { PinnedExperienceGallery } from '../components/PinnedExperienceGallery';
 import { FingerprintMark } from '../components/FingerprintBackdrop';
+import { ScrollScrubHero } from '../components/ScrollScrubHero';
 import { useBooking } from '../layouts/MainLayout';
 import { useSmoothScroll } from '../lib/lenisContext';
 
@@ -81,39 +81,13 @@ export const HomePage: React.FC = () => {
   const { scrollTo } = useSmoothScroll();
 
   const pageRef = useRef<HTMLDivElement>(null);
-  const heroSectionRef = useRef<HTMLElement>(null);
-  const heroMediaRef = useRef<HTMLDivElement>(null);
-  const heroContentRef = useRef<HTMLDivElement>(null);
-  const heroSubCopyRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const celebrationBgRef = useRef<HTMLImageElement>(null);
 
-  const [useFallbackImage, setUseFallbackImage] = useState(false);
   const [introDone, setIntroDone] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
     return sessionStorage.getItem('centrum_intro_played') === '1';
   });
-
-  // Video playback & reduced-motion check
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setUseFallbackImage(true);
-      return;
-    }
-
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.muted = true;
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        setUseFallbackImage(true);
-      });
-    }
-  }, []);
 
   // GSAP ScrollTrigger Choreography
   useEffect(() => {
@@ -124,43 +98,6 @@ export const HomePage: React.FC = () => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Hero gentle entry zoom + scrubbed parallax depth on scroll across all devices
-      if (heroMediaRef.current && heroSectionRef.current) {
-        gsap.fromTo(
-          heroMediaRef.current,
-          { scale: 1.08 },
-          { scale: 1.0, duration: 2.2, ease: 'power2.out' }
-        );
-
-        gsap.to(heroMediaRef.current, {
-          yPercent: 12,
-          scale: 1.1,
-          ease: 'none',
-          force3D: true,
-          scrollTrigger: {
-            trigger: heroSectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
-        if (heroContentRef.current) {
-          gsap.to(heroContentRef.current, {
-            y: -36,
-            opacity: 0.25,
-            ease: 'none',
-            force3D: true,
-            scrollTrigger: {
-              trigger: heroSectionRef.current,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: true,
-            },
-          });
-        }
-      }
-
       // Celebrations atmospheric parallax background
       if (celebrationBgRef.current) {
         gsap.fromTo(
@@ -227,172 +164,18 @@ export const HomePage: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // Reveal hero body & CTA cleanly right after intro finishes
-  useEffect(() => {
-    if (!introDone || !heroSubCopyRef.current) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      gsap.set(heroSubCopyRef.current, { opacity: 1, y: 0 });
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        heroSubCopyRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.9, delay: 0.18, ease: 'power3.out' }
-      );
-    }, heroSubCopyRef);
-
-    return () => ctx.revert();
-  }, [introDone]);
-
   return (
     <div ref={pageRef} className="bg-[#0B0907] text-[#FAF6F1]">
       <IntroCurtain onComplete={() => setIntroDone(true)} />
 
       {/* =========================================================================
-          CHAPTER 1: CINEMATIC FULL-SCREEN SHOWREEL HERO
+          CHAPTER 1: APPLE-STYLE SCROLL-SCRUBBING VIDEO HERO (350svh TRACK)
       ========================================================================= */}
-      <section
-        ref={heroSectionRef}
-        className="relative min-h-[100svh] flex items-end pb-12 sm:pb-20 pt-28 overflow-hidden bg-[#0B0907] text-[#FAF6F1]"
-      >
-        <div
-          ref={heroMediaRef}
-          className="absolute inset-0 origin-center will-change-transform"
-        >
-          <img
-            src={IMAGES.heroResort}
-            alt="The Centrum, Lucknow hotel exterior and landscaped courtyard"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center"
-          />
-
-          {!useFallbackImage && (
-            <video
-              ref={videoRef}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster={IMAGES.heroResort}
-              aria-hidden="true"
-              onError={() => setUseFallbackImage(true)}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            >
-              <source src="/videos/centrum-showreel.mp4" type="video/mp4" />
-            </video>
-          )}
-        </div>
-
-        {/* Measured obsidian gradient scrims */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#0B0907] via-[#0B0907]/50 to-[#0B0907]/30"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0B0907]/85 via-[#0B0907]/35 to-transparent"
-        />
-
-        {/* Distinct golden biometric fingerprints over dark hero scrim */}
-        <FingerprintMark
-          variant={11}
-          surface="dark"
-          rotation={14}
-          parallaxY={20}
-          opacityClassName="opacity-[0.16]"
-          className="absolute -right-16 top-20 w-60 h-72 sm:w-80 sm:h-[384px] z-[2]"
-        />
-        <FingerprintMark
-          variant={12}
-          surface="dark"
-          rotation={-18}
-          parallaxY={-16}
-          opacityClassName="opacity-[0.15]"
-          className="hidden sm:block absolute -left-20 bottom-20 w-56 h-68 sm:w-72 sm:h-[346px] z-[2]"
-        />
-
-        {/* Hairline champagne outer margin frame on desktop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute inset-x-8 top-24 bottom-8 border border-[#E5CFAF]/12"
-        />
-
-        <div
-          ref={heroContentRef}
-          className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 w-full will-change-transform"
-        >
-          <div className="max-w-4xl">
-            <p className="text-[11px] sm:text-xs tracking-[0.3em] uppercase text-[#C49B66] mb-5">
-              Sushant Golf City · Lucknow
-            </p>
-
-            {introDone ? (
-              <SplitHeadline
-                as="h1"
-                immediate
-                delay={0.05}
-                segments={[
-                  { text: 'Experience a New Dimension of' },
-                  { text: 'Luxury.', italic: true, className: 'text-[#E5CFAF]' },
-                ]}
-                className="text-4xl sm:text-6xl lg:text-[78px] leading-[1.02] text-[#FAF6F1]"
-              />
-            ) : (
-              <h1 className="font-serif text-4xl sm:text-6xl lg:text-[78px] leading-[1.02] font-normal text-[#FAF6F1] opacity-0">
-                Experience a New Dimension of <span className="italic text-[#E5CFAF]">Luxury.</span>
-              </h1>
-            )}
-
-            <div ref={heroSubCopyRef} className={introDone ? 'opacity-100' : 'opacity-0'}>
-              <p className="mt-6 text-base sm:text-lg text-[#FAF6F1]/82 max-w-xl leading-relaxed">
-                Contemporary architecture, serene courtyard lawns, fine dining, and restorative
-                wellness inside six acres of five-star stillness in Lucknow.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => openBooking()}
-                  className="px-8 py-4 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.22em] font-medium hover:bg-[#FAF6F1] transition-colors whitespace-nowrap"
-                >
-                  Book a Stay
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTo('#hotel-introduction')}
-                  className="inline-flex items-center gap-2.5 px-8 py-4 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.22em] font-medium hover:bg-white/10 hover:border-[#E5CFAF] transition-colors whitespace-nowrap"
-                >
-                  Explore the Estate <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-14 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#FAF6F1]/75">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span>Five-Star HRACC Certified Resort</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">162 Rooms, Suites & Villas</span>
-              <span aria-hidden="true">·</span>
-              <span>Sushant Golf City</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => scrollTo('#hotel-introduction')}
-              aria-label="Scroll to Sanctuary Introduction"
-              className="inline-flex items-center gap-2.5 text-[#E5CFAF] hover:text-white transition-colors self-start sm:self-auto tracking-[0.2em] uppercase text-[11px]"
-            >
-              <span>Scroll to Discover</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      </section>
+      <ScrollScrubHero
+        introDone={introDone}
+        onBookStay={() => openBooking()}
+        onExploreEstate={() => scrollTo('#hotel-introduction')}
+      />
 
       {/* =========================================================================
           CHAPTER 2: BRIGHT IVORY SANCTUARY INTRODUCTION (LIGHT CONTRAST CHAPTER)
