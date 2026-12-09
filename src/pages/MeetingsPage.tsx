@@ -10,6 +10,7 @@ import {
 import { EditorialImage } from '../components/EditorialImage';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
+import { TestimonialsCarousel } from '../components/TestimonialsCarousel';
 
 export const MeetingsPage: React.FC = () => {
   useDocumentMeta({
@@ -174,22 +175,11 @@ export const MeetingsPage: React.FC = () => {
             </p>
             <h2 className="font-serif text-3xl text-[#341F12]">Corporate & Event Feedback</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {CORPORATE_TESTIMONIALS.map((item) => (
-              <blockquote
-                key={item.author}
-                className="bg-white border border-[#E4D8CA] p-7 flex flex-col justify-between"
-              >
-                <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
-                <footer className="mt-5 pt-3 border-t border-[#E4D8CA]">
-                  <div className="font-serif text-xl text-[#341F12]">{item.author}</div>
-                  <div className="text-xs uppercase tracking-wider text-[#70421C]">
-                    {item.occasion}
-                  </div>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+          <TestimonialsCarousel
+            items={CORPORATE_TESTIMONIALS}
+            cardClassName="bg-white"
+            authorClassName="text-[#341F12]"
+          />
         </div>
       </section>
 

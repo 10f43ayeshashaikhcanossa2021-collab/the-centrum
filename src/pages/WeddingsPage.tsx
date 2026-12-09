@@ -13,6 +13,7 @@ import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { TiltCard } from '../components/TiltCard';
 import { LightboxModal } from '../components/LightboxModal';
+import { TestimonialsCarousel } from '../components/TestimonialsCarousel';
 
 const CELEBRATION_TYPES = [
   {
@@ -249,22 +250,11 @@ export const WeddingsPage: React.FC = () => {
               Wedding & Celebration Testimonials
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {WEDDING_TESTIMONIALS.map((item) => (
-              <blockquote
-                key={item.author}
-                className="bg-[#FAF6F1] border border-[#E4D8CA] p-7 flex flex-col justify-between"
-              >
-                <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
-                <footer className="mt-5 pt-3 border-t border-[#E4D8CA]">
-                  <div className="font-serif text-xl text-[#341F12]">{item.author}</div>
-                  <div className="text-xs uppercase tracking-wider text-[#70421C]">
-                    {item.occasion}
-                  </div>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+          <TestimonialsCarousel
+            items={WEDDING_TESTIMONIALS}
+            cardClassName="bg-[#FAF6F1]"
+            authorClassName="text-[#341F12]"
+          />
         </div>
       </section>
 

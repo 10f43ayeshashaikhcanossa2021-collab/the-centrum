@@ -30,6 +30,7 @@ import { ClipRevealImage } from '../components/ClipRevealImage';
 import { PinnedExperienceGallery } from '../components/PinnedExperienceGallery';
 import { FingerprintMark } from '../components/FingerprintBackdrop';
 import { ScrollScrubHero } from '../components/ScrollScrubHero';
+import { TestimonialsCarousel } from '../components/TestimonialsCarousel';
 import { useBooking } from '../layouts/MainLayout';
 import { useSmoothScroll } from '../lib/lenisContext';
 
@@ -845,23 +846,12 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div data-stagger-group className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {WEDDING_TESTIMONIALS.map((item) => (
-              <blockquote
-                key={item.author}
-                data-stagger-item
-                className="bg-[#FAF6F1] border border-[#E4D8CA] p-7 h-full flex flex-col justify-between hover:border-[#77553C]/50 transition-colors"
-              >
-                <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
-                <footer className="mt-6 pt-4 border-t border-[#E4D8CA]">
-                  <div className="font-serif text-xl text-[#241811]">{item.author}</div>
-                  <div className="text-xs uppercase tracking-wider text-[#70421C] mt-0.5">
-                    {item.occasion}
-                  </div>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+          <TestimonialsCarousel
+            items={WEDDING_TESTIMONIALS}
+            cardClassName="bg-[#FAF6F1]"
+            authorClassName="text-[#241811]"
+            enableDesktopStagger
+          />
         </div>
       </section>
 

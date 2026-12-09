@@ -15,6 +15,7 @@ import { FaqAccordion } from '../components/FaqAccordion';
 import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
 import { TiltCard } from '../components/TiltCard';
+import { TestimonialsCarousel } from '../components/TestimonialsCarousel';
 
 type EnquiryTab = 'General Contact' | 'Reservation Enquiry' | 'Banquet Enquiry';
 
@@ -430,22 +431,11 @@ export const ContactPage: React.FC = () => {
             </p>
             <h2 className="font-serif text-3xl text-[#341F12]">Unique Moments & Guest Reviews</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {WEDDING_TESTIMONIALS.map((item) => (
-              <blockquote
-                key={item.author}
-                className="bg-white border border-[#E4D8CA] p-7 flex flex-col justify-between"
-              >
-                <p className="text-sm text-[#241811] leading-relaxed italic">“{item.quote}”</p>
-                <footer className="mt-5 pt-3 border-t border-[#E4D8CA]">
-                  <div className="font-serif text-xl text-[#341F12]">{item.author}</div>
-                  <div className="text-xs uppercase tracking-wider text-[#70421C]">
-                    {item.occasion}
-                  </div>
-                </footer>
-              </blockquote>
-            ))}
-          </div>
+          <TestimonialsCarousel
+            items={WEDDING_TESTIMONIALS}
+            cardClassName="bg-white"
+            authorClassName="text-[#341F12]"
+          />
         </div>
       </section>
 
