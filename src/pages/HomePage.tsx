@@ -427,95 +427,111 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Alternating staggered asymmetric showcases matching the reference rhythm */}
-          <div className="mt-16 sm:mt-24 space-y-24 sm:space-y-32">
-            {ROOMS.map((room, idx) => {
-              const isReversed = idx % 2 === 1;
-              const numLabel = String(idx + 1).padStart(2, '0');
+          {/* Two Centered Rows of 3 Overlapping Fanned Sanctuary Cards (3 Top, 3 Below) */}
+          <div className="mt-12 sm:mt-16 py-6 sm:py-10 space-y-8 sm:space-y-14">
+            {[ROOMS.slice(0, 3), ROOMS.slice(3, 6)].map((rowRooms, rowIdx) => (
+              <div
+                key={rowIdx}
+                data-stagger-group
+                className={`relative flex items-center justify-center px-2 sm:px-4 transition-[z-index] hover:z-40 focus-within:z-40 ${
+                  rowIdx === 0 ? 'z-10' : 'z-20'
+                }`}
+              >
+                {rowRooms.map((room, cardIdx) => {
+                  const fanPoseClasses =
+                    rowIdx === 0
+                      ? [
+                          '-rotate-[3.5deg] translate-y-1.5 sm:translate-y-2',
+                          'rotate-[1.5deg] -translate-y-1.5 sm:-translate-y-2',
+                          'rotate-[3.5deg] translate-y-1.5 sm:translate-y-2',
+                        ][cardIdx]
+                      : [
+                          '-rotate-[3deg] translate-y-1 sm:translate-y-1.5',
+                          '-rotate-[1deg] -translate-y-1.5 sm:-translate-y-2',
+                          'rotate-[3deg] translate-y-1.5 sm:translate-y-2',
+                        ][cardIdx];
 
-              return (
-                <article
-                  key={room.slug}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
-                >
-                  <div
-                    className={`lg:col-span-7 ${
-                      isReversed ? 'lg:order-2' : 'lg:order-1'
-                    }`}
-                  >
-                    <Link
-                      to={`/accommodation/${room.slug}`}
-                      aria-label={`Explore ${room.name}`}
-                      className="block group relative border border-[#C49B66]/20 hover:border-[#C49B66]/60 transition-colors"
+                  const zBaseClasses = ['z-[1]', 'z-[2]', 'z-[3]'][cardIdx];
+
+                  return (
+                    <div
+                      key={room.slug}
+                      data-stagger-item
+                      className={`relative w-[35%] sm:w-[204px] md:w-[244px] lg:w-[280px] xl:w-[308px] shrink-0 -ml-3 sm:-ml-4 lg:-ml-5 first:ml-0 transition-all duration-500 ease-out hover:z-30 focus-within:z-30 ${zBaseClasses}`}
                     >
-                      <ClipRevealImage
-                        src={room.image}
-                        alt={`${room.name} at The Centrum, Lucknow`}
-                        objectPosition={room.imageFocus}
-                        parallax
-                        revealDirection={isReversed ? 'center' : 'up'}
-                        className="aspect-[16/10] w-full"
-                        imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                    </Link>
-                  </div>
-
-                  <div
-                    data-collection-copy
-                    className={`lg:col-span-5 ${
-                      isReversed ? 'lg:order-1 lg:pr-6' : 'lg:order-2 lg:pl-6'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 text-xs tracking-[0.26em] uppercase text-[#C49B66] tabular-nums mb-4">
-                      <span>{numLabel}</span>
-                      <span className="w-8 h-px bg-[#C49B66]/45" aria-hidden="true" />
-                      <span>{room.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{room.area}</span>
-                    </div>
-
-                    <h3 className="font-serif text-3xl sm:text-5xl text-[#FAF6F1] font-normal leading-tight">
                       <Link
                         to={`/accommodation/${room.slug}`}
-                        className="hover:text-[#E5CFAF] transition-colors"
+                        aria-label={`${room.name} — ${room.area}`}
+                        className={`group relative block aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-[#14100C] border border-[#C49B66]/45 shadow-[0_18px_42px_rgba(0,0,0,0.68)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu will-change-transform hover:rotate-0 hover:-translate-y-4 sm:hover:-translate-y-6 hover:scale-[1.06] hover:border-[#E5CFAF] hover:shadow-[0_26px_64px_-8px_rgba(196,155,102,0.42)] focus-visible:outline-none focus-visible:rotate-0 focus-visible:-translate-y-4 sm:focus-visible:-translate-y-6 focus-visible:scale-[1.06] focus-visible:border-[#E5CFAF] ${fanPoseClasses}`}
                       >
-                        {room.name}
+                        {/* Room Photography */}
+                        <img
+                          src={room.image}
+                          alt={`${room.name} (${room.area}) at The Centrum, Lucknow`}
+                          referrerPolicy="no-referrer"
+                          loading="lazy"
+                          decoding="async"
+                          className={`w-full h-full object-cover ${
+                            room.imageFocus ?? 'object-center'
+                          } transition-transform duration-700 ease-out group-hover:scale-[1.07]`}
+                        />
+
+                        {/* Measured Espresso-Obsidian Legibility Gradient */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0907]/95 via-[#0B0907]/40 to-[#0B0907]/15 transition-opacity duration-500"
+                        />
+
+                        {/* Warm Champagne Gold Shimmer on Hover */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#C49B66]/22 via-transparent to-[#E5CFAF]/14 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                        />
+
+                        {/* Signature Inner Dashed Architectural Frame */}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-1.5 sm:inset-3 rounded-lg sm:rounded-xl border border-dashed border-[#E5CFAF]/40 group-hover:border-[#E5CFAF]/85 transition-colors duration-500"
+                        />
+
+                        {/* Bottom Sanctuary Lockup: Room Name + Small Font m² */}
+                        <div className="absolute inset-0 z-10 px-2.5 sm:px-5 pb-3.5 sm:pb-6 pt-8 text-center flex flex-col items-center justify-end">
+                          <h3 className="font-serif text-[12px] sm:text-lg lg:text-xl xl:text-[22px] uppercase tracking-[0.08em] sm:tracking-[0.11em] text-[#FAF6F1] font-normal leading-tight group-hover:text-[#E5CFAF] transition-colors duration-300 [text-shadow:0_2px_12px_rgba(11,9,7,0.9)]">
+                            {room.name}
+                          </h3>
+
+                          <div
+                            aria-hidden="true"
+                            className="w-5 sm:w-8 h-px bg-[#C49B66]/75 my-1.5 sm:my-2.5 transition-all duration-300 group-hover:w-8 sm:group-hover:w-12 group-hover:bg-[#E5CFAF]"
+                          />
+
+                          <p className="font-sans text-[9px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.22em] text-[#E5CFAF]/90 tabular-nums">
+                            {room.area}
+                          </p>
+                        </div>
                       </Link>
-                    </h3>
-
-                    <p className="mt-3 font-serif italic text-lg text-[#E5CFAF]/85">
-                      {room.tagline}
-                    </p>
-
-                    <p className="mt-4 text-sm text-[#FAF6F1]/72 leading-relaxed">
-                      {room.description}
-                    </p>
-
-                    <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#FAF6F1]/65">
-                      <span>{room.view}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{room.layoutType}</span>
                     </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
 
-                    <div className="mt-8 flex flex-wrap items-center gap-4">
-                      <Link
-                        to={`/accommodation/${room.slug}`}
-                        className="inline-flex items-center gap-2 px-6 py-3 border border-[#E5CFAF]/40 text-[#E5CFAF] text-xs uppercase tracking-[0.2em] hover:bg-[#E5CFAF] hover:text-[#0B0907] transition-colors whitespace-nowrap"
-                      >
-                        Explore Sanctuary <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => openBooking(room.name)}
-                        className="px-6 py-3 bg-[#1F1711] border border-white/15 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] hover:border-[#C49B66] hover:text-[#E5CFAF] transition-colors whitespace-nowrap"
-                      >
-                        Check Availability
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
+          {/* Direct Booking & Collection Action Strip */}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              to="/accommodation"
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
+            >
+              Explore All Sanctuaries <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="px-7 py-3.5 border border-[#E5CFAF]/45 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#1F1711] hover:border-[#E5CFAF] hover:text-[#E5CFAF] transition-colors cursor-pointer"
+            >
+              Check Availability
+            </button>
           </div>
         </div>
       </section>
