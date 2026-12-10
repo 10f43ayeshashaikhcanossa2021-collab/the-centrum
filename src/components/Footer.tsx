@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
   return (
     <footer
       ref={footerRef}
-      className="relative overflow-hidden bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/25 min-h-[78svh] flex flex-col justify-between"
+      className="relative overflow-hidden bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/25 sm:min-h-[78svh] flex flex-col justify-between"
     >
       {/* Full-bleed genuine Centrum Dining photography backdrop */}
       <img
@@ -155,7 +155,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
       />
 
       {/* Footer Content Canvas */}
-      <div className="relative z-10 max-w-[1380px] w-full mx-auto px-6 sm:px-10 pt-16 sm:pt-20 pb-8 flex-1 flex flex-col justify-between gap-14">
+      <div className="relative z-10 max-w-[1380px] w-full mx-auto px-5 sm:px-10 pt-10 sm:pt-20 pb-6 sm:pb-8 flex-1 flex flex-col justify-between gap-8 sm:gap-14">
         {/* Top Row: Brand Mark & Quick Booking Actions */}
         <div className="flex flex-wrap items-center justify-between gap-6">
           <Link to="/" aria-label="The Centrum Lucknow Home">
@@ -192,7 +192,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <form
             onSubmit={handleSubscribe}
             noValidate
-            className="mt-10 sm:mt-12 max-w-2xl mx-auto text-left"
+            className="mt-7 sm:mt-12 max-w-2xl mx-auto text-left"
           >
             <label htmlFor="footer-newsletter-email" className="sr-only">
               Email address for Centrum Lucknow events and dining news

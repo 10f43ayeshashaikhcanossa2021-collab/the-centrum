@@ -174,7 +174,7 @@ export const HomePage: React.FC = () => {
       ========================================================================= */}
       <section
         aria-label="The Centrum, Lucknow — Architectural Resort Hero"
-        className="relative h-[100svh] min-h-[600px] max-h-[1080px] overflow-hidden bg-[#0B0907] text-[#FAF6F1] flex flex-col justify-end pt-24 pb-8 sm:pb-11"
+        className="relative h-[78svh] min-h-[500px] sm:h-[100svh] sm:min-h-[600px] max-h-[1080px] overflow-hidden bg-[#0B0907] text-[#FAF6F1] flex flex-col justify-end pt-20 pb-6 sm:pt-24 sm:pb-11"
       >
         {/* Background Video Layer */}
         <img
@@ -240,27 +240,27 @@ export const HomePage: React.FC = () => {
           </p>
 
           <div
-            className={`mt-6 transition-all duration-700 ease-out flex flex-wrap items-center justify-center gap-3 ${
+            className={`mt-5 sm:mt-6 transition-all duration-700 ease-out flex flex-wrap items-center justify-center gap-3 ${
               introDone ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
           >
             <button
               type="button"
               onClick={() => openBooking()}
-              className="px-6 py-3 sm:px-7 sm:py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors whitespace-nowrap shadow-lg cursor-pointer"
+              className="px-5 py-2.5 sm:px-7 sm:py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors whitespace-nowrap shadow-lg cursor-pointer"
             >
               Book a Stay
             </button>
             <button
               type="button"
               onClick={() => scrollTo('#hotel-introduction')}
-              className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 bg-[#0B0907]/55 border border-[#E5CFAF]/55 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#0B0907]/80 hover:border-[#E5CFAF] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 bg-[#0B0907]/55 border border-[#E5CFAF]/55 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#0B0907]/80 hover:border-[#E5CFAF] transition-colors whitespace-nowrap cursor-pointer"
             >
               Explore Estate <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="mt-8 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-[#FAF6F1]/85 text-center sm:text-left [text-shadow:0_1px_10px_rgba(11,9,7,0.85)]">
+          <div className="mt-5 sm:mt-8 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-[#FAF6F1]/85 text-center sm:text-left [text-shadow:0_1px_10px_rgba(11,9,7,0.85)]">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
               <span>Five-Star HRACC Certified</span>
               <span aria-hidden="true">·</span>
@@ -287,7 +287,7 @@ export const HomePage: React.FC = () => {
       ========================================================================= */}
       <section
         id="hotel-introduction"
-        className="relative overflow-hidden py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]"
+        className="relative overflow-hidden py-12 sm:py-24 lg:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]"
       >
         <FingerprintMark
           variant={1}
@@ -302,10 +302,10 @@ export const HomePage: React.FC = () => {
           parallaxY={-20}
           className="absolute -right-20 -bottom-24 w-60 h-72 sm:w-72 sm:h-[346px]"
         />
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 lg:gap-16 items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-4">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-3 sm:mb-4">
                 Contemporary Five-Star Sanctuary
               </p>
 
@@ -319,13 +319,13 @@ export const HomePage: React.FC = () => {
                 className="text-3xl sm:text-5xl lg:text-[54px] text-[#241811] leading-[1.08]"
               />
 
-              <p className="mt-7 text-base text-[#685243] leading-relaxed max-w-xl">
+              <p className="mt-4 sm:mt-7 text-sm sm:text-base text-[#685243] leading-relaxed max-w-xl">
                 Nestled within six acres of serene landscaped grounds in Sushant Golf City, The
                 Centrum reimagines urban resort living in Uttar Pradesh’s capital. Certified as a
                 five-star property by the Ministry of Tourism, Government of India following HRACC
                 recommendation, the estate pairs modern architectural calm with tranquil courtyards.
               </p>
-              <p className="mt-4 text-base text-[#685243] leading-relaxed max-w-xl">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base text-[#685243] leading-relaxed max-w-xl">
                 Across 162 guest rooms, 30 handcrafted suites, and 10 private villas, guests
                 encounter bespoke timber finishes, private balconies, four signature dining venues,
                 and the restorative Elysium Wellness Centre.
@@ -333,27 +333,27 @@ export const HomePage: React.FC = () => {
 
               <div
                 data-stagger-group
-                className="mt-10 pt-8 border-t border-[#E4D8CA] grid grid-cols-2 sm:grid-cols-4 gap-6"
+                className="mt-6 pt-5 sm:mt-10 sm:pt-8 border-t border-[#E4D8CA] grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6"
               >
                 <div data-stagger-item>
-                  <div className="font-serif text-3xl text-[#241811] tabular-nums">6 Acres</div>
-                  <div className="text-xs text-[#685243] mt-1">Landscaped Resort Estate</div>
+                  <div className="font-serif text-2xl sm:text-3xl text-[#241811] tabular-nums">6 Acres</div>
+                  <div className="text-xs text-[#685243] mt-0.5 sm:mt-1">Landscaped Resort Estate</div>
                 </div>
                 <div data-stagger-item>
-                  <div className="font-serif text-3xl text-[#241811] tabular-nums">162</div>
-                  <div className="text-xs text-[#685243] mt-1">Rooms, Suites & Villas</div>
+                  <div className="font-serif text-2xl sm:text-3xl text-[#241811] tabular-nums">162</div>
+                  <div className="text-xs text-[#685243] mt-0.5 sm:mt-1">Rooms, Suites & Villas</div>
                 </div>
                 <div data-stagger-item>
-                  <div className="font-serif text-3xl text-[#241811] tabular-nums">4</div>
-                  <div className="text-xs text-[#685243] mt-1">Culinary Destinations</div>
+                  <div className="font-serif text-2xl sm:text-3xl text-[#241811] tabular-nums">4</div>
+                  <div className="text-xs text-[#685243] mt-0.5 sm:mt-1">Culinary Destinations</div>
                 </div>
                 <div data-stagger-item>
-                  <div className="font-serif text-3xl text-[#241811]">5-Star</div>
-                  <div className="text-xs text-[#685243] mt-1">Ministry of Tourism Certified</div>
+                  <div className="font-serif text-2xl sm:text-3xl text-[#241811]">5-Star</div>
+                  <div className="text-xs text-[#685243] mt-0.5 sm:mt-1">Ministry of Tourism Certified</div>
                 </div>
               </div>
 
-              <div className="mt-9 flex flex-wrap items-center gap-7">
+              <div className="mt-6 sm:mt-9 flex flex-wrap items-center gap-6 sm:gap-7">
                 <Link
                   to="/about-us"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-medium text-[#241811] border-b border-[#241811] pb-1 hover:text-[#70421C] hover:border-[#70421C] transition-colors"
@@ -379,7 +379,7 @@ export const HomePage: React.FC = () => {
                 revealDirection="center"
                 parallax
                 priority
-                className="h-full min-h-[420px] lg:min-h-[600px] border border-[#E4D8CA]"
+                className="aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[420px] lg:min-h-[600px] border border-[#E4D8CA]"
               />
             </div>
           </div>
@@ -389,17 +389,17 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           CHAPTER 2.5: AMENITIES OVERVIEW
       ========================================================================= */}
-      <section className="relative overflow-hidden py-20 sm:py-24 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
+      <section className="relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
         <FingerprintMark
           variant={3}
           surface="cream"
           rotation={-15}
           className="absolute -right-20 -top-16 w-60 h-72 sm:w-72 sm:h-[346px]"
         />
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 border-b border-[#E4D8CA]">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 pb-7 sm:pb-12 border-b border-[#E4D8CA]">
             <div>
-              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-2">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-1.5 sm:mb-2">
                 Hospitality Essentials
               </p>
               <SplitHeadline
@@ -408,7 +408,7 @@ export const HomePage: React.FC = () => {
                   { text: 'Hotel' },
                   { text: 'Amenities', italic: true, className: 'text-[#70421C]' },
                 ]}
-                className="text-4xl sm:text-5xl text-[#241811]"
+                className="text-3xl sm:text-5xl text-[#241811]"
               />
             </div>
 
@@ -422,23 +422,23 @@ export const HomePage: React.FC = () => {
 
           <div
             data-stagger-group
-            className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12"
+            className="mt-7 sm:mt-12 grid grid-cols-2 lg:grid-cols-3 gap-x-5 sm:gap-x-10 gap-y-6 sm:gap-y-12"
           >
             {FEATURED_AMENITIES.map((amenity) => {
               const Icon = amenity.icon;
               return (
-                <div key={amenity.title} data-stagger-item className="space-y-3">
-                  <div className="flex items-center gap-3.5">
+                <div key={amenity.title} data-stagger-item className="space-y-1.5 sm:space-y-3">
+                  <div className="flex items-center gap-2.5 sm:gap-3.5">
                     <Icon
-                      className="w-7 h-7 text-[#70421C] shrink-0"
+                      className="w-5 h-5 sm:w-7 sm:h-7 text-[#70421C] shrink-0"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
-                    <h3 className="font-sans text-lg font-medium text-[#241811]">
+                    <h3 className="font-sans text-sm sm:text-lg font-medium text-[#241811] leading-snug">
                       {amenity.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-[#685243] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#685243] leading-relaxed">
                     {amenity.description}
                   </p>
                 </div>
@@ -451,7 +451,7 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           CHAPTER 3: DEEP OBSIDIAN "THE COLLECTION" STAGGERED ROOM SHOWCASE
       ========================================================================= */}
-      <section className="relative overflow-hidden py-24 sm:py-36 bg-[#0B0907] text-[#FAF6F1]">
+      <section className="relative overflow-hidden py-12 sm:py-24 lg:py-36 bg-[#0B0907] text-[#FAF6F1]">
         <FingerprintMark
           variant={9}
           surface="dark"
@@ -502,10 +502,10 @@ export const HomePage: React.FC = () => {
           parallaxY={-28}
           className="absolute -right-20 bottom-16 w-64 h-80 sm:w-80 sm:h-[384px]"
         />
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-white/10">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 pb-8 sm:pb-16 border-b border-white/10">
             <div>
-              <p className="text-[11px] tracking-[0.3em] uppercase text-[#C49B66] mb-4">
+              <p className="text-[11px] tracking-[0.3em] uppercase text-[#C49B66] mb-2 sm:mb-4">
                 Six Distinct Sanctuaries
               </p>
               <SplitHeadline
@@ -514,11 +514,11 @@ export const HomePage: React.FC = () => {
                   { text: 'The' },
                   { text: 'Collection', italic: true, className: 'text-[#E5CFAF]' },
                 ]}
-                className="text-5xl sm:text-7xl lg:text-[84px] leading-[0.98] text-[#FAF6F1]"
+                className="text-4xl sm:text-7xl lg:text-[84px] leading-[0.98] text-[#FAF6F1]"
               />
             </div>
 
-            <div className="lg:text-right max-w-md space-y-4">
+            <div className="lg:text-right max-w-md space-y-3 sm:space-y-4">
               <p className="text-sm text-[#FAF6F1]/70 leading-relaxed">
                 From calm balcony guestrooms to residential courtyard villas along private garden
                 walkways, every space pairs warm timber texture with restorative proportion.
@@ -533,7 +533,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Two Centered Rows of 3 Overlapping Fanned Sanctuary Cards (3 Top, 3 Below) */}
-          <div className="mt-12 sm:mt-16 py-6 sm:py-10 space-y-8 sm:space-y-14">
+          <div className="mt-7 sm:mt-16 py-2 sm:py-10 space-y-5 sm:space-y-14">
             {[ROOMS.slice(0, 3), ROOMS.slice(3, 6)].map((rowRooms, rowIdx) => (
               <div
                 key={rowIdx}
@@ -623,17 +623,17 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Direct Booking & Collection Action Strip */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-7 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               to="/accommodation"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
             >
               Explore All Sanctuaries <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <button
               type="button"
               onClick={() => openBooking()}
-              className="px-7 py-3.5 border border-[#E5CFAF]/45 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#1F1711] hover:border-[#E5CFAF] hover:text-[#E5CFAF] transition-colors cursor-pointer"
+              className="px-6 py-3 sm:px-7 sm:py-3.5 border border-[#E5CFAF]/45 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#1F1711] hover:border-[#E5CFAF] hover:text-[#E5CFAF] transition-colors cursor-pointer"
             >
               Check Availability
             </button>
@@ -649,7 +649,7 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           CHAPTER 5: BRIGHT IVORY "CULINARY POETRY" TRANSITION
       ========================================================================= */}
-      <section className="relative overflow-hidden py-24 sm:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]">
+      <section className="relative overflow-hidden py-12 sm:py-24 lg:py-32 bg-[#FAF6F1] text-[#241811] border-b border-[#E4D8CA]">
         <FingerprintMark
           variant={7}
           surface="cream"
@@ -663,10 +663,10 @@ export const HomePage: React.FC = () => {
           parallaxY={-22}
           className="absolute -left-20 bottom-10 w-60 h-72 sm:w-72 sm:h-[346px]"
         />
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 border-b border-[#E4D8CA]">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 pb-8 sm:pb-14 border-b border-[#E4D8CA]">
             <div>
-              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-3">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#70421C] mb-2 sm:mb-3">
                 Four Signature Dining Worlds
               </p>
               <SplitHeadline
@@ -675,11 +675,11 @@ export const HomePage: React.FC = () => {
                   { text: 'Culinary' },
                   { text: 'Poetry', italic: true, className: 'text-[#70421C]' },
                 ]}
-                className="text-5xl sm:text-7xl lg:text-[78px] leading-[0.98] text-[#241811]"
+                className="text-4xl sm:text-7xl lg:text-[78px] leading-[0.98] text-[#241811]"
               />
             </div>
 
-            <div className="max-w-md space-y-4">
+            <div className="max-w-md space-y-3 sm:space-y-4">
               <p className="text-sm text-[#685243] leading-relaxed">
                 From royal slow-cooked Awadhi traditions at Dum and an all-day live kitchen at
                 Plum to rooftop cocktails at Pendulum Bar and artisan patisserie craftsmanship at
@@ -694,7 +694,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12">
+          <div className="mt-8 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 lg:gap-12">
             {DINING_VENUES.map((venue, idx) => (
               <article
                 key={venue.slug}
@@ -714,7 +714,7 @@ export const HomePage: React.FC = () => {
                   />
                 </Link>
 
-                <div className="p-7 sm:p-9 flex-1 flex flex-col justify-between">
+                <div className="p-5 sm:p-9 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#70421C] uppercase tracking-[0.2em]">
                       <span>{venue.subtitle}</span>
@@ -723,7 +723,7 @@ export const HomePage: React.FC = () => {
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-3xl sm:text-4xl text-[#241811] mt-2">
+                    <h3 className="font-serif text-2xl sm:text-4xl text-[#241811] mt-1.5 sm:mt-2">
                       <Link
                         to={`/dining/${venue.slug}`}
                         className="group-hover:text-[#70421C] transition-colors"
@@ -732,12 +732,12 @@ export const HomePage: React.FC = () => {
                       </Link>
                     </h3>
 
-                    <p className="mt-3 text-sm text-[#685243] leading-relaxed">
+                    <p className="mt-2 sm:mt-3 text-sm text-[#685243] leading-relaxed">
                       {venue.shortDescription}
                     </p>
                   </div>
 
-                  <div className="mt-7 pt-5 border-t border-[#E4D8CA] flex items-center justify-between">
+                  <div className="mt-5 pt-4 sm:mt-7 sm:pt-5 border-t border-[#E4D8CA] flex items-center justify-between">
                     <span className="text-xs text-[#685243]">{venue.cuisine}</span>
                     <Link
                       to={`/dining/${venue.slug}`}
@@ -756,7 +756,7 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           CHAPTER 6: DARK CELEBRATIONS PARALLAX & SUBTLE 3D SANCTUARY CREST
       ========================================================================= */}
-      <section className="relative py-28 sm:py-36 bg-[#0B0907] text-[#FAF6F1] overflow-hidden">
+      <section className="relative py-12 sm:py-28 lg:py-36 bg-[#0B0907] text-[#FAF6F1] overflow-hidden">
         <img
           ref={celebrationBgRef}
           src={IMAGES.weddingLawn}
@@ -799,10 +799,10 @@ export const HomePage: React.FC = () => {
           className="absolute -right-16 -bottom-10 w-60 h-72 sm:w-76 sm:h-[360px] z-[2]"
         />
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             <div className="lg:col-span-5">
-              <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-4">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-3 sm:mb-4">
                 Celebrations & Conferences
               </p>
               <SplitHeadline
@@ -813,29 +813,29 @@ export const HomePage: React.FC = () => {
                 ]}
                 className="text-3xl sm:text-5xl lg:text-[52px] leading-[1.08] text-[#FAF6F1]"
               />
-              <p className="mt-6 text-base text-[#FAF6F1]/78 max-w-xl leading-relaxed">
+              <p className="mt-4 sm:mt-6 text-sm sm:text-base text-[#FAF6F1]/78 max-w-xl leading-relaxed">
                 From intimate pre-wedding ceremonies and starlit poolside receptions on landscaped
                 lawns to sunlit indoor banquet halls opening directly onto lush greens, every
                 occasion unfolds with dedicated hospitality.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-6 sm:mt-9 flex flex-wrap gap-3 sm:gap-4">
                 <Link
                   to="/weddings-celebrations"
-                  className="px-7 py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
+                  className="px-6 py-3 sm:px-7 sm:py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
                 >
                   Plan Your Event
                 </Link>
                 <Link
                   to="/meetings-events"
-                  className="px-7 py-3.5 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-colors"
+                  className="px-6 py-3 sm:px-7 sm:py-3.5 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-colors"
                 >
                   Corporate Meetings
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
+            <div className="lg:col-span-7 space-y-3 sm:space-y-4">
               <ClipRevealImage
                 src="/assets/aistudio/images__20__16ea2f10.jpg"
                 alt="Sunlit indoor wedding banquet ballroom overlooking lush green lawns at The Centrum, Lucknow"
@@ -843,7 +843,7 @@ export const HomePage: React.FC = () => {
                 revealDirection="center"
                 className="aspect-[16/10] w-full border border-[#C49B66]/25"
               />
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4">
                 <ClipRevealImage
                   src={IMAGES.weddingLawn}
                   alt="Expansive landscaped outdoor wedding lawn setting at The Centrum, Lucknow"
@@ -865,7 +865,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Overlapping Elysium Wellness & Active Leisure band */}
-          <div className="mt-24 pt-16 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="mt-12 pt-10 sm:mt-24 sm:pt-16 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 items-center">
             <div className="lg:col-span-6">
               <ClipRevealImage
                 src={IMAGES.elysiumSpa}
@@ -877,20 +877,20 @@ export const HomePage: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6">
-              <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-3">
+              <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-2 sm:mb-3">
                 Wellness & Active Leisure
               </p>
               <h3 className="font-serif text-3xl sm:text-5xl text-[#FAF6F1] leading-[1.12]">
                 Elysium Wellness Centre &{' '}
                 <span className="italic text-[#E5CFAF]">Recreation</span>
               </h3>
-              <p className="mt-5 text-sm sm:text-base text-[#FAF6F1]/75 leading-relaxed">
+              <p className="mt-3 sm:mt-5 text-sm sm:text-base text-[#FAF6F1]/75 leading-relaxed">
                 Designed as a sanctuary within a sanctuary, Elysium invites guests to slow their
                 pace through spa therapies, salon grooming, guided yoga, a modern fitness studio,
                 and laps across our semi-Olympic swimming pool.
               </p>
 
-              <div className="mt-7 grid grid-cols-2 gap-y-3.5 gap-x-6 py-5 border-y border-white/10 text-sm text-[#FAF6F1]/85">
+              <div className="mt-5 sm:mt-7 grid grid-cols-2 gap-y-2.5 sm:gap-y-3.5 gap-x-4 sm:gap-x-6 py-4 sm:py-5 border-y border-white/10 text-xs sm:text-sm text-[#FAF6F1]/85">
                 <div>Elysium Spa & Salon</div>
                 <div>Semi-Olympic Pool</div>
                 <div>Fitness & Yoga Studios</div>
@@ -899,7 +899,7 @@ export const HomePage: React.FC = () => {
                 <div>Outdoor Tennis & Basketball</div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-6 sm:mt-8 flex flex-wrap gap-3 sm:gap-4">
                 <Link
                   to="/wellness"
                   className="px-6 py-3 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.18em] font-medium hover:bg-[#FAF6F1] transition-colors"
@@ -921,17 +921,17 @@ export const HomePage: React.FC = () => {
       {/* =========================================================================
           CHAPTER 7: VERIFIED TESTIMONIALS & LUCKNOW CONNECTIVITY
       ========================================================================= */}
-      <section className="relative overflow-hidden py-20 sm:py-28 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
+      <section className="relative overflow-hidden py-12 sm:py-20 lg:py-28 bg-[#F1EAE1] text-[#241811] border-b border-[#E4D8CA]">
         <FingerprintMark
           variant={4}
           surface="cream"
           rotation={-12}
           className="absolute -right-20 -top-12 w-60 h-72 sm:w-72 sm:h-[346px]"
         />
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-7 sm:mb-12">
             <div>
-              <p className="text-[11px] tracking-[0.26em] uppercase text-[#70421C] mb-2">
+              <p className="text-[11px] tracking-[0.26em] uppercase text-[#70421C] mb-1.5 sm:mb-2">
                 You Said About Us · Unique Moments
               </p>
               <SplitHeadline
@@ -960,18 +960,18 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Location & Connectivity */}
-      <section className="relative overflow-hidden py-20 sm:py-28 bg-[#FAF6F1] text-[#241811]">
+      <section className="relative overflow-hidden py-12 sm:py-20 lg:py-28 bg-[#FAF6F1] text-[#241811]">
         <FingerprintMark
           variant={5}
           surface="cream"
           rotation={-10}
           className="absolute -left-24 bottom-8 w-60 h-72 sm:w-72 sm:h-[346px]"
         />
-        <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5 space-y-6">
+        <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-4 sm:space-y-6">
               <div>
-                <p className="text-[11px] tracking-[0.26em] uppercase text-[#70421C] mb-2">
+                <p className="text-[11px] tracking-[0.26em] uppercase text-[#70421C] mb-1.5 sm:mb-2">
                   Location & Connectivity
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl text-[#241811]">
@@ -987,7 +987,7 @@ export const HomePage: React.FC = () => {
                 to Lucknow’s modern commercial hubs, healthcare centres, sports arenas, and
                 transit terminals.
               </p>
-              <div className="flex flex-wrap gap-3 pt-2">
+              <div className="flex flex-wrap gap-3 pt-1 sm:pt-2">
                 <a
                   href={HOTEL_INFO.address.mapsUrl}
                   target="_blank"
@@ -1014,13 +1014,13 @@ export const HomePage: React.FC = () => {
                   <div
                     key={place.name}
                     data-stagger-item
-                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#FAF6F1]/70 transition-colors"
+                    className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 hover:bg-[#FAF6F1]/70 transition-colors"
                   >
                     <div>
                       <div className="text-[11px] uppercase tracking-wider text-[#70421C]">
                         {place.category}
                       </div>
-                      <h3 className="font-serif text-xl text-[#241811]">{place.name}</h3>
+                      <h3 className="font-serif text-lg sm:text-xl text-[#241811]">{place.name}</h3>
                     </div>
                     <div className="sm:text-right">
                       <div className="text-sm font-medium text-[#241811] tabular-nums">
@@ -1037,7 +1037,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Final Direct Booking Invitation */}
-      <section className="relative overflow-hidden py-24 sm:py-28 bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
+      <section className="relative overflow-hidden py-14 sm:py-24 lg:py-28 bg-[#0B0907] text-[#FAF6F1] border-t border-[#C49B66]/20">
         <FingerprintMark
           variant={1}
           surface="dark"
@@ -1066,8 +1066,8 @@ export const HomePage: React.FC = () => {
           parallaxY={-18}
           className="absolute -right-20 -bottom-12 w-60 h-72 sm:w-72 sm:h-[346px]"
         />
-        <div className="relative z-10 max-w-[1140px] mx-auto px-6 sm:px-10 text-center">
-          <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-3">
+        <div className="relative z-10 max-w-[1140px] mx-auto px-5 sm:px-10 text-center">
+          <p className="text-[11px] tracking-[0.28em] uppercase text-[#C49B66] mb-2 sm:mb-3">
             Reservations & Direct Benefits
           </p>
           <SplitHeadline
@@ -1079,46 +1079,46 @@ export const HomePage: React.FC = () => {
             ]}
             className="text-3xl sm:text-5xl lg:text-6xl text-[#FAF6F1]"
           />
-          <p className="mt-5 text-base text-[#FAF6F1]/75 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#FAF6F1]/75 max-w-xl mx-auto leading-relaxed">
             Book direct for the best available rates, exclusive direct privileges, and zero hidden
             booking fees. Check-in {HOTEL_INFO.checkInTime} · Check-out {HOTEL_INFO.checkOutTime}.
           </p>
 
           <div
             data-stagger-group
-            className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 text-left"
+            className="mt-8 sm:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 text-left"
           >
             {HOTEL_INFO.directBookingBenefits.map((benefit) => (
               <div
                 key={benefit.title}
                 data-stagger-item
-                className="bg-[#14100C] border border-[#C49B66]/20 p-6 hover:border-[#C49B66]/50 transition-colors"
+                className="bg-[#14100C] border border-[#C49B66]/20 p-5 sm:p-6 hover:border-[#C49B66]/50 transition-colors"
               >
-                <div className="font-serif text-2xl text-[#E5CFAF]">{benefit.title}</div>
-                <p className="mt-2 text-xs text-[#FAF6F1]/72 leading-relaxed">
+                <div className="font-serif text-xl sm:text-2xl text-[#E5CFAF]">{benefit.title}</div>
+                <p className="mt-1.5 sm:mt-2 text-xs text-[#FAF6F1]/72 leading-relaxed">
                   {benefit.description}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 sm:mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => openBooking()}
-              className="px-8 py-4 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
+              className="px-7 py-3.5 sm:px-8 sm:py-4 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors"
             >
               Book Your Stay
             </button>
             <Link
               to="/contact-us"
-              className="px-8 py-4 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-colors"
+              className="px-7 py-3.5 sm:px-8 sm:py-4 border border-[#E5CFAF]/40 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/10 transition-colors"
             >
               Contact the Hotel
             </Link>
             <a
               href={`tel:${HOTEL_INFO.contact.reservationMobileTel}`}
-              className="inline-flex items-center gap-2 px-6 py-4 text-xs uppercase tracking-[0.18em] font-medium text-[#E5CFAF] hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 sm:px-6 sm:py-4 text-xs uppercase tracking-[0.18em] font-medium text-[#E5CFAF] hover:text-white transition-colors"
             >
               <Phone className="w-3.5 h-3.5" /> Call {HOTEL_INFO.contact.reservationMobile}
             </a>

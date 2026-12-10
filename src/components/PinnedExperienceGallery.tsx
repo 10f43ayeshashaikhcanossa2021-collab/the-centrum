@@ -107,7 +107,7 @@ export const PinnedExperienceGallery: React.FC = () => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
         const getDistance = () => {
           const visibleW = viewport.clientWidth || window.innerWidth;
           return Math.max(0, track.scrollWidth - visibleW + 24);
@@ -143,11 +143,26 @@ export const PinnedExperienceGallery: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
+  const handleMobileScroll = () => {
+    const viewport = viewportRef.current;
+    if (!viewport || window.innerWidth >= 768) return;
+    const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+    const progress = Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll));
+    if (progressBarRef.current) {
+      progressBarRef.current.style.transform = `scaleX(${progress})`;
+    }
+    const nextIndex = Math.min(
+      EXPERIENCE_CHAPTERS.length,
+      Math.max(1, Math.round(progress * (EXPERIENCE_CHAPTERS.length - 1)) + 1)
+    );
+    setActiveSlide(nextIndex);
+  };
+
   return (
     <section
       ref={sectionRef}
       aria-label="Curated Hotel Experiences Horizontal Showcase"
-      className="relative bg-[#0B0907] text-[#FAF6F1] border-y border-[#C49B66]/15 overflow-hidden h-[100svh] min-h-[580px] flex flex-col justify-between py-8 sm:py-10 lg:py-12"
+      className="relative bg-[#0B0907] text-[#FAF6F1] border-y border-[#C49B66]/15 overflow-hidden py-12 md:h-[100svh] md:min-h-[580px] flex flex-col justify-between md:py-10 lg:py-12"
     >
       <FingerprintMark
         variant={10}
@@ -179,7 +194,7 @@ export const PinnedExperienceGallery: React.FC = () => {
         className="absolute -right-16 -bottom-16 w-60 h-72 sm:w-76 sm:h-[360px]"
       />
       {/* Top editorial bar */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 shrink-0">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 shrink-0">
         <div>
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#C49B66] mb-1.5 sm:mb-2">
             The Centrum Journey
@@ -206,21 +221,22 @@ export const PinnedExperienceGallery: React.FC = () => {
         </div>
       </div>
 
-      {/* Horizontal pinned track across all device sizes */}
+      {/* Horizontal swipeable track on mobile, pinned scroll track on md+ */}
       <div
         ref={viewportRef}
-        className="flex-1 flex items-center overflow-hidden px-5 sm:px-8 lg:px-10 my-4 sm:my-6"
+        onScroll={handleMobileScroll}
+        className="md:flex-1 flex items-center overflow-x-auto md:overflow-hidden snap-x snap-mandatory md:snap-none px-5 sm:px-8 lg:px-10 my-6 md:my-6 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         <div
           ref={trackRef}
-          className="flex items-stretch gap-5 sm:gap-8 lg:gap-10 w-max pr-8 sm:pr-14 lg:pr-24 will-change-transform"
+          className="flex items-stretch gap-4 sm:gap-8 lg:gap-10 w-max pr-5 sm:pr-14 lg:pr-24 will-change-transform"
         >
           {EXPERIENCE_CHAPTERS.map((item) => (
             <article
               key={item.index}
-              className="group relative w-[82vw] sm:w-[420px] md:w-[460px] lg:w-[540px] shrink-0 bg-[#14100C] border border-[#C49B66]/20 hover:border-[#C49B66]/55 transition-colors flex flex-col justify-between"
+              className="group relative w-[80vw] sm:w-[420px] md:w-[460px] lg:w-[540px] shrink-0 snap-center md:snap-align-none bg-[#14100C] border border-[#C49B66]/20 hover:border-[#C49B66]/55 transition-colors flex flex-col justify-between"
             >
-              <div className="relative aspect-[16/10] max-h-[34svh] sm:max-h-[42svh] overflow-hidden bg-[#1A1410]">
+              <div className="relative aspect-[16/10] sm:max-h-[42svh] overflow-hidden bg-[#1A1410]">
                 <img
                   src={item.image}
                   alt={`${item.title} ${item.italicWord ?? ''}`}
