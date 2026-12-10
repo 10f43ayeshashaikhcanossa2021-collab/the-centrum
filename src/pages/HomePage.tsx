@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
+  ArrowDown,
   ArrowRight,
   Phone,
   MapPin,
@@ -29,7 +30,6 @@ import { SplitHeadline } from '../components/SplitHeadline';
 import { ClipRevealImage } from '../components/ClipRevealImage';
 import { PinnedExperienceGallery } from '../components/PinnedExperienceGallery';
 import { FingerprintMark } from '../components/FingerprintBackdrop';
-import { ScrollScrubHero } from '../components/ScrollScrubHero';
 import { TestimonialsCarousel } from '../components/TestimonialsCarousel';
 import { useBooking } from '../layouts/MainLayout';
 import { useSmoothScroll } from '../lib/lenisContext';
@@ -170,13 +170,117 @@ export const HomePage: React.FC = () => {
       <IntroCurtain onComplete={() => setIntroDone(true)} />
 
       {/* =========================================================================
-          CHAPTER 1: APPLE-STYLE SCROLL-SCRUBBING VIDEO HERO (350svh TRACK)
+          CHAPTER 1: NORMAL FULL-BLEED BACKGROUND VIDEO HERO
       ========================================================================= */}
-      <ScrollScrubHero
-        introDone={introDone}
-        onBookStay={() => openBooking()}
-        onExploreEstate={() => scrollTo('#hotel-introduction')}
-      />
+      <section
+        aria-label="The Centrum, Lucknow — Architectural Resort Hero"
+        className="relative h-[100svh] min-h-[600px] max-h-[1080px] overflow-hidden bg-[#0B0907] text-[#FAF6F1] flex flex-col justify-end pt-24 pb-8 sm:pb-11"
+      >
+        {/* Background Video Layer */}
+        <img
+          src={IMAGES.heroResort}
+          alt="The Centrum, Lucknow hotel exterior and landscaped courtyard"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <video
+          src="/assets/aistudio/D8dIWsTyeQAZQt-W9xWwS__3__785ce126.mp4"
+          poster={IMAGES.heroResort}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        {/* Subtle Top Header Scrim & Bottom Legibility Gradient (keeps footage clear) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0B0907]/65 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-[#0B0907]/92 via-[#0B0907]/45 to-transparent"
+        />
+
+        {/* Hairline Architectural Frame */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute inset-x-8 top-24 bottom-8 border border-[#E5CFAF]/18 z-[2]"
+        />
+
+        {/* Hero Copy & Direct Actions */}
+        <div className="relative z-10 max-w-[1380px] mx-auto w-full px-5 sm:px-10 text-center flex flex-col items-center">
+          <p className="text-[10px] sm:text-xs tracking-[0.28em] uppercase text-[#E5CFAF] mb-2">
+            Sushant Golf City · Lucknow
+          </p>
+
+          {introDone ? (
+            <SplitHeadline
+              as="h1"
+              immediate
+              delay={0.05}
+              segments={[
+                { text: 'Five-Star' },
+                { text: 'Sanctuary', italic: true, className: 'text-[#E5CFAF]' },
+                { text: 'Across Six Acres.' },
+              ]}
+              className="text-3xl sm:text-5xl lg:text-[56px] leading-[1.08] text-[#FAF6F1] text-center [text-shadow:0_2px_18px_rgba(11,9,7,0.85)]"
+            />
+          ) : (
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] leading-[1.08] font-normal text-[#FAF6F1] opacity-0">
+              Five-Star <span className="italic text-[#E5CFAF]">Sanctuary</span> Across Six Acres.
+            </h1>
+          )}
+
+          <p className="mt-3 text-xs sm:text-base text-[#FAF6F1]/88 max-w-xl mx-auto leading-relaxed [text-shadow:0_1px_12px_rgba(11,9,7,0.85)]">
+            162 rooms, suites, and courtyard villas with fine dining and Elysium Wellness.
+          </p>
+
+          <div
+            className={`mt-6 transition-all duration-700 ease-out flex flex-wrap items-center justify-center gap-3 ${
+              introDone ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="px-6 py-3 sm:px-7 sm:py-3.5 bg-[#E5CFAF] text-[#0B0907] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FAF6F1] transition-colors whitespace-nowrap shadow-lg cursor-pointer"
+            >
+              Book a Stay
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTo('#hotel-introduction')}
+              className="inline-flex items-center gap-2 px-6 py-3 sm:px-7 sm:py-3.5 bg-[#0B0907]/55 border border-[#E5CFAF]/55 text-[#FAF6F1] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#0B0907]/80 hover:border-[#E5CFAF] transition-colors whitespace-nowrap cursor-pointer"
+            >
+              Explore Estate <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="mt-8 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] sm:text-xs text-[#FAF6F1]/85 text-center sm:text-left [text-shadow:0_1px_10px_rgba(11,9,7,0.85)]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+              <span>Five-Star HRACC Certified</span>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">162 Keys</span>
+              <span className="hidden sm:inline" aria-hidden="true">·</span>
+              <span className="hidden sm:inline">Sushant Golf City</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => scrollTo('#hotel-introduction')}
+              aria-label="Scroll to Sanctuary Introduction"
+              className="inline-flex items-center justify-center gap-2 text-[#E5CFAF] hover:text-white transition-colors tracking-[0.2em] uppercase text-[11px] whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Scroll to Explore</span>
+              <ArrowDown className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* =========================================================================
           CHAPTER 2: BRIGHT IVORY SANCTUARY INTRODUCTION (LIGHT CONTRAST CHAPTER)
